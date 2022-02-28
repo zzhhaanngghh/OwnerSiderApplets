@@ -33,6 +33,60 @@
 		}
 
 	],
+	"subPackages": [{
+		"root": "homepkg",
+		"pages": [{
+			"path": "introduction/introduction",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "house_list/house_list",
+			"style": {
+				"navigationBarTitleText": "芯房鉴赏",
+				"enablePullDownRefresh": false
+			}
+
+		}    ,{
+                    "path" : "house_detail/house_detail",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "芯房详情",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+                ,{
+                    "path" : "information_detail/information_detail",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "动态详情",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+                ,{
+                    "path" : "wanted/wanted",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "招募令",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+                ,{
+                    "path" : "wish_pool/wish_pool",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "愿望池",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
+	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "爱芯房",
@@ -59,7 +113,6 @@
 				"text": "我的",
 				"iconPath": "static/tabbar_icons/mine.png",
 				"selectedIconPath": "static/tabbar_icons/mine-active.png"
-
 			}
 		]
 	}
