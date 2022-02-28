@@ -19,14 +19,14 @@
 		, {
 			"path": "pages/mine/mine",
 			"style": {
-				"navigationBarTitleText": "",
+				"navigationBarTitleText": "我的",
 				"enablePullDownRefresh": false
 			}
 
 		}, {
 			"path": "pages/member/member",
 			"style": {
-				"navigationBarTitleText": "",
+				"navigationBarTitleText": "会员",
 				"enablePullDownRefresh": false
 			}
 
@@ -46,46 +46,151 @@
 			"path": "house_list/house_list",
 			"style": {
 				"navigationBarTitleText": "芯房鉴赏",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 150,
+				"backgroundColor": "#F8F8F8"
+			}
+
+		}, {
+			"path": "house_detail/house_detail",
+			"style": {
+				"navigationBarTitleText": "芯房详情",
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "house_detail/house_detail",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "芯房详情",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "information_detail/information_detail",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "动态详情",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "wanted/wanted",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "招募令",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "wish_pool/wish_pool",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "愿望池",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "information_detail/information_detail",
+			"style": {
+				"navigationBarTitleText": "动态详情",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "wanted/wanted",
+			"style": {
+				"navigationBarTitleText": "招募令",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "wish_pool/wish_pool",
+			"style": {
+				"navigationBarTitleText": "愿望池",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "login_form/login_form",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "success_page/success_page",
+			"style": {
+				"navigationBarTitleText": "提交成功",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "dynamic_new_detail/dynamic_new_detail",
+			"style": {
+				"navigationBarTitleText": "动态详情",
+				"enablePullDownRefresh": false
+			}
+
+		}]
+	}, {
+		"root": "minepkg",
+		"pages": [{
+			"path": "customer_service/customer_service",
+			"style": {
+				"navigationBarTitleText": "客服小芯",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "progress_detail/progress_detail",
+			"style": {
+				"navigationBarTitleText": "进度详情",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "user_info/user_info",
+			"style": {
+				"navigationBarTitleText": "个人信息",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "change_username/change_username",
+			"style": {
+				"navigationBarTitleText": "修改昵称",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "change_password/change_password",
+			"style": {
+				"navigationBarTitleText": "修改密码",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "public_building/public_building",
+			"style": {
+				"navigationBarTitleText": "公建芯造",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "breaking_news/breaking_news",
+			"style": {
+				"navigationBarTitleText": "事记详情",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "house_buiding/house_buiding",
+			"style": {
+				"navigationBarTitleText": "房屋芯造",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "house_progress/house_progress",
+			"style": {
+				"navigationBarTitleText": "进度详情",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "node_detail/node_detail",
+			"style": {
+				"navigationBarTitleText": "节点详情",
+				"enablePullDownRefresh": false
+			}
+
+		}]
+	}, {
+		"root": "memberpkg",
+		"pages": [{
+			"path": "house_particulars/house_particulars",
+			"style": {
+				"navigationBarTitleText": "芯房详情",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "bind_house/bind_house",
+			"style": {
+				"navigationBarTitleText": "绑定房源",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

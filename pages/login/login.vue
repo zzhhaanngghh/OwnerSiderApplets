@@ -102,13 +102,7 @@
 					wxId: res.body
 				})
 				if (res2.body.exist) {
-					// if (this.checkout) {
-					this.goto('/pages/login_form/login_form')
-					// } else {
-					// 	uni.switchTab({
-					// 		url:'/pages/home/home'
-					// 	})
-					// }
+					this.goto('/homepkg/login_form/login_form')
 				} else {
 					if (this.checkout) {
 						this.goto('/pages/member_register/member_register')
