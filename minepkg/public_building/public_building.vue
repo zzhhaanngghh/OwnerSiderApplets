@@ -10,33 +10,34 @@
 			</view>
 		</view>
 		<view class="sticky">
-			<image src="/static/plus-circle-fill.png"  class="add-btn" @click="tapFab()"></image>
+			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
-		<!-- <uni-fab :pattern="pattern" horizontal="right" vertical="bottom" popMenu="false" @fabClick="tapFab()" /> -->
-		<uni-popup ref="popup" background-color="#fff" @change="change">
-			<view class="popup-content" :class="{ 'popup-height': type === 'left' || type === 'right' }">
+		<u-popup :show="show" mode="right" @close="close" @open="open">
+			<view class="popup-content">
 				<view class="base-content">
 					<text>时间筛选</text>
 					<view class="taglist">
-						<text>今天</text>
-						<text>近7天</text>
-						<text>近一个月</text>
-						<text>近半年</text>
-						<text>全部</text>
+						<!-- 单选 -->
+						<view class="tag" v-for="(item, index) in timeRadios" :key="index">
+							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
+								@click="radioClick" shape="circle">
+							</u-tag>
+						</view>
 					</view>
 				</view>
 				<view class="base-content">
 					<text>分类筛选</text>
 					<view class="taglist">
-						<text>园林景观</text>
-						<text>近7天</text>
-						<text>近一个月</text>
-						<text>近半年</text>
-						<text>全部</text>
+						<!-- 单选 -->
+						<view class="tag" v-for="(item, index) in sortRadios" :key="index">
+							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
+								@click="sortRadiosClick" shape="circle">
+							</u-tag>
+						</view>
 					</view>
 				</view>
 			</view>
-		</uni-popup>
+		</u-popup>
 		<swiper :current="tabIndex" class="swiper-box">
 			<swiper-item class='project-progress'>
 				<!-- <scroll-view class="scroll-v list" enableBackToTop="true" scroll-y @scrolltolower="loadMore(index1)">
@@ -131,6 +132,52 @@
 	export default {
 		data() {
 			return {
+				timeRadios: [{
+						checked: true,
+						text: '今天'
+					},
+					{
+						checked: false,
+						text: '近7天'
+					},
+					{
+						checked: false,
+						text: '近一个月'
+					},
+					{
+						checked: false,
+						text: '近半年'
+					},
+					{
+						checked: false,
+						text: '全部'
+					}
+				],
+				sortRadios: [{
+						checked: true,
+						text: '园林景观'
+					},
+					{
+						checked: false,
+						text: '屋面工程'
+					},
+					{
+						checked: false,
+						text: '地下室'
+					},
+					{
+						checked: false,
+						text: '市政管网'
+					},
+					{
+						checked: false,
+						text: '首层大堂'
+					}, {
+						checked: false,
+						text: '公共走...'
+					}
+				],
+				show: false,
 				pattern: {
 					buttonColor: "#E62129"
 				},
@@ -143,8 +190,26 @@
 			};
 		},
 		methods: {
+			sortRadiosClick(name){
+				this.sortRadios.map((item, index) => {
+					item.checked = index === name ? true : false
+				})
+			},
+			radioClick(name) {
+				this.timeRadios.map((item, index) => {
+					item.checked = index === name ? true : false
+				})
+			},
+			open() {
+				//init popup content
+				// console.log('open');
+			},
+			close() {
+				this.show = false
+				// console.log('close');
+			},
 			tapFab() {
-				this.$refs.popup.open('right')
+				this.show = true
 			},
 			ontabtap() {
 				if (this.tabIndex) {
@@ -330,15 +395,14 @@
 			.taglist {
 				display: flex;
 				flex-flow: wrap;
+				align-items: center;
+				flex-direction: row;
 
-				text {
-					font-size: 24rpx;
-					text-align: center;
+				.tag {
 					margin: 20rpx 20rpx 10rpx 0;
-					width: 120rpx;
-					background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
-					border-radius: 28rpx;
-					color: #FFFFFF;
+					// width: 120rpx;
+					// border-radius: 28rpx;
+					// color: #FFFFFF;
 				}
 			}
 		}
