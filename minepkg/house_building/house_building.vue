@@ -44,16 +44,6 @@
 		</u-popup>
 		<swiper :current="tabIndex" class="swiper-box">
 			<swiper-item class='project-progress'>
-				<!-- <scroll-view class="scroll-v list" enableBackToTop="true" scroll-y @scrolltolower="loadMore(index1)">
-					<view v-for="(newsitem,index2) in tab.data" :key="newsitem.id">
-						<project-item></project-item>
-					</view>
-					<view class="loading-more" v-if="tab.isLoading || tab.data.length > 4">
-						<text class="loading-more-text">{{tab.loadingText}}</text>
-					</view>
-				</scroll-view> -->
-
-				<!-- <empty-data-tip></empty-data-tip> -->
 				<view class="project-box">
 					<view class="title" @click="goToProgress()">
 						<text>近7天 · 景观园林 ></text>

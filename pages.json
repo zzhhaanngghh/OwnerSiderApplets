@@ -152,14 +152,7 @@
 				"enablePullDownRefresh": false
 			}
 
-		}, {
-			"path": "house_buiding/house_buiding",
-			"style": {
-				"navigationBarTitleText": "房屋芯造",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
+		},  {
 			"path": "house_progress/house_progress",
 			"style": {
 				"navigationBarTitleText": "进度详情",

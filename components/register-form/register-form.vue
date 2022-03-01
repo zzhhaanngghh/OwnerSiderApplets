@@ -6,14 +6,13 @@
 				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
 					class="uploadAvator">
 					<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
-					<u-avatar src="/static/avator_icons/avator-default.png" size="204" class="avatorimg"
-						mode="widthFix"></u-avatar>
+					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
 				</u-upload>
 				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
 			</view>
 			<view class="form-item ">
 				<view class="title">姓名:</view>
-				<input class="form-input" name="username" :value="userName" placeholder="请输入真实姓名" />
+				<input class="form-input" name="userName" :value="userName" placeholder="请输入真实姓名" />
 			</view>
 			<view class="form-item ">
 				<view class="title">手机号码:</view>
@@ -29,6 +28,7 @@
 </template>
 
 <script>
+	import store from '@/store/store.js'
 	export default {
 		name: "register-form",
 		props: {
@@ -41,39 +41,43 @@
 			return {
 				userName: '',
 				phone_num: '请授权手机号',
-				avator: 'https://cdn.uviewui.com/uview/album/noExist.jpg'
+				avator: '/static/avator_icons/avator-default.png'
 			};
 		},
 		methods: {
-			// 获取上传状态
-			// select(e) {
-			// 	uni.uploadFile({
-			// 		url: 'http://note.zjut.club/file/upload', //仅为示例，非真实的接口地址
-			// 		filePath: e.tempFilePaths[0],
-			// 		name: 'file',
-			// 		formData: {
-			// 			'fileType': 1
-			// 		},
-			// 		file: e.tempFiles[0],
-
-			// 		success: (res) => {
-			// 			console.log(res.data);
-			// 			const temp = JSON.parse(res.data)
-			// 			const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-			// 			console.log(avatorSrc)
-			// 			this.avator = avatorSrc
-			// 			store.dispatch('user/setAVATOR', avatorSrc)
-			// 		}
-			// 	});
-			// },
+			// 新增图片
+			async afterRead(event) {
+				console.log(event)
+				const result = await this.uploadFilePromise(event.file.url)
+				const temp = JSON.parse(result)
+				const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
+				store.dispatch('user/setAVATOR', avatorSrc)
+				this.avator = avatorSrc
+			},
+			uploadFilePromise(url) {
+				return new Promise((resolve, reject) => {
+					let a = uni.uploadFile({
+						url: 'http://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						filePath: url,
+						name: 'file',
+						formData: {
+							'fileType': 1
+						},
+						success: (res) => {
+							setTimeout(() => {
+								resolve(res.data)
+							}, 1000)
+						}
+					});
+				})
+			},
 			formSubmit: function(e) {
 				const formData = e.detail.value
-				// formData.phone = this.phone_num
+				formData.headUrl = uni.getStorageSync('avator')
 				formData.phone = '12345678912'
-				formData.userType = '1'
+				formData.userRole = '1'
 				formData.wxId = uni.getStorageSync('openId')
 				formData.password = ''
-				formData.avator = this.imageValue.url
 				console.log('form发生了submit事件，携带数据为：' + JSON.stringify(formData))
 				// uni.showModal({
 				// 	content: '表单数据内容：' + JSON.stringify(formData),
@@ -93,7 +97,7 @@
 				}
 			},
 			async pushData(form) {
-				const res = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
+				const res = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
 				console.log(res)
 			},
 			formReset: function(e) {

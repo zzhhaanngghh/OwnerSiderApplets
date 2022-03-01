@@ -1,8 +1,10 @@
 <template>
 	<view class="container">
-		<uni-steps :active="current" :options="[{title: '基本信息'}, {title: '房源信息'}, {title: '进入审批'}]"
-			activeColor="#E62029" class="step">
-		</uni-steps>
+		<u-steps :current="current" dot activeColor="#ee0013" class="step">
+			<u-steps-item title="基本信息"></u-steps-item>
+			<u-steps-item title="房源信息"></u-steps-item>
+			<u-steps-item title="进入审批"></u-steps-item>
+		</u-steps>
 		<view class="content">
 			<view v-show="current === 0">
 				<register-form @sumbit="submit" :btn_title="btn_title" @nextpage="nextPage"></register-form>
@@ -67,9 +69,16 @@
 	.container {
 		display: flex;
 		flex-direction: column;
-
+		background-color: #f5f5f5;
+		height: 100%;
 		.step {
 			margin-top: 10rpx;
+			background-color: #f5f5f5;
+			.u-steps-item {
+
+				font-weight: 500;
+				font-size: 24rpx;
+			}
 		}
 
 		.content {
