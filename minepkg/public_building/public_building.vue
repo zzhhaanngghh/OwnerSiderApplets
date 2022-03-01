@@ -9,7 +9,10 @@
 				<text>项目大事件</text>
 			</view>
 		</view>
-		<uni-fab :pattern="pattern" horizontal="right" vertical="bottom" popMenu="false" @fabClick="tapFab()" />
+		<view class="sticky">
+			<image src="/static/plus-circle-fill.png"  class="add-btn" @click="tapFab()"></image>
+		</view>
+		<!-- <uni-fab :pattern="pattern" horizontal="right" vertical="bottom" popMenu="false" @fabClick="tapFab()" /> -->
 		<uni-popup ref="popup" background-color="#fff" @change="change">
 			<view class="popup-content" :class="{ 'popup-height': type === 'left' || type === 'right' }">
 				<view class="base-content">
@@ -338,6 +341,21 @@
 					color: #FFFFFF;
 				}
 			}
+		}
+	}
+
+	.sticky {
+		position: fixed;
+		bottom: 60rpx;
+		right: 50rpx;
+		z-index: 100;
+
+		.add-btn {
+			width: 80rpx;
+			height: 80rpx;
+			border-radius: 50%;
+			background-color: #FFF;
+			// text-align: center;
 		}
 	}
 </style>
