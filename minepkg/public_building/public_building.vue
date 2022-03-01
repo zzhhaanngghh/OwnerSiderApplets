@@ -9,6 +9,15 @@
 				<text>项目大事件</text>
 			</view>
 		</view>
+		<!-- <u-tabs :list="tablist" lineWidth="30" lineColor="#f56c6c" :activeStyle="{
+								color: '#303133',
+								fontWeight: 'bold',
+								transform: 'scale(1.05)'
+							}" :inactiveStyle="{
+								color: '#606266',
+								transform: 'scale(1)'
+							}" itemStyle="">
+		</u-tabs> -->
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
@@ -35,6 +44,10 @@
 							</u-tag>
 						</view>
 					</view>
+				</view>
+				<view class="btns">
+					<button class="btn reset" text="重置">重置</button>
+					<button class="btn agree" type="error" text="确认">确认</button>
 				</view>
 			</view>
 		</u-popup>
@@ -132,6 +145,14 @@
 	export default {
 		data() {
 			return {
+				// tablist: [{
+				// 	name: '项目进度'
+				// }, {
+				// 	name: '项目大事件',
+				// 	badge: {
+				// 		isDot: true
+				// 	}
+				// }],
 				timeRadios: [{
 						checked: true,
 						text: '今天'
@@ -190,7 +211,7 @@
 			};
 		},
 		methods: {
-			sortRadiosClick(name){
+			sortRadiosClick(name) {
 				this.sortRadios.map((item, index) => {
 					item.checked = index === name ? true : false
 				})
@@ -404,6 +425,31 @@
 					// border-radius: 28rpx;
 					// color: #FFFFFF;
 				}
+			}
+		}
+
+		.btns {
+			position: fixed;
+			display: flex;
+			flex-direction: row;
+			bottom: 40rpx;
+			align-items: center;
+			border-radius: 20rpx;
+			// border: 1rpx solid #EC4C42;
+
+			.btn {
+				width: 220rpx;
+				border: 1px solid #EC4C42;
+			}
+
+			.agree {
+				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
+				border-radius: 0rpx 33rpx 33rpx 0rpx;
+			}
+
+			.reset {
+				border-radius: 33rpx 0rpx 0rpx 33rpx;
+				color: #EC4C42;
 			}
 		}
 	}

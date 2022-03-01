@@ -105,9 +105,9 @@
 					this.goto('/homepkg/login_form/login_form')
 				} else {
 					if (this.checkout) {
-						this.goto('/pages/member_register/member_register')
+						this.goto('/memberpkg/member_register/member_register')
 					} else {
-						this.goto('/pages/guest_register/guest_register')
+						this.goto('/memberpkg/guest_register/guest_register')
 
 					}
 				}
