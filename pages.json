@@ -173,6 +173,13 @@
 				"enablePullDownRefresh": false
 			}
 
+		}, {
+			"path": "house_building/house_building",
+			"style": {
+				"navigationBarTitleText": "房屋芯造",
+				"enablePullDownRefresh": false
+			}
+
 		}]
 	}, {
 		"root": "memberpkg",
@@ -190,25 +197,21 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "guest_register/guest_register",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "member_register/member_register",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "guest_register/guest_register",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "member_register/member_register",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

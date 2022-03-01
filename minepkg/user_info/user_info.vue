@@ -6,7 +6,9 @@
 				<text class="lable">头像</text>
 				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
 					class="uploadAvator">
-					<image :src="avator" mode="widthFix" class="avator"></image>
+					<!-- <image :src="avator" mode="widthFix" ></image> -->
+					<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
+					<u-avatar :src="avator" class="avator"></u-avatar>
 				</u-upload>
 			</view>
 			<view class="form-item" @click="goto('/minepkg/change_username/change_username')">

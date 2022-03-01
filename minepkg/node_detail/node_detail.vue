@@ -10,12 +10,12 @@
 			</view>
 		</view>
 		<view class="base-card">
-			<uni-list>
-				<uni-list-item title="目标位置" rightText="景观园林"></uni-list-item>
-				<uni-list-item title="开工时间" rightText="2021-11-10"></uni-list-item>
-				<uni-list-item title="结工时间" rightText="2021-11-21"></uni-list-item>
-				<uni-list-item title="反馈描述"></uni-list-item>
-			</uni-list>
+			<u-cell-group>
+				<u-cell title="目标位置" value="景观园林"></u-cell>
+				<u-cell title="开工时间" value="2021-11-10"></u-cell>
+				<u-cell title="结工时间" value="2021-11-21"></u-cell>
+				<u-cell title="反馈描述"></u-cell>
+			</u-cell-group>
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />
 			<text>现场情况</text>
 			<view class="pixs">
@@ -26,12 +26,12 @@
 			</view>
 		</view>
 		<view class="base-card">
-			<uni-list>
-				<uni-list-item title="目标位置" rightText="景观园林"></uni-list-item>
-				<uni-list-item title="开工时间" rightText="2021-11-10"></uni-list-item>
-				<uni-list-item title="结工时间" rightText="2021-11-21"></uni-list-item>
-				<uni-list-item title="反馈描述"></uni-list-item>
-			</uni-list>
+			<u-cell-group>
+				<u-cell title="目标位置" value="景观园林"></u-cell>
+				<u-cell title="开工时间" value="2021-11-10"></u-cell>
+				<u-cell title="结工时间" value="2021-11-21"></u-cell>
+				<u-cell title="反馈描述"></u-cell>
+			</u-cell-group>
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />
 			<text>现场情况</text>
 			<view class="pixs">
@@ -85,7 +85,7 @@
 			border: 1rpx solid #efefef;
 			background-color: #FFFFFF;
 			margin-top: 20rpx;
-			padding: 30rpx 11rpx 6rpx 28rpx;
+			padding: 0rpx 11rpx 6rpx 28rpx;
 
 			textarea {
 				margin: 20rpx;

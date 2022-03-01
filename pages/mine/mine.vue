@@ -83,6 +83,7 @@
 
 			},
 			goto(url) {
+				console.log("即将进入："+url)
 				uni.navigateTo({
 					url: url
 				})

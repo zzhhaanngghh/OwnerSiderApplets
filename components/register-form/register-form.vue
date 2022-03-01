@@ -3,10 +3,13 @@
 	<view>
 		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
 			<view class="avatar">
-				<uni-file-picker ref="avatar" v-model="imageValue" fileMediatype="image" mode="grid" @select="select"
-					@progress="progress" @success="success" @fail="fail" limit="1" :auto-upload="false"
-					:del-icon="false" :image-styles="imageStyles" :disable-preview="true" />
-				<image src="../../static/avator_icons/pix-small.png" class="slot-icon"></image>
+				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
+					class="uploadAvator">
+					<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
+					<u-avatar src="/static/avator_icons/avator-default.png" size="204" class="avatorimg"
+						mode="widthFix"></u-avatar>
+				</u-upload>
+				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
 			</view>
 			<view class="form-item ">
 				<view class="title">姓名:</view>
@@ -38,46 +41,31 @@
 			return {
 				userName: '',
 				phone_num: '请授权手机号',
-				imageStyles: {
-					width: "204rpx",
-					height: "221rpx",
-					border: {
-						color: "#ffffff",
-						width: 1,
-						style: '',
-						radius: '70rpx'
-					},
-				},
-				imageValue: {
-					// name: "file.txt",
-					// extname: "txt",
-					url: "/static/avator_icons/avator-default.png",
-				},
-				avator: ''
+				avator: 'https://cdn.uviewui.com/uview/album/noExist.jpg'
 			};
 		},
 		methods: {
 			// 获取上传状态
-			select(e) {
-				uni.uploadFile({
-					url: 'http://note.zjut.club/file/upload', //仅为示例，非真实的接口地址
-					filePath: e.tempFilePaths[0],
-					name: 'file',
-					formData: {
-						'fileType': 1
-					},
-					file: e.tempFiles[0],
+			// select(e) {
+			// 	uni.uploadFile({
+			// 		url: 'http://note.zjut.club/file/upload', //仅为示例，非真实的接口地址
+			// 		filePath: e.tempFilePaths[0],
+			// 		name: 'file',
+			// 		formData: {
+			// 			'fileType': 1
+			// 		},
+			// 		file: e.tempFiles[0],
 
-					success: (res) => {
-						console.log(res.data);
-						const temp = JSON.parse(res.data)
-						const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-						console.log(avatorSrc)
-						this.avator = avatorSrc
-						store.dispatch('user/setAVATOR', avatorSrc)
-					}
-				});
-			},
+			// 		success: (res) => {
+			// 			console.log(res.data);
+			// 			const temp = JSON.parse(res.data)
+			// 			const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
+			// 			console.log(avatorSrc)
+			// 			this.avator = avatorSrc
+			// 			store.dispatch('user/setAVATOR', avatorSrc)
+			// 		}
+			// 	});
+			// },
 			formSubmit: function(e) {
 				const formData = e.detail.value
 				// formData.phone = this.phone_num
@@ -138,6 +126,11 @@
 		display: flex;
 		justify-content: flex-end;
 		align-items: flex-end;
+
+		.avatorimg {
+			width: 204rpx;
+			height: 204rpx;
+		}
 
 		.slot-icon {
 			height: 50rpx;

@@ -12,7 +12,7 @@
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
-		<uni-popup ref="popup" background-color="#fff" @change="change">
+		<u-popup ref="popup" background-color="#fff" @change="change">
 			<view class="popup-content">
 				<view class="base-content">
 					<text>时间筛选</text>
@@ -41,8 +41,7 @@
 					<u-button class="btn" type="error" text="确认" @click="agree()"></u-button>
 				</view>
 			</view>
-
-		</uni-popup>
+		</u-popup>
 		<swiper :current="tabIndex" class="swiper-box">
 			<swiper-item class='project-progress'>
 				<!-- <scroll-view class="scroll-v list" enableBackToTop="true" scroll-y @scrolltolower="loadMore(index1)">
@@ -135,6 +134,9 @@
 
 <script>
 	export default {
+		onLoad() {
+			console.log("已经到达目的地")
+		},
 		data() {
 			return {
 				timeRadios: [{
@@ -341,6 +343,7 @@
 				}
 			}
 		}
+
 		.btns {
 			position: fixed;
 			display: flex;
@@ -349,17 +352,17 @@
 			align-items: center;
 			border-radius: 20rpx;
 			// border: 1rpx solid #EC4C42;
-		
+
 			.btn {
 				width: 220rpx;
 				border: 1px solid #EC4C42;
 			}
-		
+
 			.agree {
 				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
 				border-radius: 0rpx 33rpx 33rpx 0rpx;
 			}
-		
+
 			.reset {
 				border-radius: 33rpx 0rpx 0rpx 33rpx;
 				color: #EC4C42;
