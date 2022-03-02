@@ -48,10 +48,10 @@
 <script>
 	export default {
 		onLoad() {
-
+			this.getUserInfo()
 		},
 		onReady() {
-			this.getUserInfo()
+			this.checkFeatures()
 		},
 		onShow() {
 			this.getAvator()
@@ -59,10 +59,17 @@
 		data() {
 			return {
 				userInfo: {},
-				avatorSrc: ''
+				avatorSrc: '',
+				roleId: ''
 			};
 		},
 		methods: {
+			checkFeatures(){
+				const role =uni.getStorageSync('roleId')
+				if(role =='1'){
+					console.log("succeess")
+				}
+			},
 			getAvator() {
 				this.avatorSrc = uni.getStorageSync('avator')
 				console.log(this.avatorSrc)
@@ -78,12 +85,13 @@
 					uni.setStorageSync('phone', res.body.phone)
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
+					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
 				}
 
 			},
 			goto(url) {
-				console.log("即将进入："+url)
+				console.log("即将进入：" + url)
 				uni.navigateTo({
 					url: url
 				})

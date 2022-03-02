@@ -52,7 +52,7 @@
     "mp-weixin" : {
         "appid" : "wx5a88a1751a44db21",
         "setting" : {
-            "urlCheck" : false,
+            "urlCheck" : true,
             "es6" : true,
             "minified" : true,
             "postcss" : true

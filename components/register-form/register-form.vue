@@ -74,9 +74,10 @@
 			formSubmit: function(e) {
 				const formData = e.detail.value
 				formData.headUrl = uni.getStorageSync('avator')
-				formData.phone = '12345678912'
-				formData.userRole = '1'
+				formData.phone = this.phone_num
+				formData.roleId = '1'
 				formData.wxId = uni.getStorageSync('openId')
+				formData.userName=uni.getStorageSync('userName')
 				formData.password = ''
 				console.log('form发生了submit事件，携带数据为：' + JSON.stringify(formData))
 				// uni.showModal({

@@ -7,7 +7,7 @@ const state = {
 	phone: '',
 	avator: '/static/avator_icons/avator-default.png',
 	userId: '',
-	userType: '',
+	roleId: '',
 	fileId: '',
 }
 //派生数据
@@ -19,7 +19,7 @@ const getters = {
 	phone: (state) => state.phone,
 	avator: (state) => state.avator,
 	userId: (state) => state.userId,
-	userType: (state) => state.userType,
+	roleId: (state) => state.roleId,
 }
 //同步改变
 const mutations = {
@@ -31,22 +31,29 @@ const mutations = {
 		state.avator = avator
 		this.commit('user/saveAvator')
 	},
-	// setAuthCode(state, authCode) {
-	// 	state.authCode = authCode
-	// 	this.commit('user/saveAuthCodeToStorge')
-	// },
+	setRoleId(state, role) {
+		state.roleId = role
+		this.commit('user/saveAuthCodeToStorge')
+	},
+	setUserName(state, user) {
+		state.userName = user
+		this.commit('user/saveUserNameToStorge')
+	},
 	setCode(state, code) {
 		state.code = code
 	},
 	saveToStorge(state) {
 		uni.setStorageSync('openId', state.openId)
 	},
-	// saveAuthCodeToStorge(state) {
-	// 	uni.setStorageSync('authCode', state.authCode)
-	// },
+	saveRoleId(state) {
+		uni.setStorageSync('roleId', state.roleId)
+	},
 	saveAvator(state) {
 		uni.setStorageSync('avator', state.avator)
 
+	},
+	saveUserNameToStorge(state){
+		uni.setStorageSync('userName',state.userName)
 	}
 }
 //异步改变
@@ -56,11 +63,11 @@ const actions = {
 	}, openid) {
 		commit('setOpenId', openid)
 	},
-	// 0({
-	// 	commit
-	// }, authCode) {
-	// 	commit('setAuthCode', authCode)
-	// },
+	setRoleID({
+		commit
+	}, payload) {
+		commit('setRoleId', payload)
+	},
 	saveStorge({
 		commit
 	}, payload) {
@@ -75,6 +82,11 @@ const actions = {
 		commit
 	}, avator) {
 		commit('setAvator', avator)
+	},
+	setUserName({
+		commit
+	}, user) {
+		commit('setUserName', user)
 	},
 }
 export default {

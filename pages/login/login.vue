@@ -56,6 +56,7 @@
 							icon: "error"
 						})
 						this.isShowForm=true
+						store.dispatch('user/setUserName',res.userInfo.nickName)
 						console.log(res.userInfo)
 					}
 				})

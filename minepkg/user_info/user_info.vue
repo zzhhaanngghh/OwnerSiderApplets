@@ -52,33 +52,12 @@
 		methods: {
 			// 新增图片
 			async afterRead(event) {
-				// 当设置 mutiple 为 true 时, file 为数组格式，否则为对象格式
-				console.log(event)
-				// let lists = [].concat(event.file)
-				// let fileListLen = this[`fileList${event.name}`].length
-				// lists.map((item) => {
-				// 	this[`fileList${event.name}`].push({
-				// 		...item,
-				// 		status: 'uploading',
-				// 		message: '上传中'
-				// 	})
-				// })
 				const result = await this.uploadFilePromise(event.file.url)
 				const temp = JSON.parse(result)
 				const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
 				store.dispatch('user/setAVATOR', avatorSrc)
 				this.avator = avatorSrc
 				this.updateInfo(avatorSrc)
-				// for (let i = 0; i < lists.length; i++) {
-				// const result = await this.uploadFilePromise(lists[i].url)
-				// let item = this[`fileList${event.name}`][fileListLen]
-				// this[`fileList${event.name}`].splice(fileListLen, 1, Object.assign(item, {
-				// 	status: 'success',
-				// 	message: '',
-				// 	url: result
-				// }))
-				// fileListLen++
-				// }
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
