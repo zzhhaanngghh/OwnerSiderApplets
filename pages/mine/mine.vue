@@ -1,14 +1,12 @@
 <template>
 	<view class="container">
 		<!-- 我的 -->
-		<view class="bgcolor">
-			<view class="user-info">
-				<image :src="avatorSrc" class="user-avator" @click="goto('/minepkg/user_info/user_info')"></image>
-				<view class="info-box">
-					<text class="user-name">用户名称</text>
-					<!-- <text class="user-id">{{userInfo.userId}}</text> -->
-					<text class="user-id">123456</text>
-				</view>
+		<view class="user-info">
+			<image :src="avatorSrc" class="user-avator" @click="goto('/minepkg/user_info/user_info')"></image>
+			<view class="info-box">
+				<text class="user-name">用户名称</text>
+				<!-- <text class="user-id">{{userInfo.userId}}</text> -->
+				<text class="user-id">123456</text>
 			</view>
 		</view>
 
@@ -64,9 +62,9 @@
 			};
 		},
 		methods: {
-			checkFeatures(){
-				const role =uni.getStorageSync('roleId')
-				if(role =='1'){
+			checkFeatures() {
+				const role = uni.getStorageSync('roleId')
+				if (role == '1') {
 					console.log("succeess")
 				}
 			},
@@ -104,11 +102,18 @@
 	.container {
 		display: flex;
 		flex-direction: column;
-	}
+		position: relative;
 
-	.bgcolor {
-		width: 100%;
-		background-color: #E43D33;
+		&::before {
+			content: '';
+			display: block;
+			width: 100%;
+			background-image: url("/static/mine_icons/back.png");
+			height: 448rpx;
+			position: absolute;
+			border-radius: 0 0 50% 50%;
+			z-index: 10;
+		}
 	}
 
 	.user-info {

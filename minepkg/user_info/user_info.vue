@@ -1,17 +1,18 @@
 <template>
-	<!-- 用户详情 -->
 	<view class="container">
+
+
+		<!-- 用户详情 -->
+		<!-- <view class="container">
 		<view class="user-info">
 			<view class="form-item">
 				<text class="lable">头像</text>
 				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
 					class="uploadAvator">
-					<!-- <image :src="avator" mode="widthFix" ></image> -->
-					<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
 					<u-avatar :src="avator" class="avator"></u-avatar>
 				</u-upload>
 			</view>
-			<view class="form-item" @click="goto('/minepkg/change_username/change_username')">
+			<view class="form-item" @click="goto('')">
 				<text class="lable">昵称</text>
 				<text class="content">这是昵称</text>
 			</view>
@@ -24,14 +25,34 @@
 				<text class="content">{{phone}}</text>
 			</view>
 			<view class="form-item">
-				<text class="lable">会员</text>
+				<text class="lable"></text>
 				<text class="content">未绑定</text>
 			</view>
-
+		</view>
+		
+	</view>
+ -->
+		<view class="card">
+			<u-cell-group>
+				<u-cell title="头像" :rightIconStyle="iconStyle" size="large">
+					<block slot="right-icon">
+						<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
+							class="uploadAvator">
+							<!-- <image :src="avator" mode="widthFix" ></image> -->
+							<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
+							<u-avatar :src="avator" class="avator"></u-avatar>
+						</u-upload>
+					</block>
+				</u-cell>
+				<u-cell title="昵称" value="这是昵称" size="large" @click="goto('/minepkg/change_username/change_username')">
+				</u-cell>
+				<u-cell title="用户ID" value="1124" size="large"></u-cell>
+				<u-cell title="手机号" value="phone" size="large"></u-cell>
+				<u-cell title="会员" value="ismember" size="large"></u-cell>
+			</u-cell-group>
 		</view>
 		<button class="btn" @click="exit()">退出登录</button>
 	</view>
-
 </template>
 
 <script>
@@ -114,46 +135,15 @@
 </script>
 
 <style lang="scss" scoped>
-	.user-info {
-		background: #FFFFFF;
-		margin: 20rpx 30rpx 0 30rpx;
-		border: 1rpx solid #EBEEF5;
-		display: flex;
-		flex-direction: column;
-		border-radius: 20rpx;
-
-		.form-item {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-			border-bottom: 1rpx solid #EBEEF5;
-			height: 100rpx;
-			font-size: 28rpx;
-
-			.lable {
-				margin-left: 20rpx;
-
-			}
-
-			.uploadAvator {}
-
-			.avator {
-				// position: absolute;
-				// margin-right: 30rpx;
-				margin-left: 480rpx;
-				width: 104rpx;
-				height: 104rpx;
-			}
-
-			.content {
-
-				margin-right: 20rpx;
-			}
-		}
-
+	.container{
+		padding: 20rpx 30rpx 110rpx 30rpx;
+		background-color: #efefef;
 	}
-
+	.card{
+		border: 1rpx solid #EFEFEF;
+		border-radius: 20rpx;
+		background-color: #FFFFFF;
+	}
 	.btn {
 		margin-top: 480rpx;
 		width: 650rpx;
