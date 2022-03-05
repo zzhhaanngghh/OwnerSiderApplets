@@ -22,6 +22,7 @@
 					</picker>
 				</view>
 			</view>
+
 			<view class="form-buttom">
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
@@ -48,12 +49,13 @@
 				<view class="need">
 					<text class="name">{{dynamicTitle}}</text>
 					<picker class="date-picker" mode="date" value="date" @change="datePicker">
-						<view>{{date}}</view>
+						<view>{{date}} </view>
 					</picker>
+
 				</view>
-			</view>
-			<view class="form-sumbit">
-				<button class="form-btn" form-type="submit" @click="submitForm()">提交</button>
+				<view class="form-sumbit">
+					<button class="form-btn" form-type="submit" @click="submitForm()">提交</button>
+				</view>
 			</view>
 		</form>
 	</view>
@@ -101,14 +103,16 @@
 
 <style lang="scss">
 	.wish-pool-container {
+		padding: 40rpx 30rpx 0 30rpx;
+
 		.form-container {
 			display: flex;
 			flex-direction: column;
 
 			.form-top {
 				background: #FFFFFF;
-				margin: 40rpx 30rpx 20rpx 30rpx;
-				border-radius: 10rpx;
+				margin-bottom: 20rpx;
+				border-radius: 20rpx;
 				border: 1rpx solid #EBEEF5;
 
 				.form-item {
@@ -144,13 +148,12 @@
 				display: flex;
 				flex-direction: column;
 				background: #FFFFFF;
-				margin: 40rpx 30rpx 20rpx 30rpx;
-				border-radius: 10rpx;
+				margin-bottom: 20rpx;
+				border-radius: 20rpx;
 				border: 1rpx solid #EBEEF5;
+				padding: 20rpx;
 
-				.lable {
-					margin-top: 20rpx;
-				}
+				.lable {}
 
 				.checkout-group {
 					checkbox {
@@ -187,7 +190,7 @@
 
 			.form-sumbit {
 				.form-btn {
-					margin: 120rpx 30rpx 0 30rpx;
+					margin-top: 120rpx;
 					background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 					border-radius: 44rpx;
 				}

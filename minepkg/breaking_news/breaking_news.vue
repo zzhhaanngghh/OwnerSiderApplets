@@ -11,9 +11,9 @@
 		</view>
 		<view class="base-card">
 			<u-cell-group>
-				<u-cell title="目标位置" rightText="景观园林"></u-cell>
-				<u-cell title="开工时间" rightText="2021-11-10"></u-cell>
-				<u-cell title="结工时间" rightText="2021-11-21"></u-cell>
+				<u-cell title="目标位置" value="景观园林"></u-cell>
+				<u-cell title="开工时间" value="2021-11-10"></u-cell>
+				<u-cell title="结工时间" value="2021-11-21"></u-cell>
 				<u-cell title="反馈描述"></u-cell>
 			</u-cell-group>
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />
@@ -27,9 +27,9 @@
 		</view>
 		<view class="base-card">
 			<u-cell-group>
-				<u-cell title="目标位置" rightText="景观园林"></u-cell>
-				<u-cell title="开工时间" rightText="2021-11-10"></u-cell>
-				<u-cell title="结工时间" rightText="2021-11-21"></u-cell>
+				<u-cell title="目标位置" value="景观园林"></u-cell>
+				<u-cell title="开工时间" value="2021-11-10"></u-cell>
+				<u-cell title="结工时间" value="2021-11-21"></u-cell>
 				<u-cell title="反馈描述"></u-cell>
 			</u-cell-group>
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />

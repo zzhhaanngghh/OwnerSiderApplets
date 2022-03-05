@@ -1,6 +1,7 @@
 <template>
 	<view class="container">
 		<!-- 我的 -->
+		<image src="/static/mine_icons/back.png" class="back"></image>
 		<view class="user-info">
 			<image :src="avatorSrc" class="user-avator" @click="goto('/minepkg/user_info/user_info')"></image>
 			<view class="info-box">
@@ -104,16 +105,24 @@
 		flex-direction: column;
 		position: relative;
 
-		&::before {
-			content: '';
-			display: block;
-			width: 100%;
-			background-image: url("/static/mine_icons/back.png");
-			height: 448rpx;
+		.back {
 			position: absolute;
-			border-radius: 0 0 50% 50%;
-			z-index: 10;
+			width: 100%;
+			height: 448rpx;
+			z-index: -1;
 		}
+
+		// &::after {
+		// 	content: url(../../static/mine_icons/back.png);
+		// 	display: block;
+		// 	width: 100%;
+		// 	// background-image: url();
+		// 	// background-color: #007AFF;
+		// 	height: 448rpx;
+		// 	position: absolute;
+		// 	border-radius: 0 0 50% 50%;
+		// 	z-index: -1;
+		// }
 	}
 
 	.user-info {
