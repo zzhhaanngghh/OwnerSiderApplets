@@ -405,7 +405,9 @@
 		}
 
 		.bottom-bar {
-			width: 750rpx;
+			left: 0;
+			right: 0;
+			// width: 100%;
 			height: 98rpx;
 			background: #FFFFFF;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.18);
