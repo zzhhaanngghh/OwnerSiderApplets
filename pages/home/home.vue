@@ -103,6 +103,7 @@
 					form);
 				this.infoList = res.body.data
 				for (let i = 0; i < this.infoList.length; i++) {
+					this.infoList[i].timeFrom=uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
 					this.infoList[i].pixUrl = uni.$http.baseURL +'/file/download?fileId=' + this.infoList[i].imageUrl 
 				}
 			},

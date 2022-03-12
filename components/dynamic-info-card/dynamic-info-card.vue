@@ -10,9 +10,13 @@
 				<text>{{info.title}}</text>
 			</view>
 			<view class="buttom">
-				<text>{{info.publisherName}} * {{info.publishDate}}</text>
+				<view class="l">
+					<text>{{info.publisherName}} * {{info.timeFrom}}</text>
+				</view>
 				<image src="/static/eye.png" class="eye"></image>
-				<text>{{info.browseCount}}</text>
+				<view class="r">
+					<text>{{info.browseCount}}</text>
+				</view>
 			</view>
 		</view>
 	</view>
@@ -35,7 +39,7 @@
 		methods: {
 			goto() {
 				uni.navigateTo({
-					url: '/homepkg/dynamic_new_detail/dynamic_new_detail'
+					url: '/homepkg/dynamic_new_detail/dynamic_new_detail?info='+encodeURIComponent(JSON.stringify(this.info))
 				})
 			}
 		}
@@ -73,12 +77,21 @@
 				display: flex;
 				flex-direction: row;
 				justify-content: space-around;
+				align-items: center;
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
+				.l{
+					text-align: left;
+				}
 				.eye{
+					margin-left: 180rpx;
 					width: 28rpx;
 					height: 16rpx;
+				}
+				.r{
+					margin-left: 20rpx;
+					
 				}
 			}
 		}
