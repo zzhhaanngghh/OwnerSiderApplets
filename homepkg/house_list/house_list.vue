@@ -1,14 +1,8 @@
 <template>
 	<view class="house-list">
-		<!-- <view v-for="(houses , i ) in housesList" :key="i" @click="gotoDetail(houses)">
+		<view v-for="(houses , i ) in housesList" :key="i" @click="gotoDetail(houses)">
 			<houses-list-item :houses="houses"></houses-list-item>
-		</view> -->
-		<houses-list-item class="house-item"></houses-list-item>
-		<houses-list-item class="house-iten"></houses-list-item>
-		<houses-list-item class="house-item"></houses-list-item>
-		<houses-list-item class="house-iten"></houses-list-item>
-		<houses-list-item class="house-item"></houses-list-item>
-		<houses-list-item class="house-iten"></houses-list-item>
+		</view>
 	</view>
 </template>
 
@@ -18,10 +12,9 @@
 			return {
 				//请求参数对象
 				queryObj: {
-					query: '',
-					cid: '',
-					pageNum: 1.,
-					pageSize: 10
+					"pageNum": 1.,
+					"pageSize": 10,
+					"queryBean": {},
 				},
 				housesList: [],
 				total: 0,
@@ -30,8 +23,7 @@
 			};
 		},
 		onLoad(options) {
-			this.queryObj.query = options.query || ''
-			this.queryObj.cid = options.cid || ''
+			// this.queryObj.queryBean = options.queryBean || {}
 			this.getHouseList()
 		},
 		methods: {
@@ -40,13 +32,14 @@
 				this.isLoading = true
 				const {
 					data: res
-				} = await uni.$http.get('url', this.queryObj)
+				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList', this.queryObj)
 				this.isLoading = false
 				//数据请求完毕，使用回调关闭下拉刷新
 				cb && cb()
-				if (res.meta.status !== 200) return uni.$showMsg()
-				this.housesList = [...this.data.housesList, ...res.message.housesList]
-				this.total = res.data.total
+				// if (res.meta.status !== 200) return uni.$showMsg()
+				this.housesList = [...this.housesList, ...res.body.data]
+				this.total = res.body.totalSize
+				console.log(this.housesList)
 
 			},
 			//触底事件

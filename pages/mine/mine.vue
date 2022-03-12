@@ -2,15 +2,15 @@
 	<view class="container">
 		<!-- 我的 -->
 		<!-- <image src="/static/mine_icons/back.png" class="back"></image> -->
-		<u-navbar title="我的" leftIconSize='0' bgColor="transparent" titleStyle="color:'#000000'" fixed>
+		<u-navbar title="我的" leftIconSize='0' bgColor="transparent" titleStyle="color:'#000000'">
 		</u-navbar>
 		<view class="user-info">
-			<u-avatar :src="avatorSrc" :size="'124rpx'"  @click="goto('/minepkg/user_info/user_info')"></u-avatar>
+			<u-avatar :src="avatorSrc" :size="'124rpx'" @click="goto('/minepkg/user_info/user_info')"></u-avatar>
 			<!-- <image :src="avatorSrc" class="user-avator"></image> -->
 			<view class="info-box">
-				<text class="user-name">用户名称</text>
+				<text class="user-name">{{userInfo.userName}}</text>
 				<!-- <text class="user-id">{{userInfo.userId}}</text> -->
-				<text class="user-id">123456</text>
+				<text class="user-id">{{userInfo.userId}}</text>
 			</view>
 		</view>
 
@@ -60,7 +60,10 @@
 		},
 		data() {
 			return {
-				userInfo: {},
+				userInfo: {
+					userName:'',
+					userId:''
+				},
 				avatorSrc: '',
 				roleId: ''
 			};
@@ -77,20 +80,21 @@
 				console.log(this.avatorSrc)
 
 			},
-			async getUserInfo() {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
-				if (res.message === '成功') {
-					this.userInfo = res.body
-					uni.setStorageSync('avator', res.body.headerUrl)
-					uni.setStorageSync('phone', res.body.phone)
-					uni.setStorageSync('userId', res.body.userId)
-					uni.setStorageSync('userName', res.body.userName)
-					uni.setStorageSync('roleId', res.body.roleId)
-					console.log("获取用户信息成功")
-				}
-
+			getUserInfo() {
+				// const {
+				// 	data: res
+				// } = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
+				// if (res.message === '成功') {
+				// 	this.userInfo = res.body
+				// 	uni.setStorageSync('avator', res.body.headerUrl)
+				// 	uni.setStorageSync('phone', res.body.phone)
+				// 	uni.setStorageSync('userId', res.body.userId)
+				// 	uni.setStorageSync('userName', res.body.userName)
+				// 	uni.setStorageSync('roleId', res.body.roleId)
+				// 	console.log("获取用户信息成功")
+				// }
+				this.userInfo.userName = uni.getStorageSync('userName')
+				this.userInfo.userId = uni.getStorageSync('userId')
 			},
 			goto(url) {
 				console.log("即将进入：" + url)
@@ -107,18 +111,13 @@
 		display: flex;
 		flex-direction: column;
 		position: relative;
-
-		.mine {
-			text-align: center;
-			color: #000000;
-		}
+		padding: 0;
 
 		&::before {
 			content: '';
 			display: box;
 			width: 100%;
 			background-image: url('https://s3.bmp.ovh/imgs/2022/03/a2345772be5ff6ed.png');
-			// background-color: #007AFF;
 			height: 548rpx;
 			position: absolute;
 			border-radius: 0 0 50% 50%;
@@ -131,7 +130,7 @@
 		margin-top: 120rpx;
 		margin-left: 28rpx;
 		flex-direction: row;
-		position: relative;
+
 		.info-box {
 			display: flex;
 			flex-direction: column;

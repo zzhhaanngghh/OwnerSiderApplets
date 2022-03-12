@@ -13,10 +13,10 @@
 				<text class="onsale">在售</text>
 				<text class="slogan">生态宜居·品质好房</text>
 			</view>
-			<!-- <view class="houses-name">{{houses.name}}</view>
-			<view class="houses-info">{{houses.info}}</view>
-			<view class="houses-price">{{houses.price}}万元/套</view> -->
-			<view class="houses-name">轻松之都</view>
+			<view class="houses-name">{{houses.floorName}}</view>
+			<!-- <view class="houses-info">{{houses.info}}</view> -->
+			<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
+			<!-- <view class="houses-name">轻松之都</view> -->
 			<view class="houses-info">两室一厅/80m²/深圳龙华</view>
 			<view class="houses-price">113万元/套</view>
 		</view>

@@ -41,7 +41,6 @@
 		<advanced-lable src="/static/lable_icons/star.png" content="芯房动态"></advanced-lable>
 		<view class="dynamic-list">
 			<view v-for="(item, index) in infoList" :key="index">
-				<!-- <houses-list-item class="house-iten" :houses="item"></houses-list-item> -->
 				<dynamic-info-card :info="item"></dynamic-info-card>
 			</view>
 
@@ -62,11 +61,13 @@
 		},
 		methods: {
 			init() {
-				let realTimeInfo = {
+				let pageQuery = {
 					"pageNum": 1,
 					"pageSize": 10,
+					"queryBean": {}
 				}
-				this.fetchRealTimeInfo(realTimeInfo)
+				this.fetchRealTimeInfo(pageQuery)
+				this.fetchData(pageQuery)
 			},
 			goTo(url) {
 				uni.navigateTo({
@@ -80,12 +81,12 @@
 				this.goTo('/minepkg/house_progress/house_progress')
 			},
 			skipToList() {
-				const fakeData = {}
-				fakeData.pageNum = 1
-				fakeData.pageSize = 10
-				fakeData.queryBean = {}
-				//获取资讯列表
-				this.fetchData(fakeData)
+				// const fakeData = {}
+				// fakeData.pageNum = 1
+				// fakeData.pageSize = 10
+				// fakeData.queryBean = {}
+				// //获取资讯列表
+				// this.fetchData(fakeData)
 
 				this.goTo('/homepkg/house_list/house_list')
 			},
@@ -94,6 +95,11 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList',
 					form);
+				this.swiperList = res.body.data
+				for (let i = 0; i < this.swiperList.length; i++) {
+					// this.infoList[i].timeFrom = uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
+					// this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i].imageUrl
+				}
 			},
 			// 获取资讯动态
 			async fetchRealTimeInfo(form) {
@@ -103,8 +109,8 @@
 					form);
 				this.infoList = res.body.data
 				for (let i = 0; i < this.infoList.length; i++) {
-					this.infoList[i].timeFrom=uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
-					this.infoList[i].pixUrl = uni.$http.baseURL +'/file/download?fileId=' + this.infoList[i].imageUrl 
+					this.infoList[i].timeFrom = uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
+					this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i].imageUrl
 				}
 			},
 			bindHouse() {
