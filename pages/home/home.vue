@@ -5,7 +5,7 @@
 		<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" circular="true">
 			<swiper-item>
 				<navigator class="swiper-item" url="/homepkg/introduction/introduction">
-					<image src="/static/other_icons/index-1.png"></image>
+					<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png"></image>
 				</navigator>
 			</swiper-item>
 			<swiper-item v-for="(item,i) in swiperList" :key="i">
@@ -31,17 +31,20 @@
 		</view>
 		<advanced-lable src="/static/lable_icons/watch-house.png" ismore="true" content="芯房鉴赏"
 			@skiptolist="skipToList" />
-		<scroll-view class="scroll-view" scroll-x="true" @scroll="scroll" scroll-left="120">
-			<houses-list-item class="house-item"></houses-list-item>
-			<houses-list-item class="house-iten"></houses-list-item>
-		</scroll-view>
+		<!-- 	<scroll-view class="scroll-view" scroll-x="true" @scroll="scroll" scroll-left="120">
+		</scroll-view> -->
+		<u-scroll-list @right="right" @left="left">
+			<view v-for="(item, index) in swiperList" :key="index">
+				<houses-list-item class="house-iten" :houses="item"></houses-list-item>
+			</view>
+		</u-scroll-list>
 		<advanced-lable src="/static/lable_icons/star.png" content="芯房动态"></advanced-lable>
 		<view class="dynamic-list">
-			<dynamic-info-card></dynamic-info-card>
-			<dynamic-info-card></dynamic-info-card>
-			<dynamic-info-card></dynamic-info-card>
-			<dynamic-info-card></dynamic-info-card>
-			<dynamic-info-card></dynamic-info-card>
+			<view v-for="(item, index) in infoList" :key="index">
+				<!-- <houses-list-item class="house-iten" :houses="item"></houses-list-item> -->
+				<dynamic-info-card :info="item"></dynamic-info-card>
+			</view>
+
 		</view>
 	</view>
 </template>
@@ -51,52 +54,36 @@
 		data() {
 			return {
 				swiperList: [],
+				infoList: []
 			};
 		},
-		onLoad() {
-			this.getSwiperList();
+		onReady() {
 			this.init()
 		},
 		methods: {
 			init() {
-				const realTimeInfo = {}
-				realTimeInfo.pageNum = 1
-				realTimeInfo.pageSize = 10
-				realTimeInfo.queryBean = {}
-				this.fetchRealTimeInfo(realTimeInfo)
-			},
-			async getSwiperList() {
-				const {
-					data: res
-				} = await uni.$http.get("url")
-				if (res.meta.status !== 200) {
-					return uni.showMsg()
+				let realTimeInfo = {
+					"pageNum": 1,
+					"pageSize": 10,
 				}
-				this.swiperList = res.message
+				this.fetchRealTimeInfo(realTimeInfo)
 			},
 			goTo(url) {
 				uni.navigateTo({
 					url: url
 				})
 			},
-			houseQ(){
+			houseQ() {
 				this.goTo('/minepkg/house_building/house_building')
 			},
 			bindProgress() {
 				this.goTo('/minepkg/house_progress/house_progress')
 			},
-			scroll: function(e) {
-				console.log(e)
-				this.old.scrollTop = e.detail.scrollTop
-			},
-
 			skipToList() {
 				const fakeData = {}
 				fakeData.pageNum = 1
 				fakeData.pageSize = 10
 				fakeData.queryBean = {}
-				// console.log(uni.getStorageSync('authCode'))
-
 				//获取资讯列表
 				this.fetchData(fakeData)
 
@@ -107,15 +94,17 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList',
 					form);
-				console.log(res.body.data)
-
 			},
+			// 获取资讯动态
 			async fetchRealTimeInfo(form) {
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/realTimeInfo/realTimeInfoList',
 					form);
-				console.log(res.body.data)
+				this.infoList = res.body.data
+				for (let i = 0; i < this.infoList.length; i++) {
+					this.infoList[i].pixUrl = uni.$http.baseURL +'/file/download?fileId=' + this.infoList[i].imageUrl 
+				}
 			},
 			bindHouse() {
 				this.goTo('/memberpkg/bind_house/bind_house')

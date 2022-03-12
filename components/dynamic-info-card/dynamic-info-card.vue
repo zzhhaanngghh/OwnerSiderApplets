@@ -2,17 +2,17 @@
 	<!-- 资讯item -->
 	<view class="dynamic-card" @click="goto()">
 		<view class="">
-			<image src="/static/other_icons/house-1.png" class="ower-icon"></image>
+			<image :src="info.pixUrl" class="ower-icon"></image>
 		</view>
 
 		<view class="content">
 			<view class="top">
-				<text>房屋设计是为人类生活与生产服务的各种民用与工业房屋的综合性设计。</text>
+				<text>{{info.title}}</text>
 			</view>
 			<view class="buttom">
-				<text>发布人·5天前</text>
-				<!-- <image src="" mode=""></image> -->
-				<text>观看人数:1256</text>
+				<text>{{info.publisherName}} * {{info.publishDate}}</text>
+				<image src="/static/eye.png" class="eye"></image>
+				<text>{{info.browseCount}}</text>
 			</view>
 		</view>
 	</view>
@@ -21,6 +21,12 @@
 <script>
 	export default {
 		name: "dynamic-info-card",
+		props: {
+			info: {
+				type: Object,
+				default: {}
+			}
+		},
 		data() {
 			return {
 
@@ -66,11 +72,14 @@
 			.buttom {
 				display: flex;
 				flex-direction: row;
-				justify-content: space-between;
+				justify-content: space-around;
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
-
+				.eye{
+					width: 28rpx;
+					height: 16rpx;
+				}
 			}
 		}
 	}

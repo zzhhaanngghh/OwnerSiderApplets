@@ -1,13 +1,4 @@
 export default {
-	// 计算当前日期星座
-	getHoroscope(date) {
-		let c = ['摩羯', '水瓶', '双鱼', '白羊', '金牛', '双子', '巨蟹', '狮子', '处女', '天秤', '天蝎', '射手', '摩羯']
-		date = new Date(date);
-		let month = date.getMonth() + 1;
-		let day = date.getDate();
-		let startMonth = month - (day - 14 < '865778999988'.charAt(month));
-		return c[startMonth] + '座';
-	},
 	// 计算指定时间与当前的时间差
 	sumAge(data) {
 		let dateBegin = new Date(data.replace(/-/g, "/"));
@@ -79,12 +70,5 @@ export default {
 			formatStr = formatStr.replace(rStr, dateObj[RegExp.$1]);
 		}
 		return formatStr;
-	},
-	// 获取年龄
-	getAgeByBirthday(data) {
-		let birthday = new Date(data.replace(/-/g, "\/"));
-		let d = new Date();
-		return d.getFullYear() - birthday.getFullYear() - ((d.getMonth() < birthday.getMonth() || d.getMonth() ==
-			birthday.getMonth() && d.getDate() < birthday.getDate()) ? 1 : 0);
 	}
 }

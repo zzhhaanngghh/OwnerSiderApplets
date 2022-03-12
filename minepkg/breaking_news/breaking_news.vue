@@ -19,10 +19,10 @@
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />
 			<text>现场情况</text>
 			<view class="pixs">
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 			</view>
 		</view>
 		<view class="base-card">
@@ -35,10 +35,10 @@
 			<textarea value="" placeholder="请输入反馈，最多输入200个字" />
 			<text>现场情况</text>
 			<view class="pixs">
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 			</view>
 		</view>
 	</view>

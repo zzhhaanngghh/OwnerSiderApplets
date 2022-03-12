@@ -3,27 +3,27 @@
 		<view class="info-box">
 			<advanced-lable content="产品使命"></advanced-lable>
 			<text class="content">成就客户，为自己创造价值。促使我们的客户实现品牌的价值和提升品牌的影响力。</text>
-			<image src="/static/other_icons/index-1.png" class="image"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的愿景"></advanced-lable>
 			<text class="content">打造成为地区最有影响力的房产机构，用真诚服务客户，用品质成就自己。</text>
-			<image src="/static/other_icons/index-1.png" class="image"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的价值观"></advanced-lable>
 			<text class="content">和谐同事、尊重他人、有一个感恩的心，诚信为先，服务至全。</text>
-			<image src="/static/other_icons/index-1.png" class="image"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="愿望池"></advanced-lable>
 			<text class="content">能够成为中国房地产行业领跑者</text>
-			<image src="/static/other_icons/index-1.png" class="image" @click="intoWishPool()"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image" @click="intoWishPool()"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="产品使命"></advanced-lable>
 			<text class="content">愿景背景下，肩负的责任、追求的内容、努力的意义。</text>
-			<image src="/static/other_icons/index-1.png" class="image" @click="intoWanted()"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image" @click="intoWanted()"></image>
 		</view>
 	</view>
 </template>

@@ -38,7 +38,7 @@
 	}
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 	.advanced-label {
 		display: flex;
 		flex-direction: row;

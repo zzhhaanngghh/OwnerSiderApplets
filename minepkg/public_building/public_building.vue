@@ -69,28 +69,28 @@
 					</view>
 					<view class="pixs">
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
@@ -106,28 +106,28 @@
 					</view>
 					<view class="pixs">
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>
 							</view>
 						</view>
 						<view class="pix-box">
-							<image src="/static/test.png" class="pix"></image>
+							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 							<view class="buttom">
 								<text class="photographer">拍摄者：赵四</text>
 								<text class="date">11/21 15:27</text>

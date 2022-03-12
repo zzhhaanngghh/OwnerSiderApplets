@@ -17,7 +17,8 @@
 			</uni-popup-share>
 		</uni-popup> -->
 		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
-			<text style="margin: 10px 20px 30px 20px; color: #303133; font-size: 15px;">{{statementData}}</text>
+			<!-- <text style="margin: 10px 20px 30px 20px; color: #303133; font-size: 15px;">{{statementData}}</text> -->
+			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<u-button class="btn" text="不同意并退出" @click="close()"></u-button>
 				<u-button class="btn" type="success" text="同意并继续" @click="agree()"></u-button>
@@ -33,7 +34,7 @@
 			return {
 				isShowForm:false,
 				isShow: false,
-				statementData: "本人个信息保护指引将通过《用户协议》与《隐私政策》帮助你了解我们如何收集、处理个人信息。你可随时在“设置-隐私”中关闭个性化推荐权限，仅使用App基本功能。本人个信息保护指引将通过《用户协议》与《隐私政策》帮助你了解我们如何收集、处理个人信息。你可随时在“设置-隐私”中关闭个性化推荐权限，仅使用App基本功能。",
+				statementData: "",
 				checkout: false,
 
 			};
@@ -79,10 +80,10 @@
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/userAgreement', {
-					agreeId: 1
+					agreeId: '123123123124'
 				})
-				// console.log(res.body)
-				// this.statementData=res.body
+				console.log(res.body)
+				this.statementData=res.body.text
 			},
 			goto(url) {
 				// this.userIsExist()
@@ -178,8 +179,6 @@
 		}
 	}
 .statement{
-	padding-left: 45rpx;
-	padding-right: 45rpx;
 	.btns {
 		display: flex;
 		flex-direction: row;

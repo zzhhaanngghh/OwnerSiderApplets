@@ -1,9 +1,12 @@
 <template>
 	<view class="container">
 		<!-- 我的 -->
-		<image src="/static/mine_icons/back.png" class="back"></image>
+		<!-- <image src="/static/mine_icons/back.png" class="back"></image> -->
+		<u-navbar title="我的" leftIconSize='0' bgColor="transparent" titleStyle="color:'#000000'" fixed>
+		</u-navbar>
 		<view class="user-info">
-			<image :src="avatorSrc" class="user-avator" @click="goto('/minepkg/user_info/user_info')"></image>
+			<u-avatar :src="avatorSrc" :size="'124rpx'"  @click="goto('/minepkg/user_info/user_info')"></u-avatar>
+			<!-- <image :src="avatorSrc" class="user-avator"></image> -->
 			<view class="info-box">
 				<text class="user-name">用户名称</text>
 				<!-- <text class="user-id">{{userInfo.userId}}</text> -->
@@ -105,38 +108,30 @@
 		flex-direction: column;
 		position: relative;
 
-		.back {
-			position: absolute;
-			width: 100%;
-			height: 448rpx;
-			z-index: -1;
+		.mine {
+			text-align: center;
+			color: #000000;
 		}
 
-		// &::after {
-		// 	content: url(../../static/mine_icons/back.png);
-		// 	display: block;
-		// 	width: 100%;
-		// 	// background-image: url();
-		// 	// background-color: #007AFF;
-		// 	height: 448rpx;
-		// 	position: absolute;
-		// 	border-radius: 0 0 50% 50%;
-		// 	z-index: -1;
-		// }
+		&::before {
+			content: '';
+			display: box;
+			width: 100%;
+			background-image: url('https://s3.bmp.ovh/imgs/2022/03/a2345772be5ff6ed.png');
+			// background-color: #007AFF;
+			height: 548rpx;
+			position: absolute;
+			border-radius: 0 0 50% 50%;
+			z-index: -1;
+		}
 	}
 
 	.user-info {
 		display: flex;
-		margin-top: 28rpx;
+		margin-top: 120rpx;
 		margin-left: 28rpx;
 		flex-direction: row;
-
-		.user-avator {
-			width: 124rpx;
-			height: 124rpx;
-			border-radius: 80rpx;
-		}
-
+		position: relative;
 		.info-box {
 			display: flex;
 			flex-direction: column;

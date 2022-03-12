@@ -4,11 +4,12 @@
 		<!-- 轮播图 -->
 		<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
 			<swiper-item>
-				<image src="/static/other_icons/house-1.png" class="swiper-img"></image>
-			</swiper-item>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" class="swiper-img"></image>
 
-			<swiper-item v-for="(item,i) in house_info.pics" :key="i">
-				<image :src="item.pic" @click="preview(i)" class="swiper-img"></image>
+			<!-- <swiper-item v-for="(item,i) in house_info.pics" :key="i"> -->
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
 			</swiper-item>
 		</swiper>
 		<!-- 房屋简介 -->

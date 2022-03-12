@@ -10,7 +10,7 @@
 			</view>
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
-				<input class="form-input" name="password" type="password" placeholder="请输入密码" />
+				<input class="form-input" name="password" password placeholder="请输入密码" />
 			</view>
 			<view class="form-item">
 				<button class="form-btn" form-type="submit">登录</button>
@@ -42,6 +42,7 @@
 				formData.userName = ''
 				formData.userType = '1'
 				formData.wxId = uni.getStorageSync('openId')
+				
 				this.fecthData(formData)
 				uni.switchTab({
 					url: "/pages/home/home"

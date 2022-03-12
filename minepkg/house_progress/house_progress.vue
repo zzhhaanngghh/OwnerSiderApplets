@@ -12,21 +12,21 @@
 		<view class="base-card">
 			<advanced-lable content="地基与基础" class="title"></advanced-lable>
 			<view class="pixs">
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 			</view>
 		</view>
 		<view class="base-card">
 			<advanced-lable content="主体结构" class="title"></advanced-lable>
 			<view class="pixs">
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
-				<image src="/static/other_icons/house-1.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 			</view>
 		</view>
 		<view class="base-card">

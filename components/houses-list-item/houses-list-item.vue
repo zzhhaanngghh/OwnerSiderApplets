@@ -5,7 +5,7 @@
 		<view class="houses-item-left">
 			<!-- <image src="houses.logo" class="houses-pic"></image>
 			 -->
-			<image src="/static/other_icons/house-index.png" class="houses-pic"></image>
+			<image src="https://s3.bmp.ovh/imgs/2022/03/b94e4bfc8c4a48d4.png" class="houses-pic"></image>
 		</view>
 		<!-- 房屋右侧信息区域 -->
 		<view class="houses-item-right">
@@ -36,6 +36,9 @@
 			return {
 
 			};
+		},
+		onReady() {
+			console.log(this.houses)
 		},
 		methods: {
 			goto() {

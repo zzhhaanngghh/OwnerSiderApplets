@@ -19,9 +19,9 @@
 		, {
 			"path": "pages/mine/mine",
 			"style": {
-				"navigationBarTitleText": "我的",
-				"enablePullDownRefresh": false,
-				"navigationBarBackgroundColor":"#f2003a"
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "white",
+				"backgroundColor": "#EFEFEF"
 			}
 
 		}, {
