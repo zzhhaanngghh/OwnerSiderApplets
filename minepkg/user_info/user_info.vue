@@ -1,37 +1,5 @@
 <template>
 	<view class="container">
-
-
-		<!-- 用户详情 -->
-		<!-- <view class="container">
-		<view class="user-info">
-			<view class="form-item">
-				<text class="lable">头像</text>
-				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
-					class="uploadAvator">
-					<u-avatar :src="avator" class="avator"></u-avatar>
-				</u-upload>
-			</view>
-			<view class="form-item" @click="goto('')">
-				<text class="lable">昵称</text>
-				<text class="content">这是昵称</text>
-			</view>
-			<view class="form-item">
-				<text class="lable">用户ID</text>
-				<text class="content">1124</text>
-			</view>
-			<view class="form-item">
-				<text class="lable">手机号</text>
-				<text class="content">{{phone}}</text>
-			</view>
-			<view class="form-item">
-				<text class="lable"></text>
-				<text class="content">未绑定</text>
-			</view>
-		</view>
-		
-	</view>
- -->
 		<view class="card">
 			<u-cell-group>
 				<u-cell title="头像" :rightIconStyle="iconStyle" size="large">
@@ -40,15 +8,16 @@
 							class="uploadAvator">
 							<!-- <image :src="avator" mode="widthFix" ></image> -->
 							<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
-							<u-avatar :src="avator" class="avator"></u-avatar>
+							<u-avatar :src="avator" class="avator" size="80"></u-avatar>
 						</u-upload>
 					</block>
 				</u-cell>
-				<u-cell title="昵称" value="这是昵称" size="large" @click="goto('/minepkg/change_username/change_username')">
+				<u-cell title="昵称" :value="userName" size="large"
+					@click="goto('/minepkg/change_username/change_username')">
 				</u-cell>
-				<u-cell title="用户ID" value="1124" size="large"></u-cell>
-				<u-cell title="手机号" value="phone" size="large"></u-cell>
-				<u-cell title="会员" value="ismember" size="large"></u-cell>
+				<u-cell title="用户ID" :value="userId" size="large"></u-cell>
+				<u-cell title="手机号" :value="phone" size="large"></u-cell>
+				<u-cell title="会员" :value="isMember" size="large"></u-cell>
 			</u-cell-group>
 		</view>
 		<button class="btn" @click="exit()">退出登录</button>
@@ -63,27 +32,28 @@
 		},
 		data() {
 			return {
-				userName: '',
-				phone: '',
-				isMember: '',
-				userId: '',
-				avator: uni.getStorageSync('avator'),
+				userName: uni.getStorageSync('userName'),
+				phone: uni.getStorageSync('phone'),
+				isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
+				userId: uni.getStorageSync('userId'),
+				avator: uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator'),
 			};
 		},
 		methods: {
 			// 新增图片
 			async afterRead(event) {
+				// console.log(event)
 				const result = await this.uploadFilePromise(event.file.url)
 				const temp = JSON.parse(result)
-				const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-				store.dispatch('user/setAVATOR', avatorSrc)
-				this.avator = avatorSrc
-				this.updateInfo(avatorSrc)
+				console.log(temp.body.fileId)
+				store.dispatch('user/setAVATOR', temp.body.fileId)
+				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
+				this.updateInfo(temp.body.fileId)
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'http://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
 						filePath: url,
 						name: 'file',
 						formData: {
@@ -100,10 +70,12 @@
 			async updateInfo(url) {
 				const info = {}
 				info.headUrl = url
+				info.password = uni.getStorageSync('password')
 				info.phone = uni.getStorageSync('phone')
 				info.userId = uni.getStorageSync('userId')
 				info.userName = uni.getStorageSync('userName')
 				info.wxId = uni.getStorageSync('openId')
+				info.roleId = uni.getStorageSync('roleId')
 				const {
 					data: res
 				} = uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
@@ -135,15 +107,17 @@
 </script>
 
 <style lang="scss" scoped>
-	.container{
+	.container {
 		padding: 20rpx 30rpx 110rpx 30rpx;
 		background-color: #efefef;
 	}
-	.card{
+
+	.card {
 		border: 1rpx solid #EFEFEF;
 		border-radius: 20rpx;
 		background-color: #FFFFFF;
 	}
+
 	.btn {
 		margin-top: 480rpx;
 		width: 650rpx;
