@@ -39,7 +39,7 @@
 		methods: {
 			goto() {
 				uni.navigateTo({
-					url: '/homepkg/dynamic_new_detail/dynamic_new_detail?info='+encodeURIComponent(JSON.stringify(this.info))
+					url: '/homepkg/dynamic_new_detail/dynamic_new_detail?infoId=' + this.info.infoId
 				})
 			}
 		}
@@ -81,17 +81,20 @@
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
-				.l{
+
+				.l {
 					text-align: left;
 				}
-				.eye{
+
+				.eye {
 					margin-left: 180rpx;
 					width: 28rpx;
 					height: 16rpx;
 				}
-				.r{
+
+				.r {
 					margin-left: 20rpx;
-					
+
 				}
 			}
 		}
