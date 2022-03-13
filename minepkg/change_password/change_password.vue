@@ -3,13 +3,16 @@
 	<view>
 		<view class="change-pwd">
 			<view class="base-input">
-				<u-input class="input" shape="circle" password clearable placeholder="请输入原密码"></u-input>
+				<u-input class="input" shape="circle" v-model='oldPwd' password clearable placeholder="请输入原密码">
+				</u-input>
 			</view>
 			<view class="base-input">
-				<u-input class="input" shape="circle" password clearable placeholder="请输入新密码"></u-input>
+				<u-input class="input" shape="circle" v-model='newPwd' password clearable placeholder="请输入新密码">
+				</u-input>
 			</view>
 			<view class="base-input">
-				<u-input class="input" shape="circle" password clearable placeholder="请输入新密码"></u-input>
+				<u-input class="input" shape="circle" v-model='repeatPwd' password clearable placeholder="请输入新密码">
+				</u-input>
 			</view>
 			<button type="default" class="btn" @click="changePwd()">确定</button>
 		</view>
@@ -19,20 +22,43 @@
 <script>
 	export default {
 		data() {
-			return {};
+			return {
+				oldPwd: '',
+				repeatPwd: '',
+				newPwd: ''
+			};
 		},
 		methods: {
-			changePwd() {
-				uni.showToast({
-					icon: 'success',
-					title: '修改成功',
-					success() {
-						uni.navigateTo({
-							url: '/homepkg/login_form/login_form'
-						})
-					}
-				})
-
+			check() {
+				if (uni.$u.trim(this.newPwd) !== uni.$u.trim(this.repeatPwd)) {
+					uni.$showMsg('输入的两次密码不一致')
+					return false
+				} else {
+					return true
+				}
+			},
+			async changePwd() {
+				if (!this.check()) return
+				const info = {}
+				info.headerUrl = uni.getStorageSync('avator')
+				info.password = this.newPwd
+				info.phone = uni.getStorageSync('phone')
+				info.userId = uni.getStorageSync('userId')
+				info.userName = uni.getStorageSync('userName')
+				info.wxId = uni.getStorageSync('openId')
+				info.roleId = uni.getStorageSync('roleId')
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
+				console.log(res)
+				if (res.message == '成功') {
+					uni.$showMsg('修改密码成功！', 'success')
+					uni.navigateBack({
+						delta: 1
+					})
+				} else {
+					uni.$showMsg('修改密码失败！', 'error')
+				}
 			}
 		}
 	}

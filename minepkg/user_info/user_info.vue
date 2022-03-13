@@ -6,8 +6,6 @@
 					<block slot="right-icon">
 						<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
 							class="uploadAvator">
-							<!-- <image :src="avator" mode="widthFix" ></image> -->
-							<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
 							<u-avatar :src="avator" class="avator" size="80"></u-avatar>
 						</u-upload>
 					</block>
@@ -29,6 +27,10 @@
 	export default {
 		onLoad() {
 			this.init()
+		},
+		onShow() {
+			this.avator = uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator')
+			this.userName = uni.getStorageSync('userName')
 		},
 		data() {
 			return {
@@ -69,7 +71,7 @@
 			},
 			async updateInfo(url) {
 				const info = {}
-				info.headUrl = url
+				info.headerUrl = url
 				info.password = uni.getStorageSync('password')
 				info.phone = uni.getStorageSync('phone')
 				info.userId = uni.getStorageSync('userId')
@@ -78,7 +80,7 @@
 				info.roleId = uni.getStorageSync('roleId')
 				const {
 					data: res
-				} = uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
+				} = await uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
 			},
 			init() {
 				//初始化个人信息

@@ -49,20 +49,17 @@
 
 <script>
 	export default {
-		onLoad() {
-			this.getUserInfo()
-		},
 		onReady() {
 			this.checkFeatures()
 		},
 		onShow() {
-			this.getAvator()
+			this.getUserInfo()
 		},
 		data() {
 			return {
 				userInfo: {
-					userName:'',
-					userId:''
+					userName: '',
+					userId: ''
 				},
 				avatorSrc: '',
 				roleId: ''
@@ -75,24 +72,8 @@
 					console.log("succeess")
 				}
 			},
-			getAvator() {
-				this.avatorSrc = uni.getStorageSync('avator')
-				console.log(this.avatorSrc)
-
-			},
 			getUserInfo() {
-				// const {
-				// 	data: res
-				// } = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
-				// if (res.message === '成功') {
-				// 	this.userInfo = res.body
-				// 	uni.setStorageSync('avator', res.body.headerUrl)
-				// 	uni.setStorageSync('phone', res.body.phone)
-				// 	uni.setStorageSync('userId', res.body.userId)
-				// 	uni.setStorageSync('userName', res.body.userName)
-				// 	uni.setStorageSync('roleId', res.body.roleId)
-				// 	console.log("获取用户信息成功")
-				// }
+				this.avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator')
 				this.userInfo.userName = uni.getStorageSync('userName')
 				this.userInfo.userId = uni.getStorageSync('userId')
 			},
