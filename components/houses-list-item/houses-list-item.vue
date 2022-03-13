@@ -38,7 +38,7 @@
 			};
 		},
 		onReady() {
-			console.log(this.houses)
+			// console.log(this.houses)
 		},
 		methods: {
 			goto() {

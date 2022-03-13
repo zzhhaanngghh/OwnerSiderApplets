@@ -10,7 +10,7 @@
 			</swiper-item>
 			<swiper-item v-for="(item,i) in swiperList" :key="i">
 				<navigator class="swiper-item" :url="url">
-					<image src="item.image_src"></image>
+					<image src="item"></image>
 				</navigator>
 			</swiper-item>
 		</swiper>
@@ -31,8 +31,6 @@
 		</view>
 		<advanced-lable src="/static/lable_icons/watch-house.png" ismore="true" content="芯房鉴赏"
 			@skiptolist="skipToList" />
-		<!-- 	<scroll-view class="scroll-view" scroll-x="true" @scroll="scroll" scroll-left="120">
-		</scroll-view> -->
 		<u-scroll-list @right="right" @left="left">
 			<view v-for="(item, index) in swiperList" :key="index">
 				<houses-list-item class="house-iten" :houses="item"></houses-list-item>
@@ -53,21 +51,41 @@
 		data() {
 			return {
 				swiperList: [],
-				infoList: []
+				infoList: [],
+				//是否正在请求数据
+				isLoading: false,
+				total: 0,
+				pageQuery: {
+					"pageNum": 1,
+					"pageSize": 10,
+					"queryBean": {}
+				}
 			};
 		},
 		onReady() {
 			this.init()
 		},
 		methods: {
+			//触底事件
+			onReachBottom() {
+				//判断是否还有下条数据
+				if (this.pageQuery.pageSize * this.pageQuery.pageNum >= this.total) return uni.$showMsg('已加载完所有数据！')
+				//节流
+				if (this.isLoading) return
+				this.pageQuery.pageNum += 1
+				this.fetchRealTimeInfo()
+			},
+			//下拉刷新时间
+			onPullDownRefresh() {
+				this.pageQuery.pageNum = 1
+				this.total = 0
+				this.isLoading = false
+				this.infoList = []
+				this.fetchRealTimeInfo(() => uni.stopPullDownRefresh())
+			},
 			init() {
-				let pageQuery = {
-					"pageNum": 1,
-					"pageSize": 10,
-					"queryBean": {}
-				}
-				this.fetchRealTimeInfo(pageQuery)
-				this.fetchData(pageQuery)
+				this.fetchRealTimeInfo()
+				this.fetchData(this.pageQuery)
 			},
 			goTo(url) {
 				uni.navigateTo({
@@ -81,13 +99,6 @@
 				this.goTo('/minepkg/house_progress/house_progress')
 			},
 			skipToList() {
-				// const fakeData = {}
-				// fakeData.pageNum = 1
-				// fakeData.pageSize = 10
-				// fakeData.queryBean = {}
-				// //获取资讯列表
-				// this.fetchData(fakeData)
-
 				this.goTo('/homepkg/house_list/house_list')
 			},
 			async fetchData(form) {
@@ -96,22 +107,24 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList',
 					form);
 				this.swiperList = res.body.data
-				for (let i = 0; i < this.swiperList.length; i++) {
-					// this.infoList[i].timeFrom = uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
-					// this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i].imageUrl
-				}
 			},
 			// 获取资讯动态
-			async fetchRealTimeInfo(form) {
+			async fetchRealTimeInfo(cb) {
+				this.isLoading = true
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/realTimeInfo/realTimeInfoList',
-					form);
-				this.infoList = res.body.data
+					this.pageQuery);
+				this.isLoading = false
+				//数据请求完毕，使用回调关闭下拉刷新
+				cb && cb()
+				this.infoList = [...this.infoList, ...res.body.data]
+				this.total = res.body.totalSize
 				for (let i = 0; i < this.infoList.length; i++) {
 					this.infoList[i].timeFrom = uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
 					this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i].imageUrl
 				}
+				console.log(this.infoList)
 			},
 			bindHouse() {
 				this.goTo('/memberpkg/bind_house/bind_house')

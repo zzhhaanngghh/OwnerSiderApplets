@@ -39,7 +39,6 @@
 				// if (res.meta.status !== 200) return uni.$showMsg()
 				this.housesList = [...this.housesList, ...res.body.data]
 				this.total = res.body.totalSize
-				console.log(this.housesList)
 
 			},
 			//触底事件

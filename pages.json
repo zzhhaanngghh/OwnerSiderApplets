@@ -11,7 +11,8 @@
 			"path": "pages/home/home",
 			"style": {
 				"navigationBarTitleText": "爱芯房",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 150
 			}
 
 		}
