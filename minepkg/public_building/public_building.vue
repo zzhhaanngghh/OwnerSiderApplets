@@ -1,23 +1,8 @@
 <template>
 	<view class="tabs">
-		<!-- 公建芯造 -->
-		<view class="tab-bar">
-			<view :class="tabIndex==0 ? 'title title-active' : 'title'" @click="ontabtap()">
-				<text>项目进度</text>
-			</view>
-			<view :class="tabIndex==1 ? 'title-active title' : 'title'" @click="ontabtap()">
-				<text>项目大事件</text>
-			</view>
-		</view>
-		<!-- <u-tabs :list="tablist" lineWidth="30" lineColor="#f56c6c" :activeStyle="{
-								color: '#303133',
-								fontWeight: 'bold',
-								transform: 'scale(1.05)'
-							}" :inactiveStyle="{
-								color: '#606266',
-								transform: 'scale(1)'
-							}" itemStyle="">
-		</u-tabs> -->
+		<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000" @change="changeSub"
+			fontSize='24'>
+		</u-subsection>
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
@@ -51,18 +36,8 @@
 				</view>
 			</view>
 		</u-popup>
-		<swiper :current="tabIndex" class="swiper-box">
-			<swiper-item class='project-progress'>
-				<!-- <scroll-view class="scroll-v list" enableBackToTop="true" scroll-y @scrolltolower="loadMore(index1)">
-					<view v-for="(newsitem,index2) in tab.data" :key="newsitem.id">
-						<project-item></project-item>
-					</view>
-					<view class="loading-more" v-if="tab.isLoading || tab.data.length > 4">
-						<text class="loading-more-text">{{tab.loadingText}}</text>
-					</view>
-				</scroll-view> -->
-
-				<!-- <empty-data-tip></empty-data-tip> -->
+		<view class="swiper-box">
+			<view v-show="currentSubsection ===0" class='project-progress'>
 				<view class="project-box">
 					<view class="title" @click="goToProgress()">
 						<text>近7天 · 景观园林 ></text>
@@ -98,8 +73,8 @@
 						</view>
 					</view>
 				</view>
-			</swiper-item>
-			<swiper-item class="breaking-news">
+			</view>
+			<view v-show="currentSubsection ===1" class="breaking-news">
 				<view class="project-box">
 					<view class="title" @click="goTobreakingNews()">
 						<text>近7天 · 消防验收完成 ></text>
@@ -135,9 +110,8 @@
 						</view>
 					</view>
 				</view>
-			</swiper-item>
-		</swiper>
-
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -145,14 +119,8 @@
 	export default {
 		data() {
 			return {
-				// tablist: [{
-				// 	name: '项目进度'
-				// }, {
-				// 	name: '项目大事件',
-				// 	badge: {
-				// 		isDot: true
-				// 	}
-				// }],
+				list: ['项目进度', '项目大事件'],
+				currentSubsection: 0,
 				timeRadios: [{
 						checked: true,
 						text: '今天'
@@ -211,6 +179,10 @@
 			};
 		},
 		methods: {
+			changeSub(index) {
+				this.currentSubsection = index
+				console.log(index)
+			},
 			sortRadiosClick(name) {
 				this.sortRadios.map((item, index) => {
 					item.checked = index === name ? true : false
@@ -232,14 +204,6 @@
 			tapFab() {
 				this.show = true
 			},
-			ontabtap() {
-				if (this.tabIndex) {
-					this.tabIndex = 0
-				} else {
-					this.tabIndex = 1
-				}
-				// this.switchTab(this.tabIndex);
-			},
 			goTobreakingNews() {
 				uni.navigateTo({
 					url: '/minepkg/breaking_news/breaking_news'
@@ -250,35 +214,7 @@
 					url: '/minepkg/progress_detail/progress_detail'
 				})
 			},
-			switchTab(index) {
-				// if (this.newsList[index].data.length === 0) {
-				// 	this.getList(index);
-				// }
 
-				// if (this.tabIndex === index) {
-				// 	return;
-				// }
-
-				// // 缓存 tabId
-				// if (this.newsList[this.tabIndex].data.length > MAX_CACHE_DATA) {
-				// 	let isExist = this.cacheTab.indexOf(this.tabIndex);
-				// 	if (isExist < 0) {
-				// 		this.cacheTab.push(this.tabIndex);
-				// 		//console.log("cache index:: " + this.tabIndex);
-				// 	}
-				// }
-
-				this.tabIndex = index;
-				this.scrollInto = this.tabBars[index].id;
-
-				// // 释放 tabId
-				// if (this.cacheTab.length > MAX_CACHE_PAGE) {
-				// 	let cacheIndex = this.cacheTab[0];
-				// 	this.clearTabData(cacheIndex);
-				// 	this.cacheTab.splice(0, 1);
-				// 	//console.log("remove cache index:: " + cacheIndex);
-				// }
-			},
 			// clearTabData(e) {
 			// 	this.newsList[e].data.length = 0;
 			// 	this.newsList[e].loadingText = "加载更多...";

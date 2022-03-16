@@ -3,9 +3,7 @@
 	<view>
 		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
 			<view class="avatar">
-				<u-upload @afterRead="afterRead" @delete="deletePic" name="1" :maxCount="1" :previewFullImage="false"
-					class="uploadAvator">
-					<!-- https://cdn.uviewui.com/uview/album/noExist.jpg -->
+				<u-upload @afterRead="afterRead"  name="1" :maxCount="1" :previewFullImage="false">
 					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
 				</u-upload>
 				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>

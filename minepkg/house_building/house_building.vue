@@ -1,14 +1,9 @@
 <template>
 	<view class="tabs">
 		<!-- 房屋芯造 -->
-		<view class="tab-bar">
-			<view :class="tabIndex==0 ? 'title title-active' : 'title'" @click="ontabtap()">
-				<text>我家进度</text>
-			</view>
-			<view :class="tabIndex==1 ? 'title-active title' : 'title'" @click="ontabtap()">
-				<text>我家品质</text>
-			</view>
-		</view>
+		<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000" @change="changeSub"
+			fontSize='24'>
+		</u-subsection>
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
@@ -129,6 +124,8 @@
 		},
 		data() {
 			return {
+				list: ['我家进度', '我家品质'],
+				currentSubsection: 0,
 				timeRadios: [{
 						checked: true,
 						text: '今天'
@@ -187,6 +184,10 @@
 			};
 		},
 		methods: {
+			changeSub(index) {
+				this.currentSubsection = index
+				console.log(index)
+			},
 			sortRadiosClick(name) {
 				this.sortRadios.map((item, index) => {
 					item.checked = index === name ? true : false
@@ -207,14 +208,6 @@
 			},
 			tapFab() {
 				this.show = true
-			},
-			ontabtap() {
-				if (this.tabIndex) {
-					this.tabIndex = 0
-				} else {
-					this.tabIndex = 1
-				}
-				// this.switchTab(this.tabIndex);
 			},
 			goTobreakingNews() {
 				uni.navigateTo({
