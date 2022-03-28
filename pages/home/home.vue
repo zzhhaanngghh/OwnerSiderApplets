@@ -31,7 +31,7 @@
 		</view>
 		<advanced-lable src="/static/lable_icons/watch-house.png" ismore="true" content="芯房鉴赏"
 			@skiptolist="skipToList" />
-		<u-scroll-list @right="right" @left="left">
+		<u-scroll-list @right="right" @left="left" indicatorActiveColor="#ee0014" indicatorStyle="bottom">
 			<view v-for="(item, index) in swiperList" :key="index">
 				<houses-list-item class="house-iten" :houses="item"></houses-list-item>
 			</view>

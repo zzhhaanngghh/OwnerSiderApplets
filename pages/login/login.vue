@@ -12,12 +12,7 @@
 				<text>会员进入</text>
 			</button>
 		</view>
-		<!-- <uni-popup ref="popup" type="share" isMaskClick="false">
-			<uni-popup-share title="隐私权限声明" :content="statementData" @changLoginShow="changeLoginShow()">
-			</uni-popup-share>
-		</uni-popup> -->
 		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
-			<!-- <text style="margin: 10px 20px 30px 20px; color: #303133; font-size: 15px;">{{statementData}}</text> -->
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<u-button class="btn" text="不同意并退出" @click="close()"></u-button>
@@ -32,7 +27,7 @@
 	export default {
 		data() {
 			return {
-				isShowForm:false,
+				isShowForm: false,
 				isShow: false,
 				statementData: "",
 				checkout: false,
@@ -56,8 +51,8 @@
 							duration: 1500,
 							icon: "error"
 						})
-						this.isShowForm=true
-						store.dispatch('user/setUserName',res.userInfo.nickName)
+						this.isShowForm = true
+						store.dispatch('user/setUserName', res.userInfo.nickName)
 						console.log(res.userInfo)
 					}
 				})
@@ -83,7 +78,7 @@
 					agreeId: '123123123124'
 				})
 				console.log(res.body)
-				this.statementData=res.body.text
+				this.statementData = res.body.text
 			},
 			goto(url) {
 				// this.userIsExist()
@@ -178,16 +173,16 @@
 			}
 		}
 	}
-.statement{
-	.btns {
-		display: flex;
-		flex-direction: row;
-		// justify-content: space-around;
-	
-		.btn {
-			// color: #00da1c;
+
+	.statement {
+		.btns {
+			display: flex;
+			flex-direction: row;
+			// justify-content: space-around;
+
+			.btn {
+				// color: #00da1c;
+			}
 		}
 	}
-}
-	
 </style>

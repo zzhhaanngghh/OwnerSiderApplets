@@ -1,5 +1,5 @@
 <template>
-	<view>
+	<view class="container">
 		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
 			<view class="avatar">
 				<image src="/static/login_form_icons/logo.png" class="logo"></image>

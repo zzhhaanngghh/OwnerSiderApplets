@@ -3,16 +3,21 @@
 	<view>
 		<view class="change-pwd">
 			<view class="base-input">
-				<u-input class="input" shape="circle" v-model='oldPwd' password clearable placeholder="请输入原密码">
-				</u-input>
+				<input class="input"  v-model='oldPwd' :type="passwordType" clearable placeholder="请输入原密码" />
+				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
+				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<view class="base-input">
-				<u-input class="input" shape="circle" v-model='newPwd' password clearable placeholder="请输入新密码">
-				</u-input>
+				<input class="input"  v-model='newPwd' :type="passwordType" clearable
+					placeholder="请输入新密码" />
+				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
+				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<view class="base-input">
-				<u-input class="input" shape="circle" v-model='repeatPwd' password clearable placeholder="请输入新密码">
-				</u-input>
+				<input class="input"  v-model='repeatPwd' :type="passwordType" clearable
+					placeholder="请输入新密码" />
+				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
+				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<button type="default" class="btn" @click="changePwd()">确定</button>
 		</view>
@@ -25,10 +30,16 @@
 			return {
 				oldPwd: '',
 				repeatPwd: '',
-				newPwd: ''
+				newPwd: '',
+				passwordType: 'password',
+				showPwd: true,
 			};
 		},
 		methods: {
+			showKey() {
+				this.showPwd = !this.showPwd
+				this.passwordType = this.showPwd ? 'password' : 'text'
+			},
 			check() {
 				if (uni.$u.trim(this.newPwd) !== uni.$u.trim(this.repeatPwd)) {
 					uni.$showMsg('输入的两次密码不一致')
@@ -72,8 +83,27 @@
 
 		.base-input {
 			margin-bottom: 40rpx;
+			display: inline-flexbox;
+			position: relative;
+			width: 560rpx;
+			height: 88rpx;
+			background: #FFFFFF;
+			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+			border-radius: 44rpx;
+			line-height: 88rpx;
+			.eye {
+				z-index: 999;
+				position: absolute;
+				width: 41rpx;
+				height: 28rpx;
+				top: 30rpx;
+				right: 40rpx;
+			}
 
 			.input {
+				padding-left: 60rpx;
+				margin-bottom: 40rpx;
+				height: 88rpx;
 				background: #FFFFFF;
 				box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 				border-radius: 44rpx;
@@ -82,6 +112,7 @@
 		}
 
 		.btn {
+			color: #FFFFFF;
 			margin-top: 80rpx;
 			width: 560rpx;
 			height: 88rpx;

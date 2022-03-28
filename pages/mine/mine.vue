@@ -9,32 +9,22 @@
 			<!-- <image :src="avatorSrc" class="user-avator"></image> -->
 			<view class="info-box">
 				<text class="user-name">{{userInfo.userName}}</text>
-				<!-- <text class="user-id">{{userInfo.userId}}</text> -->
 				<text class="user-id">{{userInfo.userId}}</text>
 			</view>
 		</view>
-
-		<view class="user-feature-list">
-			<view class="user-feature-list-item" @click="goto('/minepkg/public_building/public_building')">
-				<image src="/static/mine_icons/building.png" class="icon"></image>
-				<text class="user-service-name">公建芯造</text>
-				<image src="/static/mine_icons/left.png" class="left-icon"></image>
-			</view>
-			<view class="user-feature-list-item" @click="goto('/minepkg/house_building/house_building')">
-				<image src="/static/mine_icons/house.png" class="icon"></image>
-				<text class="user-service-name">房屋芯造</text>
-				<image src="/static/mine_icons/left.png" class="left-icon"></image>
-			</view>
-			<view class="user-feature-list-item" @click="goto('/minepkg/customer_service/customer_service')">
-				<image src="/static/mine_icons/service.png" class="icon"></image>
-				<text class="user-service-name">客服中心</text>
-				<image src="/static/mine_icons/left.png" class="left-icon"></image>
-			</view>
-			<view class="user-feature-list-item" @click="goto('/minepkg/change_password/change_password')">
-				<image src="/static/mine_icons/pwd.png" class="icon"></image>
-				<text class="user-service-name">修改密码</text>
-				<image src="/static/mine_icons/left.png" class="left-icon"></image>
-			</view>
+		<view class="card">
+			<u-cell size="large" :iconStyle="iconStyle" title="公建芯造" isLink icon="/static/mine_icons/building.png"
+				@click="goto('/minepkg/public_building/public_building')">
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="房屋芯造" isLink icon="/static/mine_icons/house.png"
+				 @click="goto('/minepkg/house_building/house_building')">
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
+				@click="goto('/minepkg/customer_service/customer_service')">
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="修改密码" isLink icon="/static/mine_icons/pwd.png"
+				@click="goto('/minepkg/change_password/change_password')">
+			</u-cell>
 		</view>
 		<view class="follow-me">
 			<image src="/static/login_form_icons/logo.png" class="logo"></image>
@@ -62,7 +52,11 @@
 					userId: ''
 				},
 				avatorSrc: '',
-				roleId: ''
+				roleId: '',
+				iconStyle: {
+					width: '40rpx',
+					height: '40rpx'
+				}
 			};
 		},
 		methods: {
@@ -131,40 +125,6 @@
 		}
 
 	}
-
-	.user-feature-list {
-		background: #FFFFFF;
-		border: 5rpx solid #EBEEF5;
-		border-radius: 20rpx;
-		display: flex;
-		flex-direction: column;
-		margin: 44rpx 30rpx 0 30rpx;
-
-		.user-feature-list-item {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			height: 100rpx;
-			border-bottom: 1rpx solid #efefef;
-
-			.icon {
-				margin-left: 30rpx;
-				width: 40rpx;
-				height: 40rpx;
-			}
-
-			.user-service-name {
-				margin-left: 35rpx;
-			}
-
-			.left-icon {
-				margin-left: 400rpx;
-				height: 28rpx;
-				width: 16rpx;
-			}
-		}
-	}
-
 	.follow-me {
 		height: 200rpx;
 		background: #FFFFFF;
@@ -211,5 +171,23 @@
 			background: linear-gradient(90deg, #E93423 0%, #FB6858 100%);
 			border-radius: 22rpx;
 		}
+	}
+
+	.card {
+		z-index: 1;
+		border: 5rpx solid #EFEFEF;
+		background: #FFFFFF;
+		border-radius: 20rpx;
+		margin-bottom: 40rpx;
+		margin: 44rpx 30rpx 0 30rpx;
+	}
+
+	.container /deep/ .uni-navbar--border {
+		border-bottom-style: none;
+	}
+
+	.container /deep/ .uni-nav-bar-text {
+
+		font-size: 36rpx;
 	}
 </style>

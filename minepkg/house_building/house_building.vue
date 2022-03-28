@@ -37,8 +37,8 @@
 				</view>
 			</view>
 		</u-popup>
-		<swiper :current="tabIndex" class="swiper-box">
-			<swiper-item class='project-progress'>
+		<view :current="tabIndex" class="swiper-box">
+			<view v-if="currentSubsection ===0" class='project-progress'>
 				<view class="project-box">
 					<view class="title" @click="goToProgress()">
 						<text>近7天 · 景观园林 ></text>
@@ -74,8 +74,8 @@
 						</view>
 					</view>
 				</view>
-			</swiper-item>
-			<swiper-item class="breaking-news">
+			</view>
+			<view v-if="currentSubsection ===1" class="breaking-news">
 				<view class="project-box">
 					<view class="title" @click="goTobreakingNews()">
 						<text>近7天 · 消防验收完成 ></text>
@@ -111,9 +111,8 @@
 						</view>
 					</view>
 				</view>
-			</swiper-item>
-		</swiper>
-
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -180,7 +179,6 @@
 				scrollInto: "",
 				showTips: false,
 				navigateFlag: false,
-				tabIndex: 0,
 			};
 		},
 		methods: {
@@ -218,10 +216,6 @@
 				uni.navigateTo({
 					url: '/minepkg/house_progress/house_progress'
 				})
-			},
-			switchTab(index) {
-				this.tabIndex = index;
-				this.scrollInto = this.tabBars[index].id;
 			},
 		}
 	}

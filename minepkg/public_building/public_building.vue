@@ -37,7 +37,7 @@
 			</view>
 		</u-popup>
 		<view class="swiper-box">
-			<view v-show="currentSubsection ===0" class='project-progress'>
+			<view v-if="currentSubsection ===0" class='project-progress'>
 				<view class="project-box">
 					<view class="title" @click="goToProgress()">
 						<text>近7天 · 景观园林 ></text>
@@ -74,7 +74,7 @@
 					</view>
 				</view>
 			</view>
-			<view v-show="currentSubsection ===1" class="breaking-news">
+			<view v-if="currentSubsection ===1" class="breaking-news">
 				<view class="project-box">
 					<view class="title" @click="goTobreakingNews()">
 						<text>近7天 · 消防验收完成 ></text>
@@ -175,7 +175,6 @@
 				scrollInto: "",
 				showTips: false,
 				navigateFlag: false,
-				tabIndex: 0,
 			};
 		},
 		methods: {
@@ -214,48 +213,6 @@
 					url: '/minepkg/progress_detail/progress_detail'
 				})
 			},
-
-			// clearTabData(e) {
-			// 	this.newsList[e].data.length = 0;
-			// 	this.newsList[e].loadingText = "加载更多...";
-			// },
-			// getList(index) {
-			// 	let activeTab = this.newsList[index];
-			// 	let list = [];
-			// 	for (let i = 1; i <= 10; i++) {
-			// 		let item = Object.assign({}, newsData['data' + Math.floor(Math.random() * 5)]);
-			// 		item.id = this.newGuid();
-			// 		list.push(item);
-			// 	}
-			// 	activeTab.data = activeTab.data.concat(list);
-			// },
-			// goDetail(e) {
-			// 	if (this.navigateFlag) {
-			// 		return;
-			// 	}
-			// 	this.navigateFlag = true;
-			// 	uni.navigateTo({
-			// 		url: './detail/detail?title=' + e.title
-			// 	});
-			// 	setTimeout(() => {
-			// 		this.navigateFlag = false;
-			// 	}, 200)
-			// },
-			// close(index1, index2) {
-			// 	uni.showModal({
-			// 		content: '是否删除本条信息？',
-			// 		success: (res) => {
-			// 			if (res.confirm) {
-			// 				this.newsList[index1].data.splice(index2, 1);
-			// 			}
-			// 		}
-			// 	})
-			// },
-			// loadMore(e) {
-			// 	setTimeout(() => {
-			// 		this.getList(this.tabIndex);
-			// 	}, 500)
-			// },
 		}
 	}
 </script>
