@@ -42,6 +42,9 @@
 		onLoad() {
 			this.checkLogin()
 		},
+		onReady() {
+			//查询是否已经关注公众号
+		},
 		onShow() {
 			this.checkLogin()
 		},
@@ -63,6 +66,7 @@
 		methods: {
 			followWechat() {
 				this.showFollowCard = false
+				//跳转到关注公众号
 			},
 			checkLogin() {
 				if (uni.getStorageSync('roleId') == 0) {
