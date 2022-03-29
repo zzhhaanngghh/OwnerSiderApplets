@@ -37,7 +37,12 @@
 			};
 		},
 		methods: {
+			//更新浏览数
+			updateBrowseCount() {
+
+			},
 			goto() {
+				this.updateBrowseCount()
 				uni.navigateTo({
 					url: '/homepkg/dynamic_new_detail/dynamic_new_detail?infoId=' + this.info.infoId
 				})

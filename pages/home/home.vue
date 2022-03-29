@@ -93,13 +93,23 @@
 				})
 			},
 			houseQ() {
+				let roleId = uni.getStorageSync('roleId')
+				if (roleId == '1'){
+					uni.$showMsg('身份正审核中无法查看')
+					return
+				}
 				this.goTo('/minepkg/house_building/house_building')
 			},
 			bindProgress() {
+				let roleId = uni.getStorageSync('roleId')
+				if (roleId == '1'){
+					uni.$showMsg('身份正审核中无法查看')
+					return
+				}
 				this.goTo('/minepkg/house_progress/house_progress')
 			},
 			skipToList() {
-				this.goTo('/homepkg/house_list/house_list')
+					this.goTo('/homepkg/house_list/house_list')
 			},
 			async fetchData(form) {
 				const {

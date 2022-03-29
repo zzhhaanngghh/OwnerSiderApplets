@@ -81,7 +81,6 @@
 				this.statementData = res.body.text
 			},
 			goto(url) {
-				// this.userIsExist()
 				uni.navigateTo({
 					url: url
 				})

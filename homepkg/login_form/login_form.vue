@@ -22,6 +22,9 @@
 <script>
 	import store from '@/store/store.js'
 	export default {
+		onLoad() {
+			this.getCode()
+		},
 		data() {
 			return {
 				phone: '',
@@ -41,13 +44,40 @@
 				}
 				formData.userName = ''
 				formData.userType = '1'
-				formData.wxId = uni.getStorageSync('openId')
+				if (!uni.getStorageSync('openId')) {
+					this.getCode();
+					formData.wxId = this.pathCode()
+				}else{
+					formData.wxId = uni.getStorageSync('openId')
+				}
 				
+
+				console.log(formData)
 				this.fecthData(formData)
 				this.getUserInfo()
-				uni.switchTab({
-					url: "/pages/home/home"
+			},
+			getCode() {
+				uni.login({
+					onlyAuthorize: true,
+					success(e) {
+						console.log('获取的code：' + e.code);
+						store.dispatch('user/setCODE', e.code)
+					}
 				})
+			},
+			pathCode() {
+				const code = store.getters['user/code']
+				// console.log('设置的code：' + code)
+				this.getOpenId(code)
+			},
+			async getOpenId(code) {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+					code: code
+				})
+				store.dispatch('user/setOpenID', res.body)
+				return res.body
 			},
 			async getUserInfo() {
 				const {
@@ -61,8 +91,11 @@
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
 				}
-			
+
 			},
 			async fecthData(form) {
 				const {

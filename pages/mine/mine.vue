@@ -17,13 +17,13 @@
 				@click="goto('/minepkg/public_building/public_building')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="房屋芯造" isLink icon="/static/mine_icons/house.png"
-				 @click="goto('/minepkg/house_building/house_building')">
+				@click="goto('/minepkg/house_building/house_building')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
 				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="修改密码" isLink icon="/static/mine_icons/pwd.png"
-				@click="goto('/minepkg/change_password/change_password')">
+			<u-cell v-if="showPwd" size="large" :iconStyle="iconStyle" title="修改密码" isLink
+				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
 			</u-cell>
 		</view>
 		<view class="follow-me">
@@ -39,11 +39,11 @@
 
 <script>
 	export default {
-		onReady() {
-			this.checkFeatures()
+		onLoad() {
+			this.checkLogin()
 		},
 		onShow() {
-			this.getUserInfo()
+			this.checkLogin()
 		},
 		data() {
 			return {
@@ -52,7 +52,7 @@
 					userId: ''
 				},
 				avatorSrc: '',
-				roleId: '',
+				showPwd: false,
 				iconStyle: {
 					width: '40rpx',
 					height: '40rpx'
@@ -60,10 +60,15 @@
 			};
 		},
 		methods: {
-			checkFeatures() {
-				const role = uni.getStorageSync('roleId')
-				if (role == '1') {
-					console.log("succeess")
+			checkLogin() {
+				if (uni.getStorageSync('roleId') == 0) {
+					this.showPwd=false
+					this.userInfo.userName = '去登录'
+					this.userInfo.userId = '-'
+					this.avatorSrc = ''
+				}else{
+					this.showPwd=true
+					this.getUserInfo()
 				}
 			},
 			getUserInfo() {
@@ -72,7 +77,12 @@
 				this.userInfo.userId = uni.getStorageSync('userId')
 			},
 			goto(url) {
-				console.log("即将进入：" + url)
+				if (!this.showPwd) {
+					uni.navigateTo({
+						url: '/homepkg/login_form/login_form'
+					})
+					return
+				}
 				uni.navigateTo({
 					url: url
 				})
@@ -125,6 +135,7 @@
 		}
 
 	}
+
 	.follow-me {
 		height: 200rpx;
 		background: #FFFFFF;

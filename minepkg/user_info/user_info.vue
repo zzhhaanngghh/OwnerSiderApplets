@@ -18,7 +18,9 @@
 				<u-cell title="会员" :value="isMember" size="large"></u-cell>
 			</u-cell-group>
 		</view>
-		<button class="btn" @click="exit()">退出登录</button>
+		<button class="btn" @click="() => showModal = true">退出登录</button>
+		<u-modal content="是否确认退出登录？" :show="showModal" showCancelButton closeOnClickOverlay @confirm="confirm"
+			@cancel="() => showModal = false" @close="() => showModal = false"></u-modal>
 	</view>
 </template>
 
@@ -34,6 +36,7 @@
 		},
 		data() {
 			return {
+				showModal:false,
 				userName: uni.getStorageSync('userName'),
 				phone: uni.getStorageSync('phone'),
 				isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
@@ -42,6 +45,13 @@
 			};
 		},
 		methods: {
+			confirm(){
+				uni.setStorageSync('roleId', 0)
+				uni.switchTab({
+					url: '/pages/mine/mine'
+				})
+				uni.$http.get(uni.$http.baseURL + '/user/loginOut')
+			},
 			// 新增图片
 			async afterRead(event) {
 				// console.log(event)
@@ -92,17 +102,6 @@
 				uni.navigateTo({
 					url: url
 				})
-			},
-			exit() {
-				uni.showModal({
-					content: '是否确认退出登录？',
-					cancelColor: '#E62129',
-					success() {
-						uni.switchTab({
-							url: '/pages/mine/mine'
-						})
-					}
-				})
 			}
 		}
 	}
@@ -112,6 +111,9 @@
 	.container {
 		padding: 20rpx 30rpx 110rpx 30rpx;
 		background-color: #efefef;
+		/deep/ .u-modal__content{
+			text-align: center;
+		}
 	}
 
 	.card {
