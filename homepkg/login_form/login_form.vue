@@ -23,7 +23,7 @@
 	import store from '@/store/store.js'
 	export default {
 		onLoad() {
-			this.getCode()
+			// this.getCode()
 		},
 		data() {
 			return {

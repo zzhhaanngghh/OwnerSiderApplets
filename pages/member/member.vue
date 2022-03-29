@@ -1,19 +1,28 @@
 <template>
 	<view>
-		<empty-data-tip v-show="false"></empty-data-tip>
-		<uni-fab :pattern="pattern" horizontal="right" vertical="bottom" popMenu="false" @fabClick="createHouse()" />
-		<view class="house-card" @click="goToProject()">
-			<view class="house-top">
-				<image src="/static/house_info_icons/building.png" class="left-icon"></image>
-				<text class="house-name">轻松地产</text>
-				<text class="house-status">待审核</text>
-			</view>
-			<view class="house-buttom">
-				<text class="project-name"> 轻松项目</text>
-				<text class="house-type">35栋·4单元·1489·两室一厅</text>
-				<text class="house-address">深圳市龙华区油松科技大厦</text>
+		<view class="fab"  @click="createHouse()" >
+			<image src="/static/plus-circle-fill.png" class="pix"></image>
+		</view>
+		<view class="hosue-list" v-if="houseList.length">
+			<view class="house-card" @click="goToProject()">
+				<view class="house-top">
+					<image src="/static/house_info_icons/building.png" class="left-icon"></image>
+					<text class="house-name">轻松地产</text>
+					<text class="house-status">待审核</text>
+				</view>
+				<view class="house-buttom">
+					<text class="project-name"> 轻松项目</text>
+					<text class="house-type">35栋·4单元·1489·两室一厅</text>
+					<text class="house-address">深圳市龙华区油松科技大厦</text>
+				</view>
 			</view>
 		</view>
+		<view class="empty" v-else>
+			<u-empty mode="car" text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
+				icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
+			</u-empty>
+		</view>
+
 	</view>
 </template>
 
@@ -23,10 +32,31 @@
 			return {
 				pattern: {
 					buttonColor: "#E62129"
-				}
+				},
+				houseList: []
 			};
 		},
+		onReady() {
+			this.fecthData()
+		},
 		methods: {
+			async fecthData() {
+				// estateId (string, optional): 房产id 或者 楼板id ,
+				// estateType (integer, optional): 1-房产信息 2-楼盘信息 ,
+				// roleId (string, optional): 用户角色 2-户主 3-开发商 4-驻场人员 ,
+				// userId (string, optional): 驻场人员id
+
+				let fecthParams = {}
+				// fecthParams.userId = uni.getStorageSync('userId')
+				// fecthParams.roleId = 2
+				// fecthParams.estateType = 1
+				fecthParams.status = 1
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/realEstate/realEstateList', {
+					status: 1
+				})
+			},
 			goTo(URL) {
 				uni.navigateTo({
 					url: URL
@@ -104,6 +134,15 @@
 				margin-top: 16rpx;
 				margin-bottom: 38rpx;
 			}
+		}
+	}
+	.fab{
+		position: fixed;
+		right: 10rpx;
+		bottom: 70rpx;
+		.pix{
+			width: 120rpx;
+			height: 120rpx;
 		}
 	}
 </style>
