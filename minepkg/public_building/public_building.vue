@@ -31,8 +31,8 @@
 					</view>
 				</view>
 				<view class="btns">
-					<button class="btn reset" text="重置">重置</button>
-					<button class="btn agree" type="error" text="确认">确认</button>
+					<button class="btn reset">重置</button>
+					<button class="btn agree" type="error">确认</button>
 				</view>
 			</view>
 		</u-popup>

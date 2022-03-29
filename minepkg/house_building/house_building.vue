@@ -7,7 +7,7 @@
 		<view class="sticky">
 			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 		</view>
-		<u-popup ref="popup" background-color="#fff" @change="change">
+		<u-popup ref="popup" mode="right" @change="change" :show="show">
 			<view class="popup-content">
 				<view class="base-content">
 					<text>时间筛选</text>
@@ -32,8 +32,8 @@
 					</view>
 				</view>
 				<view class="btns">
-					<u-button class="btn" text="重置" @click="close()"></u-button>
-					<u-button class="btn" type="error" text="确认" @click="agree()"></u-button>
+					<u-button class="btn reset " @click="close()">重置</u-button>
+					<u-button class="btn agree" type="error" @click="agree()">确认</u-button>
 				</view>
 			</view>
 		</u-popup>
@@ -332,7 +332,7 @@
 
 			.btn {
 				width: 220rpx;
-				border: 1px solid #EC4C42;
+				border: 1rpx solid #EC4C42;
 			}
 
 			.agree {
