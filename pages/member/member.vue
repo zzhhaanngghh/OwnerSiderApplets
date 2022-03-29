@@ -141,8 +141,8 @@
 		right: 10rpx;
 		bottom: 70rpx;
 		.pix{
-			width: 120rpx;
-			height: 120rpx;
+			width: 100rpx;
+			height: 100rpx;
 		}
 	}
 </style>

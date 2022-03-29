@@ -26,13 +26,13 @@
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
 			</u-cell>
 		</view>
-		<view class="follow-me">
+		<view class="follow-me" v-if="showFollowCard">
 			<image src="/static/login_form_icons/logo.png" class="logo"></image>
 			<view class="content">
 				<text class="name">公众号名称：</text>
 				<text class="summary">公众号简介</text>
 			</view>
-			<button type="default" class="follow">关注</button>
+			<button type="default" class="follow" @click="followWechat">关注</button>
 		</view>
 	</view>
 </template>
@@ -47,6 +47,7 @@
 		},
 		data() {
 			return {
+				showFollowCard: true,
 				userInfo: {
 					userName: '',
 					userId: ''
@@ -60,14 +61,17 @@
 			};
 		},
 		methods: {
+			followWechat() {
+				this.showFollowCard = false
+			},
 			checkLogin() {
 				if (uni.getStorageSync('roleId') == 0) {
-					this.showPwd=false
+					this.showPwd = false
 					this.userInfo.userName = '去登录'
 					this.userInfo.userId = '-'
 					this.avatorSrc = ''
-				}else{
-					this.showPwd=true
+				} else {
+					this.showPwd = true
 					this.getUserInfo()
 				}
 			},
