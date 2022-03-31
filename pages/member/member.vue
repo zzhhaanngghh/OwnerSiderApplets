@@ -22,7 +22,7 @@
 				icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 			</u-empty>
 		</view>
-		<!-- <u-modal :show="showUToast" title="待审核" content='无查看权限' icon="/static/checked.png"></u-modal> -->
+		<VisualModal :show="showUToast" icon="/static/checked.png" title="待审核" content="无查看权限"></VisualModal>
 	</view>
 </template>
 
@@ -68,11 +68,11 @@
 			},
 			goToProject() {
 				console.log('click')
-				// this.showUToast = true
-				uni.showToast({
-					image:"/static/checked.png",
-					title:'待审核\r\n无查看权限'
+				this.showUToast = true
+				uni.$u.sleep(800).then(() => {
+					this.showUToast = false
 				})
+
 				// this.goTo('/memberpkg/house_particulars/house_particulars')
 			},
 			createHouse() {
