@@ -99,7 +99,8 @@
 		}
 
 		&__content {
-			padding: 12px 25px 25px 25px;
+			text-align: center;
+			padding: 12rpx 25rpx 25rpx 25rpx;
 			@include flex;
 			justify-content: center;
 

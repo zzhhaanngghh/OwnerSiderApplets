@@ -3,24 +3,24 @@
 	<view>
 		<view class="change-pwd">
 			<view class="base-input">
-				<input class="input"  v-model='oldPwd' :type="passwordType" clearable placeholder="请输入原密码" />
+				<input class="input" v-model='oldPwd' :type="passwordType" clearable placeholder="请输入原密码" />
 				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
 				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<view class="base-input">
-				<input class="input"  v-model='newPwd' :type="passwordType" clearable
-					placeholder="请输入新密码" />
+				<input class="input" v-model='newPwd' :type="passwordType" clearable placeholder="请输入新密码" />
 				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
 				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<view class="base-input">
-				<input class="input"  v-model='repeatPwd' :type="passwordType" clearable
-					placeholder="请输入新密码" />
+				<input class="input" v-model='repeatPwd' :type="passwordType" clearable placeholder="请输入新密码" />
 				<image v-show="showPwd" src="/static/hidden-eye.png" @click.stop="showKey" class="eye"></image>
 				<image v-show="!showPwd" src="/static/show-eye.png" @click.stop="showKey" class="eye"></image>
 			</view>
 			<button type="default" class="btn" @click="changePwd()">确定</button>
 		</view>
+		<VisualModal :show="showModal" title="修改成功" content="请重新登录" icon="/static/other_icons/success.png">
+		</VisualModal>
 	</view>
 </template>
 
@@ -28,6 +28,7 @@
 	export default {
 		data() {
 			return {
+				showModal: false,
 				oldPwd: '',
 				repeatPwd: '',
 				newPwd: '',
@@ -63,9 +64,12 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
 				console.log(res)
 				if (res.message == '成功') {
-					uni.$showMsg('修改密码成功！', 'success')
-					uni.navigateBack({
-						delta: 1
+					this.showModal = true
+					uni.$u.sleep(800).then(() => {
+						this.showModal = false
+						uni.navigateBack({
+							delta: 1
+						})
 					})
 				} else {
 					uni.$showMsg('修改密码失败！', 'error')
@@ -91,6 +95,7 @@
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
 			line-height: 88rpx;
+
 			.eye {
 				z-index: 999;
 				position: absolute;

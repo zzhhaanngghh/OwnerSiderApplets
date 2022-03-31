@@ -1,22 +1,16 @@
 <template>
 	<view>
 		<!-- 新增绑定房源 -->
-		<bind-house-form @click="goto()"></bind-house-form>
-		<!-- <button @click="sumbitData()" class="house-btn-sumbit">提交</button> -->
+		<bind-house-form @click="goto()" btn="提交"></bind-house-form>
 	</view>
 </template>
 
 <script>
 	export default {
 		data() {
-			return {
-
-			};
+			return {};
 		},
 		methods: {
-			sumbitData() {
-				uni.$showMsg("提交成功","success")
-			},
 			goto() {
 				uni.switchTab({
 					url: '/pages/mine/mine'

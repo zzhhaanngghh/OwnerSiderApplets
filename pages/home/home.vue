@@ -43,6 +43,8 @@
 			</view>
 
 		</view>
+		<VisualModal :show="showModal" :content="content" icon="/static/checked.png">
+		</VisualModal>
 	</view>
 </template>
 
@@ -50,6 +52,8 @@
 	export default {
 		data() {
 			return {
+				content: '身份正审核中 无法查看',
+				showModal: false,
 				swiperList: [],
 				infoList: [],
 				//是否正在请求数据
@@ -92,24 +96,30 @@
 					url: url
 				})
 			},
+			showModalSwicth() {
+				this.showModal = true
+				uni.$u.sleep(800).then(() => {
+					this.showModal = false
+				})
+			},
 			houseQ() {
 				let roleId = uni.getStorageSync('roleId')
-				if (roleId == '1'){
-					uni.$showMsg('身份正审核中无法查看')
+				if (roleId == '1') {
+					this.showModalSwicth()
 					return
 				}
 				this.goTo('/minepkg/house_building/house_building')
 			},
 			bindProgress() {
 				let roleId = uni.getStorageSync('roleId')
-				if (roleId == '1'){
-					uni.$showMsg('身份正审核中无法查看')
+				if (roleId == '1') {
+					this.showModalSwicth()
 					return
 				}
 				this.goTo('/minepkg/house_progress/house_progress')
 			},
 			skipToList() {
-					this.goTo('/homepkg/house_list/house_list')
+				this.goTo('/homepkg/house_list/house_list')
 			},
 			async fetchData(form) {
 				const {

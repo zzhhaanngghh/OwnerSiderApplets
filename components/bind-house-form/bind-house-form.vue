@@ -5,7 +5,7 @@
 			<view class="form-item">
 				<image src="/static/house_info_icons/house_location.png" class="icon"></image>
 				<view class="title">地产位置</view>
-				<input class="form-input" name="address" placeholder="请输入地产位置"  />
+				<input class="form-input" name="address" placeholder="请输入地产位置" />
 			</view>
 			<view class="form-item">
 				<image src="/static/house_info_icons/house_name.png" class="icon"></image>
@@ -38,17 +38,26 @@
 				<input class="form-input" name="estateType" placeholder="请选择房型" />
 			</view>
 			<view class="form-item">
-				<button class="form-btn" form-type="submit" @click="push()">提交</button>
+				<button class="form-btn" form-type="submit">提交</button>
 			</view>
 		</form>
+		<VisualModal :show="showModal" title="提交成功" :content="content" :icon="iconUrl">
+		</VisualModal>
 	</view>
 </template>
 
 <script>
 	export default {
+		props: {
+			btn: String
+		},
+		onReady() {
+			this.prepareRender()
+		},
 		name: "bind-house-form",
 		data() {
 			return {
+				iconUrl: '/static/other_icons/success.png',
 				address: "",
 				building: 0,
 				estateId: "",
@@ -57,15 +66,25 @@
 				num: 0,
 				projectName: "",
 				unit: 0,
+				showModal: false,
+				content: ''
 			};
 		},
 		methods: {
+			prepareRender() {
+				if (this.btn === '提交') {
+					this.content = ''
+				} else {
+					this.content = '请耐心等待工作人员审核 审核结果将以手机短信通知 '
+				}
+			},
 			formSubmit: function(e) {
 				const data = e.detail.value
 				data.building = Number(e.detail.value.building)
 				data.num = Number(e.detail.value.num)
 				data.unit = Number(e.detail.value.unit)
 				this.bindHouse(data)
+
 			},
 			async bindHouse(data) {
 				const {
@@ -73,12 +92,12 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/realEstate/bind', data)
 				console.log(res)
 				if (res.message == '成功') {
-					uni.$showMsg('绑定成功！', 'success')
-					this.$emit('click')
+					this.showModal = true
+					uni.$u.sleep(800).then(() => {
+						this.showModal = false
+						this.$emit('click')
+					})
 				}
-			},
-			push() {
-				this.$emit('click')
 			}
 		}
 	}

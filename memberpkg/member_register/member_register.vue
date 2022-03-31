@@ -38,20 +38,6 @@
 			},
 			submitHousingInformation() {
 				this.current = 2
-				uni.showToast({
-					title: "提交成功,请耐心等待工作人员审核 审核结果将以手机短信通知",
-					icon: "none",
-					// image: '/static/other_icons/success.png'
-				})
-				// this.$refs.uToast.show({
-				// 	message: '提交成功,请耐心等待工作人员审核 审核结果将以手机短信通知',
-
-				// 	complete() {
-				// 		// params.url && uni.navigateTo({
-				// 		// 	url: params.url
-				// 		// })
-				// 	}
-				// })
 			},
 			nextPage() {
 				this.current += 1
@@ -71,9 +57,11 @@
 		flex-direction: column;
 		background-color: #f5f5f5;
 		height: 100%;
+
 		.step {
 			margin-top: 10rpx;
 			background-color: #f5f5f5;
+
 			.u-steps-item {
 
 				font-weight: 500;

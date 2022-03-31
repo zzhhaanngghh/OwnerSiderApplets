@@ -3,7 +3,7 @@
 	<view>
 		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
 			<view class="avatar">
-				<u-upload @afterRead="afterRead"  name="1" :maxCount="1" :previewFullImage="false">
+				<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false">
 					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
 				</u-upload>
 				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
@@ -14,7 +14,6 @@
 			</view>
 			<view class="form-item ">
 				<view class="title">手机号码:</view>
-				<!-- <input class="form-input" name="input" placeholder="" /> -->
 				<button class="form-phone" open-type="getPhoneNumber"
 					@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
 			</view>
@@ -75,7 +74,7 @@
 				formData.phone = this.phone_num
 				formData.roleId = '1'
 				formData.wxId = uni.getStorageSync('openId')
-				formData.userName=uni.getStorageSync('userName')
+				formData.userName = uni.getStorageSync('userName')
 				formData.password = ''
 				console.log('form发生了submit事件，携带数据为：' + JSON.stringify(formData))
 				// uni.showModal({
@@ -148,6 +147,7 @@
 		margin-top: 40rpx;
 		padding-left: 95rpx;
 		padding-right: 95rpx;
+		color: #999999;
 
 		.title {
 			font-size: 28rpx;
@@ -156,15 +156,19 @@
 			margin-bottom: 30rpx;
 		}
 
+		.form-phone,
 		.form-input {
 			padding-left: 60rpx;
 			height: 88rpx;
-			background: #FFFFFF;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
+			border-color: transparent;
 			font-size: 28rpx;
-			font-weight: bold;
-			color: #333333;
+			color: #999999;
+		}
+
+		.form-input {
+			background: #FFFFFF;
 		}
 
 		.form-btn {
@@ -177,9 +181,8 @@
 		}
 
 		.form-phone {
-			height: 88rpx;
-			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
-			border-radius: 44rpx;
+			display: inline-flexbox;
+			text-align: left;
 		}
 	}
 </style>
