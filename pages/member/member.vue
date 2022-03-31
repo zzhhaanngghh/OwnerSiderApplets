@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<view class="fab"  @click="createHouse()" >
+		<view class="fab" @click="createHouse()">
 			<image src="/static/plus-circle-fill.png" class="pix"></image>
 		</view>
 		<view class="hosue-list" v-if="houseList.length">
@@ -22,7 +22,7 @@
 				icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 			</u-empty>
 		</view>
-
+		<!-- <u-modal :show="showUToast" title="待审核" content='无查看权限' icon="/static/checked.png"></u-modal> -->
 	</view>
 </template>
 
@@ -33,7 +33,8 @@
 				pattern: {
 					buttonColor: "#E62129"
 				},
-				houseList: []
+				houseList: [],
+				showUToast: false
 			};
 		},
 		onReady() {
@@ -53,8 +54,11 @@
 				fecthParams.status = 1
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/realEstate/realEstateList', {
+				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/realEstateList', {
 					status: 1
+				})
+				this.houseList.push({
+					key: new Date()
 				})
 			},
 			goTo(URL) {
@@ -63,7 +67,13 @@
 				})
 			},
 			goToProject() {
-				this.goTo('/memberpkg/house_particulars/house_particulars')
+				console.log('click')
+				// this.showUToast = true
+				uni.showToast({
+					image:"/static/checked.png",
+					title:'待审核\r\n无查看权限'
+				})
+				// this.goTo('/memberpkg/house_particulars/house_particulars')
 			},
 			createHouse() {
 				this.goTo('/memberpkg/bind_house/bind_house')
@@ -136,11 +146,13 @@
 			}
 		}
 	}
-	.fab{
+
+	.fab {
 		position: fixed;
 		right: 10rpx;
 		bottom: 70rpx;
-		.pix{
+
+		.pix {
 			width: 100rpx;
 			height: 100rpx;
 		}

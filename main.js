@@ -21,7 +21,8 @@ $http.baseURL = 'https://note.zjut.club'
 // 请求开始之前做一些事情
 uni.$http.beforeRequest = function(options) {
 	uni.showLoading({
-		title: "数据加载中..."
+		title: "数据加载中...",
+		mask: true
 	})
 	console.log('请求开始之前做的事:authCode')
 	console.log(uni.getStorageSync('authCode'))
@@ -31,7 +32,9 @@ uni.$http.beforeRequest = function(options) {
 }
 // 请求完成之后做一些事情
 uni.$http.afterRequest = function() {
-	uni.hideLoading()
+	uni.hideLoading({
+		fail() {}
+	})
 }
 //封装弹窗
 uni.$showMsg = function(title = '数据请求失败', icon = 'none') {
