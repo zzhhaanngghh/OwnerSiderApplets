@@ -3,39 +3,60 @@
 		<!-- 绑定房源信息 -->
 		<form @submit="formSubmit" @reset="formReset">
 			<view class="form-item">
-				<image src="/static/house_info_icons/house_location.png" class="icon"></image>
-				<view class="title">地产位置</view>
+				<view class="top">
+
+					<image src="/static/house_info_icons/house_location.png" class="icon"></image>
+					<view class="title">地产位置</view>
+				</view>
 				<input class="form-input" name="address" placeholder="请输入地产位置" />
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/house_name.png" class="icon"></image>
-				<view class="title">地产名称</view>
+				<view class="top">
+
+					<image src="/static/house_info_icons/house_name.png" class="icon"></image>
+					<view class="title">地产名称</view>
+				</view>
 				<input class="form-input" name="estateName" placeholder="请输入地产名称" />
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/project_name.png" class="icon"></image>
-				<view class="title">项目名称</view>
+				<view class="top">
+
+					<image src="/static/house_info_icons/project_name.png" class="icon"></image>
+					<view class="title">项目名称</view>
+				</view>
 				<input class="form-input" name="projectName" placeholder="请输入项目名称" />
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/building.png" class="icon"></image>
-				<view class="title">楼栋</view>
-				<input class="form-input" name="building" type="number" placeholder="请选择楼栋" />
+				<view class="top">
+					<image src="/static/house_info_icons/building.png" class="icon"></image>
+					<view class="title">楼栋</view>
+				</view>
+				<uni-combox :value="building" :border="false" @input="selectItem" :candidates="candidates"
+					placeholder="请选择楼栋" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/cell.png" class="icon"></image>
-				<view class="title">单元</view>
-				<input class="form-input" name="unit" type="number" placeholder="请选择单元" />
+				<view class="top">
+					<image src="/static/house_info_icons/cell.png" class="icon"></image>
+					<view class="title">单元</view>
+				</view>
+				<uni-combox :value="unit" :border="false" @input="selectItem" :candidates="candidates"
+					placeholder="请选择单元" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/house_num.png" class="icon"></image>
-				<view class="title">房号</view>
-				<input class="form-input" name="num" type="number" placeholder="请选择房号" />
+				<view class="top">
+					<image src="/static/house_info_icons/house_num.png" class="icon"></image>
+					<view class="title">房号</view>
+				</view>
+				<uni-combox :value="num" :border="false" @input="selectItem" :candidates="candidates"
+					placeholder="请选择房号" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
-				<image src="/static/house_info_icons/house_type.png" class="icon"></image>
-				<view class="title">房型</view>
-				<input class="form-input" name="estateType" placeholder="请选择房型" />
+				<view class="top">
+					<image src="/static/house_info_icons/house_type.png" class="icon"></image>
+					<view class="title">房型</view>
+				</view>
+				<uni-combox :value="estateType" :border="false" @input="selectItem" :candidates="candidates"
+					placeholder="请选择房型" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
 				<button class="form-btn" form-type="submit">提交</button>
@@ -57,20 +78,26 @@
 		name: "bind-house-form",
 		data() {
 			return {
+				//初始化数据
+				candidates: [], //可输入下拉框数据
 				iconUrl: '/static/other_icons/success.png',
 				address: "",
-				building: 0,
+				building: '',
 				estateId: "",
 				estateName: "",
 				estateType: "",
-				num: 0,
+				num: '',
 				projectName: "",
-				unit: 0,
+				unit: '',
 				showModal: false,
 				content: ''
 			};
 		},
 		methods: {
+			//姓名
+			selectItem(name) {
+				this.estateType = name;
+			},
 			prepareRender() {
 				if (this.btn === '提交') {
 					this.content = ''
@@ -118,22 +145,27 @@
 			display: flex;
 			flex-direction: row;
 			align-items: center;
+			justify-content: space-between;
+			
+			.top {
+				display: inline-flex;
+				align-items: center;
 
-			.icon {
-				margin-left: 21rpx;
-				width: 26rpx;
-				height: 25rpx;
-			}
+				.icon {
+					margin-left: 21rpx;
+					width: 26rpx;
+					height: 25rpx;
+				}
 
-			.title {
-				color: #333333;
-				font-weight: bold;
-				font-size: 28rpx;
-				margin-left: 15rpx;
+				.title {
+					color: #333333;
+					font-weight: bold;
+					font-size: 28rpx;
+					margin-left: 15rpx;
+				}
 			}
 
 			.form-input {
-				margin-right: 15rpx;
 				text-align: right;
 			}
 

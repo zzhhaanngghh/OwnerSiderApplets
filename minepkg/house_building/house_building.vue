@@ -1,128 +1,184 @@
 <template>
-	<view class="tabs">
-		<!-- 房屋芯造 -->
-		<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000" @change="changeSub"
-			fontSize='24'>
-		</u-subsection>
-		<view class="sticky">
-			<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
+	<view>
+		<u-navbar :fixed="false" autoBack>
+			<view slot="center" @click="()=>this.showPicker=true">
+				<view class="nav-title">
+					<text class="title">{{ title }}</text>
+					<u-icon v-if="title!=='房屋芯造'" name="arrow-down"></u-icon>
+				</view>
+			</view>
+		</u-navbar>
+		<view class="tabs">
+			<!-- 房屋芯造 -->
+			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
+				@change="changeSub" fontSize='24'>
+			</u-subsection>
+			<view class="sticky">
+				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
+			</view>
+			<u-popup ref="popup" mode="right" @change="change" :show="show">
+				<view class="popup-content">
+					<view class="base-content">
+						<text>时间筛选</text>
+						<view class="taglist">
+							<!-- 单选 -->
+							<view class="tag" v-for="(item, index) in timeRadios" :key="index">
+								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
+									@click="radioClick" shape="circle">
+								</u-tag>
+							</view>
+						</view>
+					</view>
+					<view class="base-content">
+						<text>分类筛选</text>
+						<view class="taglist">
+							<!-- 单选 -->
+							<view class="tag" v-for="(item, index) in sortRadios" :key="index">
+								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
+									@click="sortRadiosClick" shape="circle">
+								</u-tag>
+							</view>
+						</view>
+					</view>
+					<view class="btns">
+						<u-button class="btn reset " @click="close()">重置</u-button>
+						<u-button class="btn agree" type="error" @click="agree()">确认</u-button>
+					</view>
+				</view>
+			</u-popup>
+			<view class="swiper-box">
+
+				<view v-if="currentSubsection ===0" class='project-progress'>
+					<view v-if="roleId=='1'">
+						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
+							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
+						</u-empty>
+					</view>
+					<view v-else-if="progressData.length">
+						<view class="project-box">
+							<view class="title" @click="goToProgress()">
+								<text>近7天 · 景观园林 ></text>
+							</view>
+							<view class="pixs">
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+							</view>
+						</view>
+					</view>
+					<view v-else>
+						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
+							textSize="24rpx" marginTop="378rpx">
+						</u-empty>
+					</view>
+				</view>
+				<view v-if="currentSubsection ===1" class="breaking-news">
+					<view v-if="roleId=='1'">
+						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
+							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
+						</u-empty>
+					</view>
+					<view v-else-if="progressData.length">
+						<view class="project-box">
+							<view class="title" @click="goTobreakingNews()">
+								<text>近7天 · 消防验收完成 ></text>
+							</view>
+							<view class="pixs">
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+								<view class="pix-box">
+									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+							</view>
+						</view>
+					</view>
+					<view v-else>
+						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
+							textSize="24rpx" marginTop="378rpx">
+						</u-empty>
+					</view>
+				</view>
+			</view>
 		</view>
-		<u-popup ref="popup" mode="right" @change="change" :show="show">
-			<view class="popup-content">
-				<view class="base-content">
-					<text>时间筛选</text>
-					<view class="taglist">
-						<!-- 单选 -->
-						<view class="tag" v-for="(item, index) in timeRadios" :key="index">
-							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-								@click="radioClick" shape="circle">
-							</u-tag>
-						</view>
-					</view>
-				</view>
-				<view class="base-content">
-					<text>分类筛选</text>
-					<view class="taglist">
-						<!-- 单选 -->
-						<view class="tag" v-for="(item, index) in sortRadios" :key="index">
-							<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-								@click="sortRadiosClick" shape="circle">
-							</u-tag>
-						</view>
-					</view>
-				</view>
-				<view class="btns">
-					<u-button class="btn reset " @click="close()">重置</u-button>
-					<u-button class="btn agree" type="error" @click="agree()">确认</u-button>
-				</view>
-			</view>
-		</u-popup>
-		<view :current="tabIndex" class="swiper-box">
-			<view v-if="currentSubsection ===0" class='project-progress'>
-				<view class="project-box">
-					<view class="title" @click="goToProgress()">
-						<text>近7天 · 景观园林 ></text>
-					</view>
-					<view class="pixs">
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view v-if="currentSubsection ===1" class="breaking-news">
-				<view class="project-box">
-					<view class="title" @click="goTobreakingNews()">
-						<text>近7天 · 消防验收完成 ></text>
-					</view>
-					<view class="pixs">
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-						<view class="pix-box">
-							<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-							<view class="buttom">
-								<text class="photographer">拍摄者：赵四</text>
-								<text class="date">11/21 15:27</text>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
+		<u-picker :show="showPicker" :columns="columns" @confirm="confirm" @cancel="()=>this.showPicker=false"
+			title="选择项目"></u-picker>
 	</view>
 </template>
 
 <script>
 	export default {
 		onLoad() {
-			console.log("已经到达目的地")
+			this.roleId = uni.getStorageSync('roleId')
+			// this.roleId = 1
+		},
+		onReady() {
+			if (this.roleId == '1') {
+				this.title = "房屋芯造"
+			} else {
+				this.title = "青松小区"
+			}
 		},
 		data() {
 			return {
+				showPicker: false,
+				progressData: [],
+				title: '房屋芯造',
 				list: ['我家进度', '我家品质'],
 				currentSubsection: 0,
 				timeRadios: [{
@@ -179,9 +235,18 @@
 				scrollInto: "",
 				showTips: false,
 				navigateFlag: false,
+				columns: [
+					['轻松', '爱芯房', '这个']
+				],
 			};
 		},
 		methods: {
+			//切换
+			confirm(e) {
+				console.log('confirm', e);
+				this.title = e.value[0]
+				this.showPicker = false
+			},
 			changeSub(index) {
 				this.currentSubsection = index
 				console.log(index)
@@ -360,5 +425,30 @@
 			background-color: #FFF;
 			// text-align: center;
 		}
+	}
+
+	.nav-title {
+		font-size: 28rpx;
+		display: inline-flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		margin-left: 20rpx;
+
+		.title {
+			overflow: hidden;
+			/* #ifndef APP-NVUE */
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			/* #endif */
+			/* #ifdef APP-NVUE */
+			lines: 1;
+			text-overflow: ellipsis;
+			/* #endif */
+		}
+	}
+
+	.nav-container /deep/ .uni-nav-bar-text {
+		font-size: 36rpx;
 	}
 </style>

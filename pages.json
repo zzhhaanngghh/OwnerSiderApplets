@@ -142,7 +142,8 @@
 		}, {
 			"path": "public_building/public_building",
 			"style": {
-				"navigationBarTitleText": "公建芯造",
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "white",
 				"enablePullDownRefresh": false
 			}
 
@@ -170,8 +171,8 @@
 		}, {
 			"path": "house_building/house_building",
 			"style": {
-				"navigationBarTitleText": "房屋芯造",
-				"enablePullDownRefresh": false
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "white"
 			}
 
 		}]
