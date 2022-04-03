@@ -110,7 +110,7 @@
 			content: '';
 			display: box;
 			width: 100%;
-			background-image: url('https://s3.bmp.ovh/imgs/2022/03/a2345772be5ff6ed.png');
+			background-image: url('https://s3.bmp.ovh/imgs/2022/04/03/474d62e6a416abc4.png');
 			height: 548rpx;
 			position: absolute;
 			border-radius: 0 0 50% 50%;
