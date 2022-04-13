@@ -48,15 +48,12 @@
 				// userId (string, optional): 驻场人员id
 
 				let fecthParams = {}
-				// fecthParams.userId = uni.getStorageSync('userId')
-				// fecthParams.roleId = 2
-				// fecthParams.estateType = 1
-				fecthParams.status = 1
+				fecthParams.userId = uni.getStorageSync('userId')
+				fecthParams.roleId = '2'
+				fecthParams.estateType = 2
 				const {
 					data
-				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/realEstateList', {
-					status: 1
-				})
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', fecthParams)
 				this.houseList.push({
 					key: new Date()
 				})

@@ -1,7 +1,6 @@
 <template>
 	<view class="container">
 		<!-- 我的 -->
-		<!-- <image src="/static/mine_icons/back.png" class="back"></image> -->
 		<u-navbar title="我的" leftIconSize='0' bgColor="transparent" titleStyle="color:'#000000'">
 		</u-navbar>
 		<view class="user-info">

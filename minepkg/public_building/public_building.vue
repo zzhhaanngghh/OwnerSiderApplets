@@ -167,6 +167,7 @@
 			// this.roleId = 1
 		},
 		onReady() {
+			this.getColumns()
 			if (this.roleId == '1') {
 				this.title = "公建芯造"
 			} else {
@@ -241,6 +242,11 @@
 			};
 		},
 		methods: {
+			async getColumns() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
+			},
 			confirm(e) {
 				console.log('confirm', e);
 				this.title = e.value[0]
@@ -441,6 +447,7 @@
 		align-items: center;
 		justify-content: flex-start;
 		margin-left: 20rpx;
+
 		.title {
 			// width: 180rpx;
 			overflow: hidden;

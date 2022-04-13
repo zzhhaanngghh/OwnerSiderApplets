@@ -31,15 +31,15 @@
 					<image src="/static/house_info_icons/building.png" class="icon"></image>
 					<view class="title">楼栋</view>
 				</view>
-				<uni-combox :value="building" :border="false" @input="selectItem" :candidates="candidates"
-					placeholder="请选择楼栋" style="width: 200rpx;"></uni-combox>
+				<uni-combox :value="building" :border="false" @input="selectItemBuilding"
+					:candidates="candidatesBuilding" placeholder="请选择楼栋" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
 				<view class="top">
 					<image src="/static/house_info_icons/cell.png" class="icon"></image>
 					<view class="title">单元</view>
 				</view>
-				<uni-combox :value="unit" :border="false" @input="selectItem" :candidates="candidates"
+				<uni-combox :value="unit" :border="false" @input="selectItemUnit" :candidates="candidatesUnit"
 					placeholder="请选择单元" style="width: 200rpx;"></uni-combox>
 			</view>
 			<view class="form-item">
@@ -47,8 +47,9 @@
 					<image src="/static/house_info_icons/house_num.png" class="icon"></image>
 					<view class="title">房号</view>
 				</view>
-				<uni-combox :value="num" :border="false" @input="selectItem" :candidates="candidates"
-					placeholder="请选择房号" style="width: 200rpx;"></uni-combox>
+				<!-- <uni-combox :value="num" :border="false" @input="selectItemNum" :candidates="candidates"
+					placeholder="请选择房号" style="width: 200rpx;"></uni-combox> -->
+				<input class="form-input" name="num" placeholder="请输入房号" />
 			</view>
 			<view class="form-item">
 				<view class="top">
@@ -79,6 +80,8 @@
 		data() {
 			return {
 				//初始化数据
+				candidatesUnit: [1, 2, 3, 4, 5, 6],
+				candidatesBuilding: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
 				candidates: [], //可输入下拉框数据
 				iconUrl: '/static/other_icons/success.png',
 				address: "",
@@ -98,12 +101,29 @@
 			selectItem(name) {
 				this.estateType = name;
 			},
-			prepareRender() {
+			selectItemUnit(value) {
+				this.unit = value
+			},
+			selectItemBuilding(value) {
+				this.building = value
+			},
+			async prepareRender() {
 				if (this.btn === '提交') {
 					this.content = ''
 				} else {
 					this.content = '请耐心等待工作人员审核 审核结果将以手机短信通知 '
 				}
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
+					type: 2
+				})
+				console.log()
+				let temp = []
+				for (let i = 0; i < data.body.length; i++) {
+					temp.push(data.body[i].constantValue)
+				}
+				this.candidates = temp
 			},
 			formSubmit: function(e) {
 				const data = e.detail.value
@@ -146,7 +166,7 @@
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
-			
+
 			.top {
 				display: inline-flex;
 				align-items: center;
