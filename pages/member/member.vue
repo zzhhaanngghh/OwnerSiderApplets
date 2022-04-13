@@ -3,17 +3,20 @@
 		<view class="fab" @click="createHouse()">
 			<image src="/static/plus-circle-fill.png" class="pix"></image>
 		</view>
-		<view class="hosue-list" v-if="houseList.length">
-			<view class="house-card" @click="goToProject()">
-				<view class="house-top">
-					<image src="/static/house_info_icons/building.png" class="left-icon"></image>
-					<text class="house-name">轻松地产</text>
-					<text class="house-status">待审核</text>
-				</view>
-				<view class="house-buttom">
-					<text class="project-name"> 轻松项目</text>
-					<text class="house-type">35栋·4单元·1489·两室一厅</text>
-					<text class="house-address">深圳市龙华区油松科技大厦</text>
+		<view v-if="houseList.length">
+			<view class="hosue-list" v-for="(house,index) in houseList" :key="index">
+				<view class="house-card" @click="goToProject()">
+					<view class="house-top">
+						<image src="/static/house_info_icons/building.png" class="left-icon"></image>
+						<text class="house-name">{{house.realEstateVO.estateName}}</text>
+						<text class="house-status">待审核</text>
+					</view>
+					<view class="house-buttom">
+						<text class="project-name"> {{house.realEstateVO.projectName}}</text>
+						<text
+							class="house-type">{{house.realEstateVO.building}}栋·{{house.realEstateVO.unit}}单元·{{house.realEstateVO.num}}·{{house.realEstateVO.estateType}}</text>
+						<text class="house-address">{{house.realEstateVO.address}}</text>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -37,7 +40,7 @@
 				showUToast: false
 			};
 		},
-		onReady() {
+		onShow() {
 			this.fecthData()
 		},
 		methods: {
@@ -50,13 +53,12 @@
 				let fecthParams = {}
 				fecthParams.userId = uni.getStorageSync('userId')
 				fecthParams.roleId = '2'
-				fecthParams.estateType = 2
+				fecthParams.estateType = 1
+				console.log(JSON.stringify(fecthParams))
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', fecthParams)
-				this.houseList.push({
-					key: new Date()
-				})
+				this.houseList = data.body
 			},
 			goTo(URL) {
 				uni.navigateTo({

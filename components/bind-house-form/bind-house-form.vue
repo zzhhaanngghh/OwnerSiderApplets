@@ -1,68 +1,46 @@
 <template>
-	<view class="form-container">
+	<view class="container">
 		<!-- 绑定房源信息 -->
-		<form @submit="formSubmit" @reset="formReset">
-			<view class="form-item">
-				<view class="top">
-
-					<image src="/static/house_info_icons/house_location.png" class="icon"></image>
-					<view class="title">地产位置</view>
+		<view class="card">
+			<u-cell size="large" :iconStyle="iconStyle" title="地产位置" icon="/static/house_info_icons/house_location.png">
+				<view slot="value">
+					<input class="form-input" v-model="address" placeholder="请输入地产位置" />
 				</view>
-				<input class="form-input" name="address" placeholder="请输入地产位置" />
-			</view>
-			<view class="form-item">
-				<view class="top">
-
-					<image src="/static/house_info_icons/house_name.png" class="icon"></image>
-					<view class="title">地产名称</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">
+				<view slot="value">
+					<input class="form-input" v-model="estateName" placeholder="请输入地产名称" />
 				</view>
-				<input class="form-input" name="estateName" placeholder="请输入地产名称" />
-			</view>
-			<view class="form-item">
-				<view class="top">
-
-					<image src="/static/house_info_icons/project_name.png" class="icon"></image>
-					<view class="title">项目名称</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png">
+				<view slot="value">
+					<input class="form-input" v-model="projectName" placeholder="请选择项目名称" @click="showPickerFun(0)" />
 				</view>
-				<input class="form-input" name="projectName" placeholder="请输入项目名称" />
-			</view>
-			<view class="form-item">
-				<view class="top">
-					<image src="/static/house_info_icons/building.png" class="icon"></image>
-					<view class="title">楼栋</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
+				<view slot="value">
+					<input class="form-input" v-model="building" placeholder="请选择楼栋" />
 				</view>
-				<uni-combox :value="building" :border="false" @input="selectItemBuilding"
-					:candidates="candidatesBuilding" placeholder="请选择楼栋" style="width: 200rpx;"></uni-combox>
-			</view>
-			<view class="form-item">
-				<view class="top">
-					<image src="/static/house_info_icons/cell.png" class="icon"></image>
-					<view class="title">单元</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="单元" icon="/static/house_info_icons/cell.png">
+				<view slot="value">
+					<input class="form-input" v-model="unit" placeholder="请选择单元" />
 				</view>
-				<uni-combox :value="unit" :border="false" @input="selectItemUnit" :candidates="candidatesUnit"
-					placeholder="请选择单元" style="width: 200rpx;"></uni-combox>
-			</view>
-			<view class="form-item">
-				<view class="top">
-					<image src="/static/house_info_icons/house_num.png" class="icon"></image>
-					<view class="title">房号</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="房号" icon="/static/house_info_icons/house_num.png">
+				<view slot="value">
+					<input class="form-input" v-model="num" placeholder="请选择房号" />
 				</view>
-				<!-- <uni-combox :value="num" :border="false" @input="selectItemNum" :candidates="candidates"
-					placeholder="请选择房号" style="width: 200rpx;"></uni-combox> -->
-				<input class="form-input" name="num" placeholder="请输入房号" />
-			</view>
-			<view class="form-item">
-				<view class="top">
-					<image src="/static/house_info_icons/house_type.png" class="icon"></image>
-					<view class="title">房型</view>
+			</u-cell>
+			<u-cell size="large" :iconStyle="iconStyle" title="房型" icon="/static/house_info_icons/house_type.png">
+				<view slot="value">
+					<input class="form-input" v-model="estateType" placeholder="请选择房型" @click="showPickerFun(1)" />
 				</view>
-				<uni-combox :value="estateType" :border="false" @input="selectItem" :candidates="candidates"
-					placeholder="请选择房型" style="width: 200rpx;"></uni-combox>
-			</view>
-			<view class="form-item">
-				<button class="form-btn" form-type="submit">提交</button>
-			</view>
-		</form>
+			</u-cell>
+		</view>
+		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" :title="titlePicker"
+			@cancel="()=>showPicker=false" @close="()=>showPicker=false" @confirm="confirm"></u-picker>
+		<button class="form-btn" @click="formSubmit">提交</button>
 		<VisualModal :show="showModal" title="提交成功" :content="content" :icon="iconUrl">
 		</VisualModal>
 	</view>
@@ -79,6 +57,11 @@
 		name: "bind-house-form",
 		data() {
 			return {
+				titlePicker: '',
+				showPicker: false,
+				columns: [
+					[]
+				],
 				//初始化数据
 				candidatesUnit: [1, 2, 3, 4, 5, 6],
 				candidatesBuilding: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
@@ -93,20 +76,39 @@
 				projectName: "",
 				unit: '',
 				showModal: false,
-				content: ''
+				content: '',
+				projectArray: [],
+				flag: 0
 			};
 		},
 		methods: {
-			//姓名
-			selectItem(name) {
-				this.estateType = name;
+			showPickerFun(type) {
+				this.flag = type
+				switch (type) {
+					case 0:
+						this.titlePicker = '选择项目'
+						this.columns = [this.projectArray]
+						break;
+					case 1:
+						this.titlePicker = '选择房型'
+						this.columns = [this.candidates]
+						break;
+				}
+				this.showPicker = true
 			},
-			selectItemUnit(value) {
-				this.unit = value
+			confirm(e) {
+				switch (this.flag) {
+					case 0:
+						this.projectName = e.value[0]
+						break;
+					case 1:
+						this.estateType = e.value[0]
+						break;
+				}
+
+				this.showPicker = false
 			},
-			selectItemBuilding(value) {
-				this.building = value
-			},
+
 			async prepareRender() {
 				if (this.btn === '提交') {
 					this.content = ''
@@ -118,18 +120,29 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
 					type: 2
 				})
-				console.log()
-				let temp = []
+				let p = []
 				for (let i = 0; i < data.body.length; i++) {
-					temp.push(data.body[i].constantValue)
+					p.push(data.body[i].constantValue)
 				}
-				this.candidates = temp
+				this.candidates = p
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
+				let t = []
+				for (let i = 0; i < res.body.length; i++) {
+					t.push(res.body[i].projectName)
+				}
+				this.projectArray = t
 			},
-			formSubmit: function(e) {
-				const data = e.detail.value
-				data.building = Number(e.detail.value.building)
-				data.num = Number(e.detail.value.num)
-				data.unit = Number(e.detail.value.unit)
+			formSubmit() {
+				const data = {}
+				data.estateName = this.estateName
+				data.address = this.address
+				data.estateType = this.estateType
+				data.projectName = this.projectName
+				data.building = Number(this.building)
+				data.num = Number(this.num)
+				data.unit = Number(this.unit)
 				this.bindHouse(data)
 
 			},
@@ -151,52 +164,27 @@
 </script>
 
 <style lang="scss" scoped>
-	.form-container {
-		margin: 83rpx 30rpx 80rpx 30rpx;
+	.container {
+		padding: 20rpx 30rpx 0 30rpx;
+	}
+
+	.card {
+		z-index: 1;
+		border: 1rpx solid #EFEFEF;
 		background: #FFFFFF;
-		width: 690rpx;
-		height: 700rpx;
-		border-radius: 20rpx 20rpx 20rpx 20rpx;
-		display: flex;
-		flex-direction: column;
+		border-radius: 20rpx;
+		margin-bottom: 100rpx;
+	}
 
-		.form-item {
-			height: 100rpx;
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
+	.form-btn {
+		height: 88rpx;
+		width: 100%;
+		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
+		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+		border-radius: 44rpx;
+	}
 
-			.top {
-				display: inline-flex;
-				align-items: center;
-
-				.icon {
-					margin-left: 21rpx;
-					width: 26rpx;
-					height: 25rpx;
-				}
-
-				.title {
-					color: #333333;
-					font-weight: bold;
-					font-size: 28rpx;
-					margin-left: 15rpx;
-				}
-			}
-
-			.form-input {
-				text-align: right;
-			}
-
-			.form-btn {
-				height: 88rpx;
-				width: 100%;
-				margin-top: 100rpx;
-				background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
-				box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
-				border-radius: 44rpx;
-			}
-		}
+	.form-input {
+		text-align: right;
 	}
 </style>
