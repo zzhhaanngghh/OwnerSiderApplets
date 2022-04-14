@@ -239,6 +239,7 @@
 				this.emoticonList = arr
 				// 初始化会话列表
 				this.connectSocket()
+				this.send()
 				this.chat.initChatListItem({
 					chat_type: this.detail.chat_type,
 					to_id: this.detail.fromId,
