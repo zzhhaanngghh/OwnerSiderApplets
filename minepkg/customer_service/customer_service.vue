@@ -21,10 +21,7 @@
 		</free-popup>
 		<!-- 底部bar -->
 		<view class="bottom-bar">
-
 			<input type="text" value="" placeholder="请输入..." class="input-block" />
-
-			<!-- <image src="" mode=""></image> -->
 			<image src="/static/mine_icons/emoji.png" @click="openActionOrEmoticon('emoticon')" class="emoji"></image>
 			<image src="/static/mine_icons/pix-icon.png" class="emoji" @click="sendPix()"></image>
 		</view>
@@ -32,7 +29,10 @@
 </template>
 
 <script>
-	import { mapState,mapMutations } from 'vuex'
+	import {
+		mapState,
+		mapMutations
+	} from 'vuex'
 	export default {
 		computed: {
 			...mapState({
@@ -45,7 +45,7 @@
 			}),
 			// 当前会话配置信息
 			currentChatItem() {
-				let index = this.chatList.findIndex(item => item.id === this.detail.id && item.chat_type === this.detail
+				let index = this.chatList.findIndex(item => item.id === this.detail.fromId && item.chat_type === this.detail
 					.chat_type)
 				if (index !== -1) {
 					return this.chatList[index]
@@ -64,13 +64,6 @@
 			// 获取菜单的样式
 			getMenusStyle() {
 				return `height: ${this.getMenusHeight}rpx;`
-			},
-			// 判断是否操作本人信息
-			isdoSelf() {
-				// 获取本人id（假设拿到了）
-				let id = 1
-				let user_id = this.propIndex > -1 ? this.list[this.propIndex].user_id : 0
-				return user_id === id
 			},
 			// 聊天区域bottom
 			chatBodyBottom() {
@@ -102,21 +95,13 @@
 			}
 		},
 		onLoad(e) {
-			if (!e.params) {
-				return this.backToast()
-			}
-			this.detail = JSON.parse(decodeURIComponent(e.params))
-			console.log(this.detail);
 			// 初始化
 			this.__init()
 			// 创建聊天对象
 			this.chat.createChatObject(this.detail)
-			// 获取历史记录
-			this.list = this.chat.getChatDetail()
 			// 监听接收聊天信息
 			uni.$on('onMessage', this.onMessage)
 
-			uni.$on('updateHistory', this.updateHistory)
 
 			// 监听发送收藏和名片
 			uni.$on('sendItem', this.onSendItem)
@@ -127,9 +112,6 @@
 			// 销毁监听接收聊天消息
 			uni.$off('onMessage', this.onMessage)
 
-			uni.$off('updateHistory', this.updateHistory)
-
-			// uni.$off('sendItem', this.onSendItem)
 		},
 		data() {
 			return {
@@ -151,11 +133,12 @@
 				// 输入文字
 				text: "",
 				detail: {
-					id: 0,
+					fromId: 0,
 					name: "",
 					avatar: "",
 					chat_type: "user"
-				}
+				},
+				isCreateConnect: false
 			};
 		},
 		beforeDestroy() {
@@ -180,6 +163,59 @@
 			this.pageToBottom()
 		},
 		methods: {
+			connectSocket() {
+				this.socket = uni.connectSocket({
+					url: 'wss://1.116.73.156/message',
+					complete: () => {}
+				})
+				// 监听连接成功
+				this.socket.onOpen(() => this.onOpen())
+				// 监听接收信息
+				this.socket.onMessage((res) => this.onMessage(res))
+				// 监听断开
+				this.socket.onClose(() => this.onClose())
+				// 监听错误
+				this.socket.onError(() => this.onError())
+			},
+			// 监听打开
+			onOpen() {
+				// 用户上线
+				this.isCreateConnect = true
+				console.log('socket连接成功')
+				// this.reconnectTime = 0
+				this.isOpenReconnect = true
+			},
+			// 监听关闭
+			onClose() {
+				// 用户下线
+				this.isCreateConnect = false
+				this.socket = null
+				console.log('socket连接关闭')
+			},
+			// 监听连接错误
+			onError() {
+				// 用户下线
+				this.isCreateConnect = false
+				this.socket = null
+				console.log('socket连接错误')
+			},
+			// 监听接收消息
+			onMessage(data) {
+				let res = JSON.parse(data.data)
+				console.log('监听接收消息', res)
+				this.handleOnMessage(res.data)
+			},
+			// 处理消息
+			async handleOnMessage(message) {
+				// 添加消息记录到本地存储中
+				let {
+					data
+				} = this.addChatDetail(message, false)
+				// 更新会话列表
+				this.updateChatList(data, false)
+				// 全局通知
+				uni.$emit('onMessage', data)
+			},
 			__init() {
 				var total = 20
 				var page = Math.ceil(total / 8)
@@ -202,9 +238,10 @@
 				// }
 				this.emoticonList = arr
 				// 初始化会话列表
+				this.connectSocket()
 				this.chat.initChatListItem({
 					chat_type: this.detail.chat_type,
-					to_id: this.detail.id,
+					to_id: this.detail.fromId,
 					to_name: this.detail.name,
 					to_avatar: this.detail.avatar,
 					data: this.detail.chat_type === 'user' ? '已建立连接，可以开始聊天了' : '你已经加入群聊，可以开始聊天了'
@@ -310,7 +347,7 @@
 					event: 'delete'
 				}]
 				let item = this.list[this.propIndex]
-				let isSelf = this.user.id === item.from_id
+				let isSelf = this.user.fromId === item.from_id
 				if (isSelf) {
 					menus.push({
 						name: "撤回",
@@ -331,7 +368,7 @@
 			},
 			clickEvent(event) {
 				let item = this.list[this.propIndex]
-				let isSelf = this.user.id === item.from_id
+				let isSelf = this.user.fromId === item.from_id
 				switch (event) {
 					case 'removeChatItem': // 撤回消息
 						// 拿到当前被操作的信息
@@ -355,23 +392,7 @@
 							content: '是否要删除该记录？',
 							success: (res) => {
 								if (!res.confirm) return;
-								// this.chat.deleteChatDetailItem(item, isSelf)
 								this.list.splice(this.propIndex, 1)
-								// 删除最后一条消息
-								// 	if (this.list.length === this.propIndex) {
-								// 		this.chat.updateChatItem({
-								// 			id: this.detail.id,
-								// 			chat_type: this.detail.chat_type
-								// 		}, (v) => {
-								// 			let o = this.list[this.propIndex - 1]
-								// 			let data = ''
-								// 			if (o) {
-								// 				data = this.chat.formatChatItemData(o, isSelf)
-								// 			}
-								// 			v.data = data
-								// 			return v
-								// 		})
-								// 	}
 
 							}
 						});

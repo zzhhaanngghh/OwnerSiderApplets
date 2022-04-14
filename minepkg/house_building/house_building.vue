@@ -16,38 +16,8 @@
 			<view class="sticky">
 				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 			</view>
-			<u-popup ref="popup" mode="right" @change="change" :show="show">
-				<view class="popup-content">
-					<view class="base-content">
-						<text>时间筛选</text>
-						<view class="taglist">
-							<!-- 单选 -->
-							<view class="tag" v-for="(item, index) in timeRadios" :key="index">
-								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-									@click="radioClick" shape="circle">
-								</u-tag>
-							</view>
-						</view>
-					</view>
-					<view class="base-content">
-						<text>分类筛选</text>
-						<view class="taglist">
-							<!-- 单选 -->
-							<view class="tag" v-for="(item, index) in sortRadios" :key="index">
-								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-									@click="sortRadiosClick" shape="circle">
-								</u-tag>
-							</view>
-						</view>
-					</view>
-					<view class="btns">
-						<u-button class="btn reset " @click="close()">重置</u-button>
-						<u-button class="btn agree" type="error" @click="agree()">确认</u-button>
-					</view>
-				</view>
-			</u-popup>
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"></right-popup-query>
 			<view class="swiper-box">
-
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
 						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
@@ -241,6 +211,10 @@
 			};
 		},
 		methods: {
+			query(data){
+				this.show = false
+				console.log(data)
+			},
 			//切换
 			confirm(e) {
 				console.log('confirm', e);
@@ -415,7 +389,7 @@
 	.sticky {
 		position: fixed;
 		bottom: 60rpx;
-		right: 50rpx;
+		right: 30rpx;
 		z-index: 100;
 
 		.add-btn {

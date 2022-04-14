@@ -15,36 +15,7 @@
 			<view class="sticky">
 				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 			</view>
-			<u-popup :show="show" mode="right" @close="close" @open="open">
-				<view class="popup-content">
-					<view class="base-content">
-						<text>时间筛选</text>
-						<view class="taglist">
-							<!-- 单选 -->
-							<view class="tag" v-for="(item, index) in timeRadios" :key="index">
-								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-									@click="radioClick" shape="circle">
-								</u-tag>
-							</view>
-						</view>
-					</view>
-					<view class="base-content">
-						<text>分类筛选</text>
-						<view class="taglist">
-							<!-- 单选 -->
-							<view class="tag" v-for="(item, index) in sortRadios" :key="index">
-								<u-tag :text="item.text" :plain="!item.checked" type="error" :name="index"
-									@click="sortRadiosClick" shape="circle">
-								</u-tag>
-							</view>
-						</view>
-					</view>
-					<view class="btns">
-						<button class="btn reset">重置</button>
-						<button class="btn agree" type="error">确认</button>
-					</view>
-				</view>
-			</u-popup>
+			<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios" :bottomTitle="bottomTitle"></right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
@@ -55,7 +26,7 @@
 					<view v-else-if="progressData.length">
 						<view class="project-box">
 							<view class="title" @click="goToProgress()">
-								<text>近7天 · 景观园林 ></text>
+								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
 								<view class="pix-box">
@@ -168,24 +139,21 @@
 		},
 		onReady() {
 			this.getColumns()
-			if (this.roleId == '1') {
-				this.title = "公建芯造"
-			} else {
-				this.title = "青松小区"
-			}
+			this.init()
 		},
 		data() {
 			return {
-				columns: [
-					['轻松', '爱芯房', '这个']
-				],
+				bottomTitle:'分类筛选',
+				queryTime: '',
+				queryPoint: '',
+				columns: [],
 				showPicker: false,
 				title: '公建芯造',
 				progressData: [],
 				roleId: '',
 				list: ['项目进度', '项目大事件'],
 				currentSubsection: 0,
-				timeRadios: [{
+				timeRadios:[{
 						checked: true,
 						text: '今天'
 					},
@@ -242,10 +210,40 @@
 			};
 		},
 		methods: {
+			query(data){
+				this.show = false
+				console.log(data)
+			},
+			//获取顶部栏项目数据
 			async getColumns() {
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
+				let temp = []
+				for (let i = 0; i < data.body.length; i++) {
+					temp.push(data.body[i].projectName)
+				}
+				this.columns = [temp]
+				if (this.roleId == '1') {
+					this.title = "公芯建造"
+				} else {
+					this.title = temp[0]
+				}
+			},
+			//初始化数据，有数据时候默认选中项目一的数据
+			async init() {
+				//TODO:初始化数据
+				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				let requestParams = {}
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
+				// fake data
+				this.progressData.push({
+					key: new Date()
+				})
 			},
 			confirm(e) {
 				console.log('confirm', e);
@@ -254,25 +252,18 @@
 			},
 			changeSub(index) {
 				this.currentSubsection = index
+				if(index === 0 ){
+					this.bottomTitle='分类筛选'
+					//赋值分类项
+				}else{
+					this.bottomTitle='节点筛选'
+					//赋值
+				}
 				console.log(index)
-			},
-			sortRadiosClick(name) {
-				this.sortRadios.map((item, index) => {
-					item.checked = index === name ? true : false
-				})
-			},
-			radioClick(name) {
-				this.timeRadios.map((item, index) => {
-					item.checked = index === name ? true : false
-				})
 			},
 			open() {
 				//init popup content
 				// console.log('open');
-			},
-			close() {
-				this.show = false
-				// console.log('close');
 			},
 			tapFab() {
 				this.show = true
@@ -370,65 +361,11 @@
 		}
 	}
 
-	.popup-content {
-		width: 460rpx;
-		display: flex;
-		flex-direction: column;
-		// align-items: center;
-		// justify-content: center;
-		padding: 30rpx;
-		background-color: #fff;
-		border: 2rpx solid #efefef;
-
-		.base-content {
-			margin-top: 28rpx;
-			padding: 20rpx;
-
-			.taglist {
-				display: flex;
-				flex-flow: wrap;
-				align-items: center;
-				flex-direction: row;
-
-				.tag {
-					margin: 20rpx 20rpx 10rpx 0;
-					// width: 120rpx;
-					// border-radius: 28rpx;
-					// color: #FFFFFF;
-				}
-			}
-		}
-
-		.btns {
-			position: fixed;
-			display: flex;
-			flex-direction: row;
-			bottom: 40rpx;
-			align-items: center;
-			border-radius: 20rpx;
-			// border: 1rpx solid #EC4C42;
-
-			.btn {
-				width: 220rpx;
-				border: 1px solid #EC4C42;
-			}
-
-			.agree {
-				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
-				border-radius: 0rpx 33rpx 33rpx 0rpx;
-			}
-
-			.reset {
-				border-radius: 33rpx 0rpx 0rpx 33rpx;
-				color: #EC4C42;
-			}
-		}
-	}
-
+	
 	.sticky {
 		position: fixed;
 		bottom: 60rpx;
-		right: 50rpx;
+		right: 30rpx;
 		z-index: 100;
 
 		.add-btn {
