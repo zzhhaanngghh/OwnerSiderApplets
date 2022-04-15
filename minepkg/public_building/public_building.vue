@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<u-navbar :fixed="false" autoBack>
-			<view slot="center" @click="()=>this.showPicker=true">
+			<view slot="center" @click="()=>showPicker=true">
 				<view class="nav-title">
 					<text class="title">{{ title }}</text>
 					<u-icon v-if="title!=='公建芯造'" name="arrow-down"></u-icon>
@@ -15,7 +15,8 @@
 			<view class="sticky">
 				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 			</view>
-			<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios" :bottomTitle="bottomTitle"></right-popup-query>
+			<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios"
+				:bottomTitle="bottomTitle"></right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
@@ -126,8 +127,8 @@
 				</view>
 			</view>
 		</view>
-		<u-picker :show="showPicker" :columns="columns" @cancel="()=>this.showPicker=false" @confirm="confirm"
-			title="选择项目"></u-picker>
+		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" @cancel="()=>showPicker=false"
+			@confirm="confirm" title="选择项目" @close="showPicker=false"></u-picker>
 	</view>
 </template>
 
@@ -143,7 +144,7 @@
 		},
 		data() {
 			return {
-				bottomTitle:'分类筛选',
+				bottomTitle: '分类筛选',
 				queryTime: '',
 				queryPoint: '',
 				columns: [],
@@ -153,7 +154,7 @@
 				roleId: '',
 				list: ['项目进度', '项目大事件'],
 				currentSubsection: 0,
-				timeRadios:[{
+				timeRadios: [{
 						checked: true,
 						text: '今天'
 					},
@@ -210,7 +211,7 @@
 			};
 		},
 		methods: {
-			query(data){
+			query(data) {
 				this.show = false
 				console.log(data)
 			},
@@ -252,11 +253,11 @@
 			},
 			changeSub(index) {
 				this.currentSubsection = index
-				if(index === 0 ){
-					this.bottomTitle='分类筛选'
+				if (index === 0) {
+					this.bottomTitle = '分类筛选'
 					//赋值分类项
-				}else{
-					this.bottomTitle='节点筛选'
+				} else {
+					this.bottomTitle = '节点筛选'
 					//赋值
 				}
 				console.log(index)
@@ -361,7 +362,7 @@
 		}
 	}
 
-	
+
 	.sticky {
 		position: fixed;
 		bottom: 60rpx;

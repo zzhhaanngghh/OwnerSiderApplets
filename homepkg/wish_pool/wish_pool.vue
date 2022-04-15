@@ -30,18 +30,18 @@
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="top">
-						<checkbox value="0">
+						<checkbox value="0" color="#f8003d">
 							<text>房屋验房</text>
 						</checkbox>
-						<checkbox value="1">
+						<checkbox value="1" color="#f8003d">
 							<text>房屋改造或维修</text>
 						</checkbox>
 					</view>
-					<view class="buttom">
+					<view class="buttom" color="#f8003d">
 						<checkbox value="2">
 							<text>房屋验房</text>
 						</checkbox>
-						<checkbox value="3">
+						<checkbox value="3" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
 					</view>

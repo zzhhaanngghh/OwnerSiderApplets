@@ -29,19 +29,11 @@
 			<view class="form-buttom">
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
-					<view class="top">
-						<checkbox value="0">
-							<text>实测实量</text>
-						</checkbox>
-						<checkbox value="1">
-							<text>质量管控</text>
-						</checkbox>
-					</view>
-					<view class="buttom">
-						<checkbox value="2">
-							<text>安全管控</text>
-						</checkbox>
-						<checkbox value="3">
+					<view class="checkbox">
+						<view v-for="(skill,skillId) in skillList" :key=skillId>
+							<checkbox :value="skill.skillName" class="item"  color="#f8003d"><text>{{skill.skillName}}</text></checkbox>
+						</view>
+						<checkbox value="3" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
 					</view>
@@ -81,30 +73,29 @@
 				workerDesc: '',
 				workerName: '',
 				contact: '',
-				wish: []
+				skillIdList: '',
+				skillList: []
 			};
 		},
+		created() {
+			this.init()
+		},
 		methods: {
+			async init() {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/workerSkill/getAllSkill')
+				this.skillList = data.body
+			},
 			checkOther: function(e) {
 				let values = e.detail.value
-				let temp = []
 				console.log(values)
 				if (values.includes('3')) {
 					this.showOther = true
-					temp.push("其他")
 				} else {
 					this.showOther = false
 				}
-				if (values.includes('0')) {
-					temp.push("房屋验房")
-				}
-				if (values.includes('1')) {
-					temp.push("房屋改造或维修")
-				}
-				if (values.includes('2')) {
-					temp.push("房屋验房")
-				}
-				this.wish = temp
+				this.skillIdList = values
 			},
 			datePicker: function(e) {
 				this.wishTime = e.detail.value
@@ -114,7 +105,19 @@
 				this.address = e.detail.value
 				console.log(this.address)
 			},
-			submitForm() {
+			async submitForm() {
+				let tempData = {}
+				tempData.workerDesc = this.workerDesc
+				tempData.address = this.address.toString()
+				// tempData.wishTime = this.wishTime
+				tempData.workerName = this.workerName
+				tempData.contact = this.contact
+				tempData.workerId = uni.getStorageSync("userId")
+				tempData.skillIdList = this.skillIdList
+
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
 				uni.navigateTo({
 					url: '/homepkg/success_page/success_page'
 				})
@@ -124,6 +127,15 @@
 </script>
 
 <style lang="scss">
+	.checkbox{
+		display: flex;
+		flex-wrap: wrap;
+		.item{
+			margin-bottom: 30rpx;
+			width: 300rpx;
+			display: inline-block;
+		}
+	}
 	.wish-pool-container {
 		padding: 40rpx 30rpx 0 30rpx;
 
@@ -149,8 +161,6 @@
 
 				.checkout-group {
 					checkbox {
-						width: 50%;
-
 						text {
 							margin-left: 20rpx;
 							font-size: 28rpx;
