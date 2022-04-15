@@ -62,10 +62,12 @@
 
 		.btn {
 			margin-top: 120rpx;
-			width: 560rpx;
+			width: 650rpx;
+			line-height: 88rpx;
 			background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
+			color: #FFFFFF;
 		}
 	}
 </style>

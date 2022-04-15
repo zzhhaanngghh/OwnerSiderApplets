@@ -103,7 +103,7 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
 				console.log(res.body.authCode)
 				uni.setStorageSync('authCode', res.body.authCode)
-				if (re.message === '成功') {
+				if (res.message === '成功') {
 					// store.dispatch('user/setAuthCODE',res.body.authCode)
 				} else {
 					return uni.$showMsg()

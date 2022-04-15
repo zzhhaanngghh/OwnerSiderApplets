@@ -13,13 +13,15 @@
 				<u-cell title="昵称" :value="userName" size="large"
 					@click="goto('/minepkg/change_username/change_username')">
 				</u-cell>
-				<u-cell title="用户ID" :value="userId" size="large"></u-cell>
+				<u-cell title="用户ID" size="large">
+					<block class="userId" slot="value">{{userId}}</block>
+				</u-cell>
 				<u-cell title="手机号" :value="phone" size="large"></u-cell>
 				<u-cell title="会员" :value="isMember" size="large"></u-cell>
 			</u-cell-group>
 		</view>
 		<button class="btn" @click="() => showModal = true">退出登录</button>
-		<u-modal content="是否确认退出登录？" :show="showModal" showCancelButton closeOnClickOverlay @confirm="confirm"
+		<u-modal width="600rpx" content="是否确认退出登录？" :show="showModal" showCancelButton closeOnClickOverlay @confirm="confirm"
 			@cancel="() => showModal = false" @close="() => showModal = false"></u-modal>
 	</view>
 </template>
@@ -36,7 +38,7 @@
 		},
 		data() {
 			return {
-				showModal:false,
+				showModal: false,
 				userName: uni.getStorageSync('userName'),
 				phone: uni.getStorageSync('phone'),
 				isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
@@ -45,7 +47,7 @@
 			};
 		},
 		methods: {
-			confirm(){
+			confirm() {
 				uni.setStorageSync('roleId', 0)
 				uni.switchTab({
 					url: '/pages/mine/mine'
@@ -111,7 +113,8 @@
 	.container {
 		padding: 20rpx 30rpx 110rpx 30rpx;
 		background-color: #efefef;
-		/deep/ .u-modal__content{
+
+		/deep/ .u-modal__content {
 			text-align: center;
 		}
 	}
@@ -125,9 +128,23 @@
 	.btn {
 		margin-top: 480rpx;
 		width: 650rpx;
-		height: 88rpx;
+		line-height: 88rpx;
 		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 		border-radius: 44rpx;
+		color: #FFFFFF;
+	}
+
+	.userId {
+		width: 400rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
+		/* #ifdef APP-NVUE */
+		lines: 1;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 </style>
