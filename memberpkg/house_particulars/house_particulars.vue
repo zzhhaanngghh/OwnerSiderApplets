@@ -5,21 +5,36 @@
 			fontSize='24'>
 		</u-subsection>
 		<view v-if="currentSubsection === 0" class="house-info">
-			<advanced-lable content="公司介绍"></advanced-lable>
-			<image src="https://w.wallhaven.cc/full/l3/wallhaven-l378yr.jpg" class="img"></image>
-			<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
-			<advanced-lable content="楼盘信息"></advanced-lable>
-			<image src="https://w.wallhaven.cc/full/l3/wallhaven-l378yr.jpg" class="img"></image>
-			<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
-			<advanced-lable content="公司动态"></advanced-lable>
-			<image src="https://w.wallhaven.cc/full/l3/wallhaven-l378yr.jpg" class="img"></image>
-			<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			<view class="card">
+				<advanced-lable content="公司介绍"></advanced-lable>
+				<image src="https://s1.328888.xyz/2022/04/15/ilcuX.png" class="img"></image>
+				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			</view>
+			<view class="card">
+				<advanced-lable content="楼盘信息"></advanced-lable>
+				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
+				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			</view>
+			<view class="card">
+				<advanced-lable content="公司动态"></advanced-lable>
+				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
+				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			</view>
+
+
+
 		</view>
 		<view v-if="currentSubsection === 1" class="project-info">
-			<image src="https://w.wallhaven.cc/full/l3/wallhaven-l378yr.jpg" class="img"></image>
-			<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
-			<image src="https://w.wallhaven.cc/full/l3/wallhaven-l378yr.jpg" class="img"></image>
-			<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			<view class="card">
+				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
+				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			</view>
+
+			<view class="card">
+				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
+				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+			</view>
+
 		</view>
 
 	</view>
@@ -27,6 +42,9 @@
 
 <script>
 	export default {
+		onReady() {
+			this.init()
+		},
 		data() {
 			return {
 				currentSubsection: 0,
@@ -34,6 +52,13 @@
 			};
 		},
 		methods: {
+			async init() {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/developer/getCompanyInfo', {
+					companyId: ''
+				})
+			},
 			changeSub(index) {
 				this.currentSubsection = index
 				console.log(index)
@@ -55,15 +80,23 @@
 			display: flex;
 			flex-direction: column;
 
-			.img {
-				margin: 20rpx 0 20rpx 0;
+			.card {
+				display: flex;
+				flex-direction: column;
+
+				.img {
+					margin: 20rpx 0 20rpx 0;
+					width: 690rpx;
+					height: 460rpx;
+				}
+
+				.text {
+					margin: 10rpx 0;
+					color: #333333;
+					font-size: 28rpx;
+				}
 			}
 
-			.text {
-				margin: 10rpx 0;
-				color: #333333;
-				font-size: 28rpx;
-			}
 		}
 	}
 </style>
