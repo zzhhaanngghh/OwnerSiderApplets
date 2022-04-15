@@ -3,27 +3,28 @@
 		<wanted-wish-form formType="wanted" :checkBoxTitle="checkBox"></wanted-wish-form>
 	</view> -->
 	<view class="wish-pool-container">
-		<form @submit="formSubmit" @reset="formReset" class="form-container">
+		<view class="form-container">
 			<view class="form-top">
-				<view class="form-item">
-					<image src="/static/wish_pool_icons/user.png" class="icon"></image>
-					<text class="name">姓名</text>
-					<input class="form-input" name="input" type="number" placeholder="请输入姓名" />
-				</view>
-				<view class="form-item">
-					<image src="/static/wish_pool_icons/phone.png" class="icon"></image>
-					<text class="name">联系方式</text>
-					<input class="form-input" name="input" placeholder="请输入联系方式" />
-				</view>
-				<view class="form-item">
-					<image src="/static/wish_pool_icons/address.png" class="icon"></image>
-					<text class="name">所在地</text>
-					<picker mode="region" @change="regionPicker" value="region" class="region-picker">
-						<view style="font-size: 30rpx ;color: #999999;">
-							{{region[0]}} {{region[1]}} {{region[2]}}
-						</view>
-					</picker>
-				</view>
+				<u-cell size="large" :iconStyle="iconStyle" title="姓名" icon="/static/wish_pool_icons/user.png">
+					<block slot="value">
+						<input class="form-input" v-model="workerName" type="number" placeholder="请输入姓名" />
+					</block>
+				</u-cell>
+				<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
+					<block slot="value">
+						<input class="form-input" v-model="contact" placeholder="请输入联系方式" />
+					</block>
+				</u-cell>
+				<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
+					icon="/static/wish_pool_icons/address.png">
+					<block slot="value">
+						<picker mode="region" @change="regionPicker" v-model="address">
+							<view style="font-size: 30rpx ;color: #999999;">
+								{{address[0]}} {{address[1]}} {{address[2]}}
+							</view>
+						</picker>
+					</block>
+				</u-cell>
 			</view>
 			<view class="form-buttom">
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
@@ -46,19 +47,20 @@
 					</view>
 				</checkbox-group>
 				<view class="slot" v-show="showOther">
-					<textarea value="" placeholder="请输入需求" />
+					<textarea v-model="workerDesc" placeholder="请输入技能" />
 				</view>
-				<view class="need">
-					<text class="name">{{dynamicTitle}}</text>
-					<picker class="date-picker" mode="date" value="date" @change="datePicker">
-						<view>{{date}}</view>
-					</picker>
-				</view>
+				<u-cell size="large" :title="dynamicTitle" :border="false" isLink>
+					<block slot="value">
+						<picker class="date-picker" mode="date" v-model="wishTime" @change="datePicker">
+							<view>{{wishTime}} </view>
+						</picker>
+					</block>
+				</u-cell>
 			</view>
 			<view class="form-sumbit">
 				<button class="form-btn" form-type="submit" @click="submitForm()">提交</button>
 			</view>
-		</form>
+		</view>
 	</view>
 
 </template>
@@ -70,29 +72,47 @@
 				dynamicLable: '技能掌握',
 				dynamicTitle: '兼职时间',
 				showOther: false,
-				date: '请选择时间',
-				region: ['请选择地址', '', '']
+				wishTime: '请选择时间',
+				address: ['请选择地址', '', ''],
+				iconStyle: {
+					width: '28rpx',
+					height: '32rpx'
+				},
+				workerDesc: '',
+				workerName: '',
+				contact: '',
+				wish: []
 			};
 		},
 		methods: {
 			checkOther: function(e) {
-
 				let values = e.detail.value
+				let temp = []
 				console.log(values)
 				if (values.includes('3')) {
 					this.showOther = true
+					temp.push("其他")
 				} else {
 					this.showOther = false
 				}
-
+				if (values.includes('0')) {
+					temp.push("房屋验房")
+				}
+				if (values.includes('1')) {
+					temp.push("房屋改造或维修")
+				}
+				if (values.includes('2')) {
+					temp.push("房屋验房")
+				}
+				this.wish = temp
 			},
 			datePicker: function(e) {
-				this.date = e.detail.value
+				this.wishTime = e.detail.value
 				console.log(e.detail)
 			},
 			regionPicker: function(e) {
-				this.region = e.detail.value
-				console.log(this.region)
+				this.address = e.detail.value
+				console.log(this.address)
 			},
 			submitForm() {
 				uni.navigateTo({
@@ -116,34 +136,6 @@
 				margin-bottom: 20rpx;
 				border-radius: 20rpx;
 				border: 1rpx solid #EBEEF5;
-
-				.form-item {
-					display: flex;
-					flex-direction: row;
-					border-bottom: 1rpx solid #EBEEF5;
-					align-items: center;
-					height: 100rpx;
-
-					.icon {
-						margin-left: 20rpx;
-						width: 28rpx;
-						height: 32rpx;
-					}
-
-					.name {
-						margin-left: 20rpx;
-						color: #333333;
-						font-size: 28rpx;
-					}
-
-					.form-input {
-						text-align: right;
-					}
-
-					.region-picker {
-						margin-left: 150rpx;
-					}
-				}
 			}
 
 			.form-buttom {
@@ -154,8 +146,6 @@
 				border-radius: 20rpx;
 				border: 1rpx solid #EBEEF5;
 				padding: 20rpx;
-
-				.lable {}
 
 				.checkout-group {
 					checkbox {
@@ -175,31 +165,22 @@
 					}
 				}
 
-				.need {
-					padding-left: 10rpx;
-					padding-right: 80rpx;
-					height: 80rpx;
-					display: flex;
-					flex-direction: row;
-					margin-left: 10rpx;
-					justify-content: space-between;
-				}
-
 				.slot {
 					margin-left: 20rpx;
 				}
 			}
-
-			.form-sumbit {
-				.form-btn {
-					margin-top: 120rpx;
-					background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
-					border-radius: 44rpx;
-				}
-
-				color: #FFFFFF;
-
-			}
 		}
+	}
+
+	.form-btn {
+		margin-top: 120rpx;
+		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
+		border-radius: 44rpx;
+		color: #FFFFFF;
+
+	}
+
+	.form-input {
+		text-align: right;
 	}
 </style>
