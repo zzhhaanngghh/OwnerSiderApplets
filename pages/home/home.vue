@@ -8,9 +8,9 @@
 					<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png"></image>
 				</navigator>
 			</swiper-item>
-			<swiper-item v-for="(item,i) in swiperList" :key="i">
-				<navigator class="swiper-item" :url="url">
-					<image src="item"></image>
+			<swiper-item v-for="(item,i) in adList" :key="i">
+				<navigator class="swiper-item" :url="item.src">
+					<image :src="item.url"></image>
 				</navigator>
 			</swiper-item>
 		</swiper>
@@ -52,6 +52,7 @@
 	export default {
 		data() {
 			return {
+				adList: [],
 				content: '身份正审核中 无法查看',
 				showModal: false,
 				swiperList: [],
@@ -90,6 +91,29 @@
 			init() {
 				this.fetchRealTimeInfo()
 				this.fetchData(this.pageQuery)
+				this.fetchAD()
+			},
+			async fetchAD() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
+					type: 3
+				});
+				let tempData = []
+				if (data.body.length < 6) {
+					tempData = uni.$u.deepClone(data.body)
+				} else {
+					tempData = data.body.slice(data.body.length - 5, data.body.length + 1)
+				}
+				let _data = []
+				for (let i = 0; i < tempData.length; i++) {
+					_data.push(JSON.parse(tempData[i].constantValue))
+				}
+				for (let i = 0; i < _data.length; i++) {
+					_data[i].url = 'https://note.zjut.club/file/download?fileId=' + _data[i].pixId
+				}
+				console.log(_data)
+				this.adList = _data
 			},
 			goTo(url) {
 				uni.navigateTo({

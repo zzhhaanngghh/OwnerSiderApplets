@@ -13,7 +13,7 @@
 		methods: {
 			goto() {
 				uni.switchTab({
-					url: '/pages/mine/mine'
+					url: '/pages/member/member'
 				})
 			}
 
