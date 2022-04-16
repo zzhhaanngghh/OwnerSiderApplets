@@ -67,8 +67,7 @@
 			},
 			pathCode() {
 				const code = store.getters['user/code']
-				// console.log('设置的code：' + code)
-				this.getOpenId(code)
+				return this.getOpenId(code)
 			},
 			async getOpenId(code) {
 				const {
@@ -84,18 +83,13 @@
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
 				if (res.message === '成功') {
-					this.userInfo = res.body
 					uni.setStorageSync('avator', res.body.headerUrl)
 					uni.setStorageSync('phone', res.body.phone)
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
-					uni.switchTab({
-						url: "/pages/home/home"
-					})
 				}
-
 			},
 			async fecthData(form) {
 				const {
@@ -104,7 +98,9 @@
 				console.log(res.body.authCode)
 				uni.setStorageSync('authCode', res.body.authCode)
 				if (res.message === '成功') {
-					// store.dispatch('user/setAuthCODE',res.body.authCode)
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
 				} else {
 					return uni.$showMsg()
 				}

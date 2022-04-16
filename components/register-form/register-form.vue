@@ -77,10 +77,6 @@
 				formData.userName = uni.getStorageSync('userName')
 				formData.password = ''
 				console.log('form发生了submit事件，携带数据为：' + JSON.stringify(formData))
-				// uni.showModal({
-				// 	content: '表单数据内容：' + JSON.stringify(formData),
-				// 	showCancel: false
-				// });
 				this.pushData(formData)
 				if (this.btn_title === "下一页") {
 					//TODO:调用注册会员接口
@@ -159,7 +155,7 @@
 		.form-phone,
 		.form-input {
 			padding-left: 60rpx;
-			height: 88rpx;
+			line-height: 88rpx;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
 			border-color: transparent;
@@ -169,6 +165,7 @@
 
 		.form-input {
 			background: #FFFFFF;
+			height: 88rpx;
 		}
 
 		.form-btn {

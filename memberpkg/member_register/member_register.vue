@@ -84,5 +84,6 @@
 
 	.intohome {
 		margin-top: 860rpx;
+		color: #FFFFFF;
 	}
 </style>

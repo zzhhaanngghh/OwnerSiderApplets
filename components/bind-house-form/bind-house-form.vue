@@ -12,30 +12,24 @@
 					<input class="form-input" v-model="estateName" placeholder="请输入地产名称" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png">
-				<view slot="value">
-					<input class="form-input" v-model="projectName" placeholder="请选择项目名称" @click="showPickerFun(0)" />
-				</view>
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png" @click="showPickerFun(0)" v-model="projectName">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
 				<view slot="value">
-					<input class="form-input" v-model="building" placeholder="请选择楼栋" />
+					<input class="form-input" v-model="building" placeholder="请输入楼栋" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="单元" icon="/static/house_info_icons/cell.png">
 				<view slot="value">
-					<input class="form-input" v-model="unit" placeholder="请选择单元" />
+					<input class="form-input" v-model="unit" placeholder="请输入单元" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="房号" icon="/static/house_info_icons/house_num.png">
 				<view slot="value">
-					<input class="form-input" v-model="num" placeholder="请选择房号" />
+					<input class="form-input" v-model="num" placeholder="请输入房号" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="房型" icon="/static/house_info_icons/house_type.png">
-				<view slot="value">
-					<input class="form-input" v-model="estateType" placeholder="请选择房型" @click="showPickerFun(1)" />
-				</view>
+			<u-cell size="large" :iconStyle="iconStyle" title="房型" icon="/static/house_info_icons/house_type.png" v-model="estateType" @click="showPickerFun(1)">
 			</u-cell>
 		</view>
 		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" :title="titlePicker"
@@ -80,6 +74,10 @@
 				projectArray: [],
 				flag: 0
 			};
+		},
+		created() {
+			this.estateType = "请选择房型"
+			this.projectName = "请选择项目名称"
 		},
 		methods: {
 			showPickerFun(type) {
@@ -182,6 +180,7 @@
 		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 		border-radius: 44rpx;
+		color: #FFFFFF;
 	}
 
 	.form-input {

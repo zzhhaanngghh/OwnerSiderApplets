@@ -31,7 +31,6 @@
 				isShow: false,
 				statementData: "",
 				checkout: false,
-
 			};
 		},
 		onLoad() {
@@ -138,7 +137,7 @@
 		.logo {
 			height: 211rpx;
 			width: 175rpx;
-			margin-top: 302rpx;
+			margin-top: 174rpx;
 			margin-left: 287rpx;
 		}
 
@@ -155,7 +154,7 @@
 			align-items: center;
 			flex-direction: inherit;
 			justify-content: center;
-
+			line-height: 88rpx;
 			border-radius: 44rpx;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 
@@ -169,6 +168,7 @@
 				font-weight: bold;
 				font-family: PingFang SC;
 				font-size: 30rpx;
+				color: #FFFFFF;
 			}
 		}
 	}
