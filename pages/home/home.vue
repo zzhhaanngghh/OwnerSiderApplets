@@ -232,7 +232,6 @@
 				width: 120rpx;
 				height: 120rpx;
 			}
-
 			text {
 				font-size: 28rpx;
 				margin-bottom: 37rpx;

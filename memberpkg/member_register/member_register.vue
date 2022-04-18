@@ -23,9 +23,6 @@
 
 <script>
 	export default {
-		// components: {
-		// 	uToast
-		// },
 		data() {
 			return {
 				current: 0,
@@ -33,6 +30,20 @@
 			};
 		},
 		methods: {
+			async registerUser() {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseUrl + '/user/registerUser', form)
+				if (data.message === '成功') {
+					uni.$showMsg('注册成功', 'success')
+				} else {
+					// uni.$showMsg('注册失败', 'error')
+					uni.showToast({
+						title: "注册失败",
+						icon: "error"
+					})
+				}
+			},
 			submitForm() {
 				this.current = 1
 			},

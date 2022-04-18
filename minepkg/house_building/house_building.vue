@@ -127,29 +127,25 @@
 				</view>
 			</view>
 		</view>
-		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" @confirm="confirm"
-			@cancel="()=>showPicker=false" @close="()=>showPicker=false" title="选择项目"></u-picker>
+		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" @confirm="confirm" keyName="title"
+			@cancel="()=>showPicker=false" @close="()=>showPicker=false" title="选择房源"></u-picker>
 	</view>
 </template>
 
 <script>
 	export default {
 		onLoad() {
-			this.roleId = uni.getStorageSync('roleId')
-			// this.roleId = 1
+			this.init()
 		},
-		onReady() {
-			if (this.roleId == '1') {
-				this.title = "房屋芯造"
-			} else {
-				this.title = "青松小区"
-			}
+		onShow() {
+
+			// this.init()
 		},
 		data() {
 			return {
 				showPicker: false,
 				progressData: [],
-				title: '房屋芯造',
+				title: '',
 				list: ['我家进度', '我家品质'],
 				currentSubsection: 0,
 				timeRadios: [{
@@ -212,6 +208,44 @@
 			};
 		},
 		methods: {
+			//初始化数据，有数据时候默认选中项目一的数据
+			async init() {
+				//TODO:初始化数据
+				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				let requestParams = {}
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
+				// fake data
+				this.progressData.push({
+					key: new Date()
+				})
+				this.getColumns()
+			},
+			//获取顶部栏项目数据
+			async getColumns() {
+				let form = {
+					estateType: 1,
+					roleId: "2",
+					userId: uni.getStorageSync('userId')
+				}
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
+				let temp = []
+				for (let i = 0; i < data.body.length; i++) {
+					let item = data.body[i]
+					let _data = {}
+					_data.title = item.realEstateVO.building + '栋' + item.realEstateVO.unit + '单元' + item.realEstateVO
+						.num + '号'
+					_data.estateId = item.estateId
+					temp.push(_data)
+				}
+				this.columns = [temp]
+				this.title = uni.getStorageSync('roleId') != '2' ? "房屋芯造" : temp[0].title
+			},
 			query(data) {
 				this.show = false
 				console.log(data)
@@ -219,7 +253,7 @@
 			//切换
 			confirm(e) {
 				console.log('confirm', e);
-				this.title = e.value[0]
+				this.title = e.value[0].title
 				this.showPicker = false
 			},
 			changeSub(index) {

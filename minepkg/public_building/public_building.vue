@@ -136,11 +136,10 @@
 	export default {
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
-			// this.roleId = 1
+			this.init()
 		},
 		onReady() {
 			this.getColumns()
-			this.init()
 		},
 		data() {
 			return {

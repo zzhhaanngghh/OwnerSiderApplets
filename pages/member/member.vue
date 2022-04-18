@@ -5,7 +5,7 @@
 		</view>
 		<view v-if="houseList.length">
 			<view class="hosue-list" v-for="(house,index) in houseList" :key="index">
-				<view class="house-card" @click="goToProject()">
+				<view class="house-card" @click="goToProject(house._status)">
 					<view class="house-top">
 						<image src="/static/house_info_icons/building.png" class="left-icon"></image>
 						<text class="house-name">{{house.estateName}}</text>
@@ -59,7 +59,7 @@
 							_status = "未通过"
 							break;
 					}
-					tempData[i]._status=_status
+					tempData[i]._status = _status
 				}
 				console.log(tempData)
 				this.houseList = tempData
@@ -69,11 +69,16 @@
 					url: URL
 				})
 			},
-			goToProject() {
-				this.showUToast = true
-				uni.$u.sleep(800).then(() => {
-					this.showUToast = false
-				})
+			goToProject(item) {
+				if (item == "待审核") {
+					this.showUToast = true
+					uni.$u.sleep(800).then(() => {
+						this.showUToast = false
+					})
+				} else {
+					this.goTo('/memberpkg/house_particulars/house_particulars')
+				}
+
 				//查看具体数据
 			},
 			createHouse() {
@@ -153,6 +158,8 @@
 		position: fixed;
 		right: 30rpx;
 		bottom: 70rpx;
+		border-radius: 50%;
+		background-color: #FFFFFF;
 
 		.pix {
 			width: 100rpx;

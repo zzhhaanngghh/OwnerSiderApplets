@@ -1,7 +1,7 @@
 <template>
 	<!-- 登记表单 -->
 	<view>
-		<form @submit="formSubmit" @reset="formReset" class="register-form-container">
+		<view class="register-form-container">
 			<view class="avatar">
 				<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false">
 					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
@@ -10,7 +10,7 @@
 			</view>
 			<view class="form-item ">
 				<view class="title">姓名:</view>
-				<input class="form-input" name="userName" :value="userName" placeholder="请输入真实姓名" />
+				<input class="form-input" name="userName" v-model="userName" placeholder="请输入真实姓名" />
 			</view>
 			<view class="form-item ">
 				<view class="title">手机号码:</view>
@@ -18,9 +18,9 @@
 					@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
 			</view>
 			<view class="form-item">
-				<button class="form-btn" form-type="submit">{{btn_title}}</button>
+				<button class="form-btn" @click="formSubmit">{{btn_title}}</button>
 			</view>
-		</form>
+		</view>
 	</view>
 </template>
 
@@ -44,17 +44,18 @@
 		methods: {
 			// 新增图片
 			async afterRead(event) {
-				console.log(event)
+				// console.log(event)
 				const result = await this.uploadFilePromise(event.file.url)
 				const temp = JSON.parse(result)
-				const avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-				store.dispatch('user/setAVATOR', avatorSrc)
-				this.avator = avatorSrc
+				console.log(temp.body.fileId)
+				store.dispatch('user/setAVATOR', temp.body.fileId)
+				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
+				// this.updateInfo(temp.body.fileId)
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'http://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
 						filePath: url,
 						name: 'file',
 						formData: {
@@ -68,34 +69,45 @@
 					});
 				})
 			},
-			formSubmit: function(e) {
-				const formData = e.detail.value
+			formSubmit() {
+				const formData = {}
+				formData.userName = this.userName
 				formData.headUrl = uni.getStorageSync('avator')
 				formData.phone = this.phone_num
-				formData.roleId = '1'
-				formData.wxId = uni.getStorageSync('openId')
-				formData.userName = uni.getStorageSync('userName')
 				formData.password = ''
-				console.log('form发生了submit事件，携带数据为：' + JSON.stringify(formData))
-				this.pushData(formData)
+				formData.wxId = uni.getStorageSync('openId')
+				formData.roleId = this.btn_title === "完成" ? '1' : '2'
+				if (this.userName == '') {
+					uni.showToast({
+						title: "姓名不能为空",
+						icon: "error"
+					})
+					return false
+				} else if (this.phone_num == '请授权手机号') {
+					uni.showToast({
+						title: "请授权手机号",
+						icon: "error"
+					})
+					return false
+				} else {
+					this.pushData(formData)
+				}
+
 				if (this.btn_title === "下一页") {
 					//TODO:调用注册会员接口
 					this.$emit("nextpage")
 				}
 				if (this.btn_title === "完成") {
+					// this.$emit("sumbit", formData)
 					//TODO:调用注册游客接口
 					uni.switchTab({
 						url: "/pages/home/home"
 					})
-
 				}
 			},
 			async pushData(form) {
 				const res = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
 				console.log(res)
-			},
-			formReset: function(e) {
-				console.log('清空数据')
 			},
 			async decryptPhoneNumber(e) {
 				const {
