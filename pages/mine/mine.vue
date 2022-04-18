@@ -66,7 +66,7 @@
 			followWechat() {
 				this.showFollowCard = false
 				uni.navigateTo({
-					url:"/minepkg/follow/follow"
+					url: "/minepkg/follow/follow"
 				})
 				//跳转到关注公众号
 			},
@@ -93,6 +93,7 @@
 					})
 					return
 				}
+
 				uni.navigateTo({
 					url: url
 				})

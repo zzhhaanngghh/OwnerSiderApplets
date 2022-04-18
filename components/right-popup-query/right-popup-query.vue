@@ -44,37 +44,43 @@
 			bottomTitle: String
 		},
 		onReady() {
-			this.bottomRadiosClone=uni.$u.deepClone(this.bottomRadios)
-			this.topRadiosClone=uni.$u.deepClone(this.topRadios)
+			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 		},
 		name: "right-popup-query",
 		data() {
 			return {
-				bottomRadiosClone:[],
-				topRadiosClone:[],
+				bottomRadiosClone: [],
+				topRadiosClone: [],
 				queryTop: '',
 				queryBottom: '',
 				bottomName: '',
 				topName: '',
 			};
 		},
-		
+
 		methods: {
 			resetQuery() {
 				this.topRadiosClick(this.topRadiosClone[0].text)
 				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
 			},
 			bottomRadiosClick(name) {
+				let flag = 0
 				for (let i = 0; i < this.bottomRadiosClone.length; i++) {
 					this.bottomRadiosClone[i].checked = this.bottomRadiosClone[i].text === name ? true : false
+					if (this.bottomRadiosClone[i].text === name)
+						flag = i
 				}
-				this.bottomName = name
+				this.bottomName = this.bottomRadiosClone[flag]
 			},
 			topRadiosClick(name) {
+				let flag = 0
 				for (let i = 0; i < this.topRadiosClone.length; i++) {
 					this.topRadiosClone[i].checked = this.topRadiosClone[i].text === name ? true : false
+					if (this.topRadiosClone[i].text === name)
+						flag = i
 				}
-				this.topName = name
+				this.topName = this.topRadiosClone[flag].time
 			},
 			queryConfirm() {
 				let temp = [this.topName,
@@ -106,6 +112,7 @@
 				flex-wrap: wrap;
 				align-items: flex-start;
 				flex-direction: row;
+
 				.tag {
 					margin: 0 16rpx 20rpx 0;
 				}

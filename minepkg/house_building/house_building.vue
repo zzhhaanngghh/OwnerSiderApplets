@@ -13,7 +13,7 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<view class="sticky">
+			<view class="sticky" v-if="roleId=='2'">
 				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
 			</view>
 			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios">
@@ -133,14 +133,15 @@
 </template>
 
 <script>
+	import _utils from "@/common/_utils.js"
 	export default {
 		onLoad() {
+			this.roleId = uni.getStorageSync('roleId')
+			this.getColumns()
 			this.init()
+			this.getNode()
 		},
-		onShow() {
-
-			// this.init()
-		},
+		onShow() {},
 		data() {
 			return {
 				showPicker: false,
@@ -148,27 +149,7 @@
 				title: '',
 				list: ['我家进度', '我家品质'],
 				currentSubsection: 0,
-				timeRadios: [{
-						checked: true,
-						text: '今天'
-					},
-					{
-						checked: false,
-						text: '近7天'
-					},
-					{
-						checked: false,
-						text: '近一个月'
-					},
-					{
-						checked: false,
-						text: '近半年'
-					},
-					{
-						checked: false,
-						text: '全部'
-					}
-				],
+				timeRadios: [],
 				sortRadios: [{
 						checked: true,
 						text: '园林景观'
@@ -202,51 +183,105 @@
 				scrollInto: "",
 				showTips: false,
 				navigateFlag: false,
-				columns: [
-					['轻松', '爱芯房', '这个']
-				],
+				columns: [],
+				roleId: "1",
+				estateId: '',
 			};
 		},
 		methods: {
-			//初始化数据，有数据时候默认选中项目一的数据
-			async init() {
-				//TODO:初始化数据
-				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
-				this.queryTime = this.timeRadios[0].text
-				this.queryPoint = this.sortRadios[0].text
-				let requestParams = {}
+			//获取节点
+			async getNode() {
+				let _params = {}
+				_params.rootPartId = "003"
+				_params.estateId = this.estateId
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/realEstatePart/getPartInfoByParentIdAndEstateId',
+					_params)
+				if (data.status === 0) {
+					//获取数据并处理
+					this.sortRadios = _utils.tranferNode(data.body)
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+					return
+				}
+
+			},
+			//筛选查询进度列表
+			async fectchProgress(requestParams) {
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
-				// fake data
+				if (data.status === 0) {
+					//获取数据并处理
+					if(this.currentSubsection === 0){
+						//处理左侧数据
+					}else{
+						//处理右侧数据
+					}
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+					return
+				}
+				//fake date
 				this.progressData.push({
 					key: new Date()
 				})
-				this.getColumns()
+			},
+			//初始化数据，有数据时候默认选中项目一的数据
+			async init() {
+				this.timeRadios = _utils.backTimeArray()
+				//TODO:初始化数据
+				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
+				let _params = {}
+				this.queryPoint = this.sortRadios[0].text
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.estateId
+				this.fectchProgress(_params)
 			},
 			//获取顶部栏项目数据
 			async getColumns() {
 				let form = {
 					estateType: 1,
-					roleId: "2",
+					roleId: this.roleId,
 					userId: uni.getStorageSync('userId')
 				}
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
 				let temp = []
-				for (let i = 0; i < data.body.length; i++) {
-					let item = data.body[i]
-					let _data = {}
-					_data.title = item.realEstateVO.building + '栋' + item.realEstateVO.unit + '单元' + item.realEstateVO
-						.num + '号'
-					_data.estateId = item.estateId
-					temp.push(_data)
+				if (data.status === 0) {
+					for (let i = 0; i < data.body.length; i++) {
+						let item = data.body[i]
+						let _data = {}
+						_data.title = item.realEstateVO.building + '栋' + item.realEstateVO.unit + '单元' + item
+							.realEstateVO
+							.num + '号'
+						_data.estateId = item.estateId
+						temp.push(_data)
+					}
+					this.columns = [temp]
+					this.title = temp[0].title
+					this.estateId = temp[0].estateId
+					return
 				}
-				this.columns = [temp]
-				this.title = uni.getStorageSync('roleId') != '2' ? "房屋芯造" : temp[0].title
+				this.title = "房屋芯造"
 			},
 			query(data) {
+				let _params = {}
+				_params.queryEndTime = data[0].queryEndTime
+				_params.queryStartTime = data[0].queryStartTime
+				_params.rootPartId = data[1].rootPartId
+				_params.estateId = this.estateId
+				this.fectchProgress(_params)
 				this.show = false
 				console.log(data)
 			},
@@ -254,29 +289,15 @@
 			confirm(e) {
 				console.log('confirm', e);
 				this.title = e.value[0].title
+				this.estateId = e.value[0].estateId
 				this.showPicker = false
 			},
 			changeSub(index) {
 				this.currentSubsection = index
 				console.log(index)
 			},
-			sortRadiosClick(name) {
-				this.sortRadios.map((item, index) => {
-					item.checked = index === name ? true : false
-				})
-			},
-			radioClick(name) {
-				this.timeRadios.map((item, index) => {
-					item.checked = index === name ? true : false
-				})
-			},
-			open() {
-				//init popup content
-				// console.log('open');
-			},
 			close() {
 				this.show = false
-				// console.log('close');
 			},
 			tapFab() {
 				this.show = true

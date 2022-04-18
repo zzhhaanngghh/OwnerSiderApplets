@@ -80,6 +80,14 @@
 			this.projectName = "请选择项目名称"
 		},
 		methods: {
+			async getHouseType(){
+				const {data } = await uni.$http.get(uni.$http.baseURL+'/houseTypeInfo/getAll')
+				let temp = []
+				for (let i = 0; i < data.body.length; i++) {
+					temp.push(data.body[i].typeName) 
+				}
+				this.candidates=temp
+			},
 			showPickerFun(type) {
 				this.flag = type
 				switch (type) {
@@ -131,6 +139,7 @@
 					t.push(res.body[i].projectName)
 				}
 				this.projectArray = t
+				this.getHouseType()
 			},
 			formSubmit() {
 				const data = {}
