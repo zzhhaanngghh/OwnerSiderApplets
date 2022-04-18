@@ -53,7 +53,7 @@
 <style lang="scss" scoped>
 	.houses-item {
 		display: flex;
-		// margin: 20rpx 30rpx 0 30rpx;
+		margin: 10rpx;
 		padding: 20rpx;
 		width: 620rpx;
 		background-color: #FFFFFF;

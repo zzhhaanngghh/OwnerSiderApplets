@@ -116,7 +116,7 @@
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
-					type: 2
+					type: 4
 				})
 				let p = []
 				for (let i = 0; i < data.body.length; i++) {

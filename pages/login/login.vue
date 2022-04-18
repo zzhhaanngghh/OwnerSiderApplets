@@ -38,7 +38,13 @@
 			this.getCode();
 		},
 		onReady() {
-			this.isShow = true
+			console.log("userName:"+uni.getStorageSync("userName"))
+			if(uni.getStorageSync("userName")){
+				this.isShow=false
+				this.agree()
+			}else{
+				this.isShow = true
+			}
 		},
 		methods: {
 			getUserInfo() {

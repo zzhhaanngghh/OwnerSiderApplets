@@ -33,7 +33,7 @@
 			@skiptolist="skipToList" />
 		<u-scroll-list @right="right" @left="left" indicatorActiveColor="#ee0014" indicatorStyle="bottom">
 			<view v-for="(item, index) in swiperList" :key="index">
-				<houses-list-item class="house-iten" :houses="item"></houses-list-item>
+				<houses-list-item class="house-item" :houses="item"></houses-list-item>
 			</view>
 		</u-scroll-list>
 		<advanced-lable src="/static/lable_icons/star.png" content="芯房动态"></advanced-lable>
@@ -41,7 +41,6 @@
 			<view v-for="(item, index) in infoList" :key="index">
 				<dynamic-info-card :info="item"></dynamic-info-card>
 			</view>
-
 		</view>
 		<VisualModal :show="showModal" :content="content" icon="/static/checked.png">
 		</VisualModal>
@@ -70,7 +69,24 @@
 		onReady() {
 			this.init()
 		},
+		onShow() {
+			this.getUserInfo()
+		},
 		methods: {
+			async getUserInfo() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
+				if (res.message === '成功') {
+					uni.setStorageSync('avator', res.body.headerUrl)
+					uni.setStorageSync('phone', res.body.phone)
+					uni.setStorageSync('userId', res.body.userId)
+					uni.setStorageSync('userName', res.body.userName)
+					uni.setStorageSync('roleId', res.body.roleId)
+					console.log("获取用户信息成功")
+				}
+			},
+
 			//触底事件
 			onReachBottom() {
 				//判断是否还有下条数据
@@ -150,6 +166,9 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList',
 					form);
+				// const {
+				// 	data: res
+				// } = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessHouseTypePreview');
 				this.swiperList = res.body.data
 			},
 			// 获取资讯动态
@@ -226,15 +245,6 @@
 		margin-top: 20rpx;
 		height: 240rpx;
 		margin-bottom: 32rpx;
-		// display: flex;
-		// flex-direction: row;
-		// justify-content: flex-start;
-		// flex-wrap: wrap;
-
-
-		.house-item {
-			width: 620rpx;
-		}
 	}
 
 	.dynamic-list {

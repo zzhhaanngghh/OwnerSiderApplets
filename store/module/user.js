@@ -1,5 +1,5 @@
 //存放数据
-const state = {
+const state = () => ({
 	openId: '',
 	code: '',
 	// authCode: '',
@@ -9,7 +9,8 @@ const state = {
 	userId: '',
 	roleId: '',
 	fileId: '',
-}
+	user: false,
+})
 //派生数据
 const getters = {
 	openId: (state) => state.openId,
@@ -52,8 +53,8 @@ const mutations = {
 		uni.setStorageSync('avator', state.avator)
 
 	},
-	saveUserNameToStorge(state){
-		uni.setStorageSync('userName',state.userName)
+	saveUserNameToStorge(state) {
+		uni.setStorageSync('userName', state.userName)
 	}
 }
 //异步改变

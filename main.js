@@ -1,10 +1,13 @@
 import App from './App'
-import store from '@/store/store.js'
+// import store from '@/store/store.js'
 // 按需导入 $http 对象
 import {
 	$http
 } from '@escook/request-miniprogram'
 import uView from '@/uni_modules/uview-ui'
+import store from './store/store.js';
+
+Vue.prototype.$store = store
 Vue.use(uView)
 // 调用setConfig方法，方法内部会进行对象属性深度合并，可以放心嵌套配置
 // 需要在Vue.use(uView)之后执行
@@ -24,8 +27,7 @@ uni.$http.beforeRequest = function(options) {
 		title: "数据加载中...",
 		mask: true
 	})
-	console.log('请求开始之前做的事:authCode')
-	console.log(uni.getStorageSync('authCode'))
+	console.log("authCode:"+uni.getStorageSync('authCode'))
 	options.header = {
 		'authCode': uni.getStorageSync('authCode')
 	};

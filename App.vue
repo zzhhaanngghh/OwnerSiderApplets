@@ -1,6 +1,8 @@
 <script>
 	export default {
 		onLaunch: function() {
+			// 初始化登录状态
+			// this.$store.dispatch("user/initLogin")
 			console.log('App Launch')
 		},
 		onShow: function() {
