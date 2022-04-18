@@ -73,17 +73,24 @@
 			this.getUserInfo()
 		},
 		methods: {
+			//获取用户信息并存着
 			async getUserInfo() {
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
-				if (res.message === '成功') {
+				if (res.status === 0) {
 					uni.setStorageSync('avator', res.body.headerUrl)
 					uni.setStorageSync('phone', res.body.phone)
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
+				}else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+					return
 				}
 			},
 
@@ -109,6 +116,7 @@
 				this.fetchData(this.pageQuery)
 				this.fetchAD()
 			},
+			//获取广告轮播图
 			async fetchAD() {
 				const {
 					data
@@ -232,6 +240,7 @@
 				width: 120rpx;
 				height: 120rpx;
 			}
+
 			text {
 				font-size: 28rpx;
 				margin-bottom: 37rpx;

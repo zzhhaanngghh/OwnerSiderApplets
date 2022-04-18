@@ -106,8 +106,17 @@
 				}
 			},
 			async pushData(form) {
-				const res = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
-				console.log(res)
+				const {
+					data:res
+				} = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
+				if (res.status === 0) {
+
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
 			},
 			async decryptPhoneNumber(e) {
 				const {
@@ -115,9 +124,14 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
 					code: e.detail.code
 				})
-				if (res.body) this.phone_num = res.body
-				// console.log(res.body)
-
+				if (res.status === 0) {
+					if (res.body) this.phone_num = res.body
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
 			}
 		}
 	}

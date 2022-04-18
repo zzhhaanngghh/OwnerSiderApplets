@@ -6,10 +6,13 @@
 			<swiper-item>
 				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" class="swiper-img"></image>
 
-			<!-- <swiper-item v-for="(item,i) in house_info.pics" :key="i"> -->
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)" class="swiper-img"></image>
+				<!-- <swiper-item v-for="(item,i) in building.pics" :key="i"> -->
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
+					class="swiper-img"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
+					class="swiper-img"></image>
+				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
+					class="swiper-img"></image>
 			</swiper-item>
 		</swiper>
 		<!-- 房屋简介 -->
@@ -154,28 +157,89 @@
 	export default {
 		data() {
 			return {
-				house_info: {}
+				building: {},
+				floorId: '',
+				extra: {},
+				houseTypeList: []
 			};
 		},
 		onLoad(options) {
-			const house_id = options.house_id
+			this.floorId = options.businessId
+			this.getHouseDetail()
+			this.getExtra()
+			this.getHhouseType()
 		},
 		methods: {
-			async getHouseDetail(house_id) {
+			//获取地产详情
+			async getHouseDetail() {
 				const {
 					data: res
-				} = await uni.$http.get('api', {
-					house_id: house_id
+				} = await uni.$http.get(uni.$http.baseURL + '/estateManage/getBusinessRealEstateInfo', {
+					floorId: this.floorId
 				})
-				if (res.meta.status !== 200) return uni.$showMsg()
-				this.house_info = res.house_info
+				if (res.status === 0) {
+					this.building = res.body
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
+			},
+			//获取对应户型
+			async getHhouseType() {
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/houseTypeInfo/getBusinessEstateHouseType', {
+					businessEstateId: this.floorId
+				})
+				if (res.status === 0) {
+					// "businessRealEstateId": "string",
+					//      "constructionArea": 0,
+					//      "estatesTags": "string",
+					//      "houseTypeId": "string",
+					//      "imgId": "string",
+					//      "price": 0
+					let _list = []
+					if (res.body.length != 0) {
+						for (let i = 0; i < res.body.length.length; i++) {
+							let item = {}
+							item.imgId = uni.$http.baseURL + '/file/download?fileId=' + res.body[i].imgId
+							item.price = res.body[i].price
+							item.estatesTags = res.body[i].estatesTags.replaceAll(',', '*')
+						}
+					}
+					this.houseTypeList = res.body
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
+			},
+			//获取额外信息
+			async getExtra() {
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateExtraInfo', {
+					estateId: this.floorId
+				})
+				if (res.status === 0) {
+					this.extra = res.body
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
 			},
 			//实现轮播图预览效果
+			// 设置轮播图
 			preview(i) {
 				uni.previewImage({
 					current: i,
 					//所有图片地址的数组
-					urls: this.house_info.pics.map(x => x.pic)
+					urls: uni.$http.baseURL + '/file/download?fileId=' + this.extra.imgs.map(x => x.fileId)
 				})
 			},
 			callPhone() {

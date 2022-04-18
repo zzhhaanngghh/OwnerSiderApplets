@@ -1,7 +1,4 @@
 <template>
-	<!-- <view>
-		<wanted-wish-form formType="wanted" :checkBoxTitle="checkBox"></wanted-wish-form>
-	</view> -->
 	<view class="wish-pool-container">
 		<view class="form-container">
 			<view class="form-top">
@@ -31,7 +28,9 @@
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>
-							<checkbox :value="skill.skillName" class="item"  color="#f8003d"><text>{{skill.skillName}}</text></checkbox>
+							<checkbox :value="skill.skillName" class="item" color="#f8003d">
+								<text>{{skill.skillName}}</text>
+							</checkbox>
 						</view>
 						<checkbox value="3" color="#f8003d">
 							<text>其他</text>
@@ -81,11 +80,19 @@
 			this.init()
 		},
 		methods: {
+			//初始化技能列表
 			async init() {
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/workerSkill/getAllSkill')
-				this.skillList = data.body
+				if (data.status === 0) {
+					this.skillList = data.body
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+				}
 			},
 			checkOther: function(e) {
 				let values = e.detail.value
@@ -113,29 +120,39 @@
 				tempData.workerName = this.workerName
 				tempData.contact = this.contact
 				tempData.workerId = uni.getStorageSync("userId")
-				tempData.skillIdList = this.skillIdList
-
+				tempData.skillNameList = this.skillIdList
+				console.log(tempData)
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
-				uni.navigateTo({
-					url: '/homepkg/success_page/success_page'
-				})
+				if (data.status === 0) {
+					uni.navigateTo({
+						url: '/homepkg/success_page/success_page'
+					})
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+				}
+
 			}
 		}
 	}
 </script>
 
 <style lang="scss">
-	.checkbox{
+	.checkbox {
 		display: flex;
 		flex-wrap: wrap;
-		.item{
+
+		.item {
 			margin-bottom: 30rpx;
 			width: 300rpx;
 			display: inline-block;
 		}
 	}
+
 	.wish-pool-container {
 		padding: 40rpx 30rpx 0 30rpx;
 

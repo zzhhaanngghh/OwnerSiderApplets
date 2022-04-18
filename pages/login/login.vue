@@ -38,11 +38,11 @@
 			this.getCode();
 		},
 		onReady() {
-			console.log("userName:"+uni.getStorageSync("userName"))
-			if(uni.getStorageSync("userName")){
-				this.isShow=false
+			console.log("userName:" + uni.getStorageSync("userName"))
+			if (uni.getStorageSync("userName")) {
+				this.isShow = false
 				this.agree()
-			}else{
+			} else {
 				this.isShow = true
 			}
 		},
@@ -82,8 +82,14 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/user/userAgreement', {
 					agreeId: '123123123124'
 				})
-				console.log(res.body)
-				this.statementData = res.body.text
+				if (res.status === 0) {
+					this.statementData = res.body.text
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
 			},
 			goto(url) {
 				uni.navigateTo({
@@ -102,17 +108,22 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/user/isExist', {
 					wxId: res.body
 				})
-				if (res2.body.exist) {
-					this.goto('/homepkg/login_form/login_form')
-				} else {
-					if (this.checkout) {
-						this.goto('/memberpkg/member_register/member_register')
+				if (res2.status === 0) {
+					if (res2.body.exist) {
+						this.goto('/homepkg/login_form/login_form')
 					} else {
-						this.goto('/memberpkg/guest_register/guest_register')
-
+						if (this.checkout) {
+							this.goto('/memberpkg/member_register/member_register')
+						} else {
+							this.goto('/memberpkg/guest_register/guest_register')
+						}
 					}
+				} else {
+					uni.showToast({
+						title: res2.message,
+						icon: "error"
+					})
 				}
-				console.log(res2.body.exist)
 			},
 			guestInto() {
 				this.getCode();

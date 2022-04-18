@@ -1,6 +1,6 @@
 <template>
 	<!-- 芯房item -->
-	<view class="houses-item" @click="goto()">
+	<view class="houses-item" @click="goto(houses)">
 		<!-- 房屋左侧图标区域 -->
 		<view class="houses-item-left">
 			<!-- <image src="houses.logo" class="houses-pic"></image>
@@ -41,9 +41,9 @@
 			// console.log(this.houses)
 		},
 		methods: {
-			goto() {
+			goto(item) {
 				uni.navigateTo({
-					url: '/homepkg/house_detail/house_detail'
+					url: '/homepkg/house_detail/house_detail?businessId=' + item.businessId
 				})
 			}
 		}

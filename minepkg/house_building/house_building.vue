@@ -217,9 +217,19 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
 				if (data.status === 0) {
 					//获取数据并处理
-					if(this.currentSubsection === 0){
+					let pixs = []
+					if (this.currentSubsection === 0) {
 						//处理左侧数据
-					}else{
+						let _pl = data.body
+						for (let i = 0; i < _pl.length; i++) {
+							if (_pl[i].images.length != 0) {
+								let item = uni.$http.baseURL + '/file/download?fileId=' + _pl[i].images[0]
+								pixs.push(item)
+							}
+						}
+						//添加拍摄者其他信息
+						// this.imagelist = pixs
+					} else {
 						//处理右侧数据
 					}
 				} else {

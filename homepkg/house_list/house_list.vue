@@ -25,8 +25,23 @@
 		onLoad(options) {
 			// this.queryObj.queryBean = options.queryBean || {}
 			this.getHouseList()
+			// this.getData()
 		},
 		methods: {
+			async getData() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessHouseTypePreview')
+				if (data.status === 0) {
+					//获取数据并处理
+					this.housesList=data.body
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+				}
+			},
 			//获取房屋列表数据
 			async getHouseList(cb) {
 				this.isLoading = true
