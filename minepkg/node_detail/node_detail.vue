@@ -40,7 +40,6 @@
 				</view>
 			</view>
 		</view> -->
-
 		<view class="base-card">
 			<u-cell-group>
 				<u-cell title="目标位置" value="景观园林"></u-cell>

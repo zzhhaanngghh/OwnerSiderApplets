@@ -5,36 +5,30 @@
 		<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
 			<swiper-item>
 				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" class="swiper-img"></image>
-
-				<!-- <swiper-item v-for="(item,i) in building.pics" :key="i"> -->
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
-					class="swiper-img"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
-					class="swiper-img"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" @click="preview(i)"
-					class="swiper-img"></image>
+			</swiper-item>
+			<swiper-item v-for="(src,index) in extra.pixs">
+				<image :src="src" class="swiper-img"></image>
 			</swiper-item>
 		</swiper>
 		<!-- 房屋简介 -->
 		<view class="house-info-box">
 			<view class="top-title">
-				<text class="onsale">在售</text>
-				<text class="slogan">生态宜居·品质好房</text>
+				<text class="onsale">{{building.estateStatus}}</text>
+				<text class="slogan">{{extra.tags}}</text>
 			</view>
-			<view class="house-name">轻松之都</view>
-			<!-- <view class="houses-info">{{houses.info}}</view> -->
-			<view class="house-price">约220万元/套</view>
+			<view class="house-name">{{building.floorName}}</view>
+			<view class="house-price">约{{extra.priceMin}}-{{extra.priceMax}}万元/套</view>
 		</view>
 		<view class="info-box-ow">
 			<!-- 主力户型 -->
 			<advanced-lable content="主力户型"></advanced-lable>
-			<view class="main-type">
+			<view class="main-type" v-for="(house,index) in houseTypeList" :key="index">
 				<view class="main-type-item">
-					<image src="" class="img"></image>
+					<image :src="house.img" class="img"></image>
 					<view class="main-type-info">
-						<text class="top">三室二厅二卫</text>
-						<text class="content">建面约100m²·干湿分离·双卫·采光充足</text>
-						<text class="price">0.8w/m²</text>
+						<text class="top">{{house.houseTypeName}}</text>
+						<text class="content">建面约 {{house.constructionArea}} m²·{{house.estatesTags}}</text>
+						<text class="price">{{house.price}}w/m²</text>
 					</view>
 				</view>
 			</view>
@@ -44,31 +38,31 @@
 			<view class="base-info">
 				<view class="base-info-item">
 					<view class="label">开盘时间</view>
-					<view class="content">2021年12月12日</view>
+					<view class="content">{{building.openingQuotation}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">物业类型</view>
-					<view class="content">普通住宅</view>
+					<view class="content">{{building.propertyType}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">预售证</view>
-					<view class="content">深住建委(2021)预字第(1234)号</view>
+					<view class="content">{{building.preSaleCertificate}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">建筑类别</view>
-					<view class="content">多层</view>
+					<view class="content">{{building.buildingCategory}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">装修情况</view>
-					<view class="content">待定</view>
+					<view class="content">{{building.renovationCondition}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">项目地址</view>
-					<view class="content">龙华中心 轻松轻轨站旁</view>
+					<view class="content">{{building.address}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">售楼地址</view>
-					<view class="content">深圳市龙华区轻松万象营销中心</view>
+					<view class="content">{{building.salesAddress}}</view>
 				</view>
 			</view>
 
@@ -77,31 +71,31 @@
 			<view class="base-info">
 				<view class="base-info-item">
 					<view class="label">占地面积</view>
-					<view class="content">666666m²</view>
+					<view class="content">{{building.constructionArea}}m²</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">建筑面积</view>
-					<view class="content">6666666m²</view>
+					<view class="content">{{building.floorSpace}}m²</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">产权</view>
-					<view class="content">普通住宅50年</view>
+					<view class="content">{{building.propertyType}}{{building.property}}年</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">户数</view>
-					<view class="content">666户</view>
+					<view class="content">{{building.houseHoldsNum}}户</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">容积数</view>
-					<view class="content">2.0</view>
+					<view class="content">{{building.volume}}</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">绿化率</view>
-					<view class="content">35%</view>
+					<view class="content">{{building.greeningRate}}%</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">开发商</view>
-					<view class="content">深圳市龙华区轻松万象有限公司</view>
+					<view class="content">{{building.developerName}}</view>
 				</view>
 			</view>
 			<!-- 建筑规划 -->
@@ -112,32 +106,28 @@
 						<image src="/static/house_detail_icons/global.png" class="icon"></image>
 						<text class="label">周边商业</text>
 					</view>
-					<view class="content">接驳千亿商圏，漫享多元，2公里内，3大商环伺（九宫庙商
-						圈、万达广场、龙湖商业、金家湾轨道商业）周边交通西区
-						枢纽之城，通达重庆任意门。</view>
+					<view class="content">{{building.peripheralBusiness}}</view>
 				</view>
 				<view class="base-info-item-plus">
 					<view class="top">
 						<image src="/static/house_detail_icons/car.png" class="icon"></image>
 						<text class="label">周边交通</text>
 					</view>
-					<view class="content">2号线已通车，直达解放碑、杨家坪、鱼洞，5号线、18号线
-						（规划中）接驳，通车后速达全城。</view>
+					<view class="content">{{building.trafficAround}}</view>
 				</view>
 				<view class="base-info-item-plus">
 					<view class="top">
 						<image src="/static/house_detail_icons/hospital.png" class="icon"></image>
 						<text class="label">周边医院</text>
 					</view>
-					<view class="content">大渡口区第二人民医院、大渡口区人民医院、妇幼保健院、
-						重钢医院。</view>
+					<view class="content">{{building.surroundHospitals}}</view>
 				</view>
 				<view class="base-info-item-plus">
 					<view class="top">
 						<image src="/static/house_detail_icons/global.png" class="icon"></image>
 						<text class="label">周边学校</text>
 					</view>
-					<view class="content">轻松九十五中、轻松小学、轻松实验幼儿园</view>
+					<view class="content">{{building.schoolAround}}</view>
 				</view>
 			</view>
 			<!-- 联系客服 -->
@@ -170,6 +160,59 @@
 			this.getHhouseType()
 		},
 		methods: {
+			//转换楼盘数据
+			tranferData(item) {
+				this.building.address = item.base.address
+				this.building.buildingCategory = item.base.buildingCategory
+				this.building.openingQuotation = item.base.openingQuotation
+				this.building.preSaleCertificate = item.base.preSaleCertificate
+				this.building.propertyType = item.base.propertyType
+				this.building.renovationCondition = item.base.renovationCondition
+				this.building.salesAddress = item.base.salesAddress
+				// this.building.estateStatus = item.estateStatus //todo转换
+				// 0-未开售 1-在销售中 2-已售罄 ,
+				switch (item.estateStatus) {
+					case 0:
+						this.building.estateStatus = '未开售'
+						break;
+					case 1:
+						this.building.estateStatus = '销售中'
+						break;
+					case 2:
+						this.building.estateStatus = '已售罄'
+						break;
+				}
+				this.building.floorName = item.floorName
+
+				this.building.peripheralBusiness = item.planing.peripheralBusiness
+				this.building.schoolAround = item.planing.schoolAround
+				this.building.surroundHospitals = item.planing.surroundHospitals
+				this.building.trafficAround = item.planing.trafficAround
+
+				this.building.constructionArea = item.sellInfo.constructionArea
+				this.building.floorSpace = item.sellInfo.floorSpace
+				this.building.greeningRate = item.sellInfo.greeningRate
+				this.building.developerName = item.sellInfo.developerName
+				this.building.houseHoldsNum = item.sellInfo.houseHoldsNum
+				this.building.property = item.sellInfo.property
+				this.building.volume = item.sellInfo.volume
+			},
+			//转换额外信息
+			tranferDataExtra(item) {
+				let _extra = item.imgs.splice(',')
+				if (_extra.length != 0) {
+					let _src = []
+					for (let i = 0; i < _extra.length; i++) {
+						let _pix = uni.$http.baseURL + '/file/download?fileId=' + _extra[i].fileId
+						_src.push(_pix)
+					}
+					this.extra.pixs = _src
+				}
+				this.extra.tags = item.tags.replaceAll(",", '*')
+				this.extra.priceMax = item.priceMax
+				this.extra.priceMin = item.priceMin
+
+			},
 			//获取地产详情
 			async getHouseDetail() {
 				const {
@@ -178,7 +221,7 @@
 					floorId: this.floorId
 				})
 				if (res.status === 0) {
-					this.building = res.body
+					this.tranferData(res.body)
 				} else {
 					uni.showToast({
 						title: res.message,
@@ -204,12 +247,15 @@
 					if (res.body.length != 0) {
 						for (let i = 0; i < res.body.length.length; i++) {
 							let item = {}
-							item.imgId = uni.$http.baseURL + '/file/download?fileId=' + res.body[i].imgId
+							item.img = uni.$http.baseURL + '/file/download?fileId=' + res.body[i].imgId
 							item.price = res.body[i].price
 							item.estatesTags = res.body[i].estatesTags.replaceAll(',', '*')
+							item.constructionArea = res.body[i].constructionArea
+							item.houseTypeName = res.body[i].houseTypeName
+							_list.push(item)
 						}
 					}
-					this.houseTypeList = res.body
+					this.houseTypeList = _list
 				} else {
 					uni.showToast({
 						title: res.message,
@@ -225,7 +271,7 @@
 					estateId: this.floorId
 				})
 				if (res.status === 0) {
-					this.extra = res.body
+					this.tranferDataExtra(res.body)
 				} else {
 					uni.showToast({
 						title: res.message,
@@ -235,13 +281,6 @@
 			},
 			//实现轮播图预览效果
 			// 设置轮播图
-			preview(i) {
-				uni.previewImage({
-					current: i,
-					//所有图片地址的数组
-					urls: uni.$http.baseURL + '/file/download?fileId=' + this.extra.imgs.map(x => x.fileId)
-				})
-			},
 			callPhone() {
 				uni.showActionSheet({
 					itemList: ['198-1234-5678', '呼叫'],
