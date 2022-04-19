@@ -29,8 +29,24 @@
 				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
 			</view>
 		</view>
+		<!-- <view v-for="( progess, index) in progressList" :key="index">
+			<view class="base-card">
+				<advanced-lable content="progess.name" class="title"></advanced-lable>
+				<view class="pixs" v-for="(pix, i) in progess.pixs">
+					<image :src="pix._src" class="pix"></image>
+				</view>
+			</view>
+		</view> -->
 		<view class="base-card">
 			<advanced-lable content="进度数据看板" class="title"></advanced-lable>
+			<!-- <view class="progress-boxs" v-for="(item,index) in sumTable" :key='index'>
+				<view class="progress-box">
+					<text>item.progressValue</text>
+					<progress :percent="item.percentage" font-size='14' show-info activeColor="red" stroke-width="8"
+						border-radius='10' />
+				</view>
+			</view> -->
+
 			<view class="progress-boxs">
 				<view class="progress-box">
 					<text>基坑支护：</text>
@@ -64,19 +80,44 @@
 <script>
 	export default {
 		onLoad(_data) {
+			this.getSum()
 			let item = JSON.parse(decodeURIComponent(_data))
 			if (item.queryPoint) {
 				this.title = item.queryPoint
 			}
 			this.estateId = item.estateId
+			let _list = item._list
+			// "createTime": "string",
+			//       "estateId": "string",
+			//       "images": "string",
+			//       "partId": "string",
+			//       "progressId": "string",
+			//       "progressStatus": 0,
+			//       "progressValue": 0
+			if (_list.length != 0) {
+				for (let i = 0; i < _list.length; i++) {
+					let item = _list[i].images
+					let pixs = []
+					if (item.length != 0) {
+						for (let j = 0; j < item.length; j++) {
+							let _src = uni.$http.baseURL + '/file/download?fileId=' + item[j]
+							pixs.push(_src)
+						}
+					}
+					_list.pixs = pixs
+				}
+			}
+			this.progressList = _list
+
 		},
 		data() {
 			return {
 				title: '',
 				time: uni.$u.timeFormat(new Date(), 'yyyy-mm-dd hh:MM'),
 				estateId: '',
-				rootPartId:'',
-				sumTable:[]
+				rootPartId: '',
+				sumTable: [],
+				progressList: []
 			};
 		},
 		methods: {
@@ -87,24 +128,24 @@
 					estateId: this.estateId,
 					rootPartId: this.rootPartId
 				})
-				if(data.status === 0 ){
-					 // "allCount": 0,
-					 //    "finishedCount": 0,
-					 //    "inProgressCount": 0,
-					 //    "nodeList": [
-					 //      {
-					 //        "percentage": 0,
-					 //        "progressValue": 0
-					 //      }
-					 //    ],
-					 //    "partName": "string"
-					if(data.body.nodeList){
-						 this.sumTable = data.body.nodeList
+				if (data.status === 0) {
+					// "allCount": 0,
+					//    "finishedCount": 0,
+					//    "inProgressCount": 0,
+					//    "nodeList": [
+					//      {
+					//        "percentage": 0,
+					//        "progressValue": 0
+					//      }
+					//    ],
+					//    "partName": "string"
+					if (data.body.nodeList) {
+						this.sumTable = data.body.nodeList
 					}
-				}else{
+				} else {
 					uni.showToast({
-						title:data.message,
-						icon:'error'
+						title: data.message,
+						icon: 'error'
 					})
 				}
 			}

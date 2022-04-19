@@ -78,10 +78,10 @@
 						</u-empty>
 					</view>
 					<view v-else-if="progressData.length">
+						<view class="title" @click="goTobreakingNews()">
+							<text>{{queryTime}} · {{queryPoint}} ></text>
+						</view>
 						<view class="project-box">
-							<view class="title" @click="goTobreakingNews()">
-								<text>{{queryTime}} · {{queryPoint}} ></text>
-							</view>
 							<view class="pixs">
 								<view class="pix-box">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
@@ -116,6 +116,16 @@
 									</view>
 								</view>
 							</view>
+							<!-- <view class="pixs" v-for="(item,index) in progressData" :key="index">
+								<view class="pix-box">
+									<image :src="item._src" class="pix">
+									</image>
+									<view class="buttom">
+										<text class="photographer">拍摄者：赵四</text>
+										<text class="date">11/21 15:27</text>
+									</view>
+								</view>
+							</view> -->
 						</view>
 					</view>
 					<view v-else>
@@ -217,6 +227,40 @@
 				}
 
 			},
+			async fetchNote(requestParams) {
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', requestParams)
+				if (data.status === 0) {
+					this.paramsData = requestParams
+					let pixs = []
+					if (this.currentSubsection === 1) {
+						//处理右侧数据
+						let _list = data.body
+						this.paramsData._list = _list
+						for (let i = 0; i < _list.length; i++) {
+							if (_list[i].images.length != 0) {
+								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
+								pixs.push(item)
+							}
+						}
+						//添加拍摄者其他信息
+						// this.imagelist = pixs
+					} else {
+						//处理右侧数据
+					}
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+					return
+				}
+				//fake date
+				this.progressData.push({
+					key: new Date()
+				})
+			},
 			//筛选查询进度列表
 			async fectchProgress(requestParams) {
 				const {
@@ -227,10 +271,11 @@
 					let pixs = []
 					if (this.currentSubsection === 0) {
 						//处理左侧数据
-						let _pl = data.body
-						for (let i = 0; i < _pl.length; i++) {
-							if (_pl[i].images.length != 0) {
-								let item = uni.$http.baseURL + '/file/download?fileId=' + _pl[i].images[0]
+						let _list = data.body
+						this.paramsData._list = _list
+						for (let i = 0; i < _list.length; i++) {
+							if (_list[i].images.length != 0) {
+								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
 								pixs.push(item)
 							}
 						}
@@ -290,7 +335,15 @@
 				_params.queryStartTime = data[0].queryStartTime
 				_params.rootPartId = data[1].rootPartId
 				_params.estateId = this.estateId
-				this.fectchProgress(_params)
+				if (this.currentSubsection === 0) {
+					this.fectchProgress(_params)
+				} else {
+					// partId
+					// estateId
+					// statusList
+					let _note
+					this.fetchNote(_note)
+				}
 				this.show = false
 				console.log(data)
 			},
@@ -315,13 +368,18 @@
 				this.show = true
 			},
 			goTobreakingNews() {
+				// this.paramsData.queryTime = this.queryTime
+				// this.paramsData.queryPoint = this.queryPoint
+
+				let item = encodeURIComponent(JSON.stringify(this.paramsData))
 				uni.navigateTo({
-					url: '/minepkg/breaking_news/breaking_news'
+					url: '/minepkg/breaking_news/breaking_news' + item
 				})
 			},
 			goToProgress() {
 				this.paramsData.queryTime = this.queryTime
 				this.paramsData.queryPoint = this.queryPoint
+
 				let item = encodeURIComponent(JSON.stringify(this.paramsData))
 				uni.navigateTo({
 					url: '/minepkg/progress_detail/progress_detail?' + item
@@ -358,12 +416,12 @@
 		height: 2516rpx;
 	}
 
-	.project-box {
-		.title {
-			margin-top: 20rpx;
-			margin-left: 30rpx;
-		}
+	.title {
+		margin-top: 20rpx;
+		margin-left: 30rpx;
+	}
 
+	.project-box {
 		.pixs {
 			display: flex;
 			flex-wrap: wrap;

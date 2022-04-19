@@ -187,7 +187,8 @@
 				roleId: "1",
 				estateId: '',
 				queryTime: '',
-				queryPoint: ''
+				queryPoint: '',
+				paramsData: {}
 			};
 		},
 		methods: {
@@ -222,10 +223,12 @@
 					let pixs = []
 					if (this.currentSubsection === 0) {
 						//处理左侧数据
-						let _pl = data.body
-						for (let i = 0; i < _pl.length; i++) {
-							if (_pl[i].images.length != 0) {
-								let item = uni.$http.baseURL + '/file/download?fileId=' + _pl[i].images[0]
+						let _list = data.body
+						this.paramsData._list = _list
+						
+						for (let i = 0; i < _list.length; i++) {
+							if (_list[i].images.length != 0) {
+								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
 								pixs.push(item)
 							}
 						}
@@ -329,9 +332,13 @@
 			},
 			goToProgress() {
 				
-				uni.navigateTo({
-					url: '/minepkg/house_progress/house_progress'
-				})
+			this.paramsData.queryTime = this.queryTime
+			this.paramsData.queryPoint = this.queryPoint
+			
+			let item = encodeURIComponent(JSON.stringify(this.paramsData))
+			uni.navigateTo({
+				url: '/minepkg/progress_detail/progress_detail?' + item
+			})
 			},
 		}
 	}
