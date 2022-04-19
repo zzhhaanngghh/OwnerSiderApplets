@@ -5,12 +5,12 @@
 				<view class="card">
 					<u-cell size="large" :iconStyle="iconStyle" title="姓名" icon="/static/wish_pool_icons/user.png">
 						<block slot="value">
-							<input class="form-input" v-model="userName" type="number" placeholder="请输入姓名" />
+							<input class="form-input" v-model.trim="userName" type="number" placeholder="请输入姓名" />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 						<block slot="value">
-							<input class="form-input" v-model="contact" placeholder="请输入联系方式" />
+							<input class="form-input" v-model.trim="contact" placeholder="请输入联系方式" />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
@@ -30,24 +30,24 @@
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="top">
-						<checkbox value="0" color="#f8003d">
+						<checkbox value="房屋验房" color="#f8003d">
 							<text>房屋验房</text>
 						</checkbox>
-						<checkbox value="1" color="#f8003d">
+						<checkbox value="房屋改造或维修" color="#f8003d">
 							<text>房屋改造或维修</text>
 						</checkbox>
 					</view>
 					<view class="buttom" color="#f8003d">
-						<checkbox value="2">
+						<checkbox value="房屋验房">
 							<text>房屋验房</text>
 						</checkbox>
-						<checkbox value="3" color="#f8003d">
+						<checkbox value="其他" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
 					</view>
 				</checkbox-group>
 				<view class="slot" v-show="showOther">
-					<textarea v-model="wishDesc" placeholder="请输入需求" />
+					<textarea v-model.trim="wishDesc" placeholder="请输入需求" />
 				</view>
 				<view class="need">
 					<u-cell size="large" :title="dynamicTitle" :border="false" isLink>
@@ -61,7 +61,7 @@
 
 			</view>
 			<view class="form-sumbit">
-				<button class="form-btn" form-type="submit" @click="submitForm()">提交</button>
+				<button class="form-btn" @click="submitForm()">提交</button>
 			</view>
 		</view>
 	</view>
@@ -92,19 +92,19 @@
 				let values = e.detail.value
 				let temp = []
 				console.log(values)
-				if (values.includes('3')) {
+				if (values.includes('其他')) {
 					this.showOther = true
 					temp.push("其他")
 				} else {
 					this.showOther = false
 				}
-				if (values.includes('0')) {
+				if (values.includes('房屋验房')) {
 					temp.push("房屋验房")
 				}
-				if (values.includes('1')) {
+				if (values.includes('房屋改造或维修')) {
 					temp.push("房屋改造或维修")
 				}
-				if (values.includes('2')) {
+				if (values.includes('房屋验房')) {
 					temp.push("房屋验房")
 				}
 				this.wish = temp
@@ -117,7 +117,53 @@
 				this.address = e.detail.value
 				console.log(this.address)
 			},
+			checkInput() {
+				if (this.userName == '') {
+					uni.showToast({
+						title: '请输入姓名',
+						icon: 'error'
+					})
+					return false
+				} else if (this.contact == '') {
+					uni.showToast({
+						title: '请输入手机号',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.address.toString() == '请选择地址,,') {
+					uni.showToast({
+						title: '请选择地址',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.wishDesc == '' && this.showOther) {
+					uni.showToast({
+						title: '请填写自定义技能',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.wish.length == 0) {
+					uni.showToast({
+						title: '请填绑定需求',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.wishTime == "请选择时间") {
+					uni.showToast({
+						title: '请选择需求时间',
+						icon: 'error'
+					})
+					return false
+
+				}
+				return true
+			},
 			async submitForm() {
+				this.checkInput()
 				let tempData = {}
 				tempData.wishDesc = this.wishDesc
 				tempData.address = this.address.toString()
@@ -126,13 +172,21 @@
 				tempData.contact = this.contact
 				tempData.userId = uni.getStorageSync("userId")
 				tempData.wish = this.wish.toString()
-
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/wishPool/addWish',tempData)
-				uni.navigateTo({
-					url: '/homepkg/success_page/success_page'
-				})
+				if (this.checkInput()) {
+					const {
+						data
+					} = await uni.$http.post(uni.$http.baseURL + '/wishPool/addWish', tempData)
+					if (data.status === 0) {
+						uni.navigateTo({
+							url: '/homepkg/success_page/success_page'
+						})
+					} else {
+						uni.showToast({
+							title: data.message,
+							icon: "error"
+						})
+					}
+				}
 			}
 		}
 	}

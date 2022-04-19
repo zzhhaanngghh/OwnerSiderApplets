@@ -4,12 +4,12 @@
 			<view class="form-top">
 				<u-cell size="large" :iconStyle="iconStyle" title="姓名" icon="/static/wish_pool_icons/user.png">
 					<block slot="value">
-						<input class="form-input" v-model="workerName" type="number" placeholder="请输入姓名" />
+						<input class="form-input" v-model.trim="workerName" type="number" placeholder="请输入姓名" />
 					</block>
 				</u-cell>
 				<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 					<block slot="value">
-						<input class="form-input" v-model="contact" placeholder="请输入联系方式" />
+						<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式" />
 					</block>
 				</u-cell>
 				<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
@@ -32,7 +32,7 @@
 								<text>{{skill.skillName}}</text>
 							</checkbox>
 						</view>
-						<checkbox value="3" color="#f8003d">
+						<checkbox value="其他" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
 					</view>
@@ -42,14 +42,14 @@
 				</view>
 				<u-cell size="large" :title="dynamicTitle" :border="false" isLink>
 					<block slot="value">
-						<picker class="date-picker" mode="date" v-model="wishTime" @change="datePicker">
-							<view>{{wishTime}} </view>
+						<picker class="date-picker" mode="date" v-model="freeTime" @change="datePicker">
+							<view>{{freeTime}} </view>
 						</picker>
 					</block>
 				</u-cell>
 			</view>
 			<view class="form-sumbit">
-				<button class="form-btn" form-type="submit" @click="submitForm()">提交</button>
+				<button class="form-btn" @click="submitForm()">提交</button>
 			</view>
 		</view>
 	</view>
@@ -63,7 +63,7 @@
 				dynamicLable: '技能掌握',
 				dynamicTitle: '兼职时间',
 				showOther: false,
-				wishTime: '请选择时间',
+				freeTime: '请选择时间',
 				address: ['请选择地址', '', ''],
 				iconStyle: {
 					width: '28rpx',
@@ -72,8 +72,8 @@
 				workerDesc: '',
 				workerName: '',
 				contact: '',
-				skillIdList: '',
-				skillList: []
+				skillList: [],
+				skillNameList: []
 			};
 		},
 		created() {
@@ -97,43 +97,91 @@
 			checkOther: function(e) {
 				let values = e.detail.value
 				console.log(values)
-				if (values.includes('3')) {
+				if (values.includes('其他')) {
 					this.showOther = true
 				} else {
 					this.showOther = false
 				}
-				this.skillIdList = values
+				this.skillNameList = values
 			},
 			datePicker: function(e) {
-				this.wishTime = e.detail.value
+				this.freeTime = e.detail.value
 				console.log(e.detail)
 			},
 			regionPicker: function(e) {
 				this.address = e.detail.value
 				console.log(this.address)
 			},
+			checkInput() {
+				if (this.workerName == '') {
+					uni.showToast({
+						title: '请输入姓名',
+						icon: 'error'
+					})
+					return false
+				} else if (this.contact == '') {
+					uni.showToast({
+						title: '请输入手机号',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.address.toString() == '请选择地址,,') {
+					uni.showToast({
+						title: '请选择地址',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.workerDesc == '' && this.showOther) {
+					uni.showToast({
+						title: '请填写自定义技能',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.skillNameList.length == 0) {
+					uni.showToast({
+						title: '请填绑定技能',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.freeTime == "请选择时间") {
+					uni.showToast({
+						title: '请选择兼职时间',
+						icon: 'error'
+					})
+					return false
+
+				}
+				return true
+			},
 			async submitForm() {
+
 				let tempData = {}
 				tempData.workerDesc = this.workerDesc
 				tempData.address = this.address.toString()
-				// tempData.wishTime = this.wishTime
+				tempData.freeTime = this.freeTime
 				tempData.workerName = this.workerName
 				tempData.contact = this.contact
 				tempData.workerId = uni.getStorageSync("userId")
-				tempData.skillNameList = this.skillIdList
+				tempData.skillNameList = this.skillNameList
 				console.log(tempData)
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
-				if (data.status === 0) {
-					uni.navigateTo({
-						url: '/homepkg/success_page/success_page'
-					})
-				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
+				if (this.checkInput()){
+					const {
+						data
+					} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
+					if (data.status === 0) {
+						uni.navigateTo({
+							url: '/homepkg/success_page/success_page'
+						})
+					} else {
+						uni.showToast({
+							title: data.message,
+							icon: "error"
+						})
+					}
 				}
 
 			}

@@ -4,32 +4,34 @@
 		<view class="card">
 			<u-cell size="large" :iconStyle="iconStyle" title="地产位置" icon="/static/house_info_icons/house_location.png">
 				<view slot="value">
-					<input class="form-input" v-model="address" placeholder="请输入地产位置" />
+					<input class="form-input" v-model.trim="address" placeholder="请输入地产位置" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">
 				<view slot="value">
-					<input class="form-input" v-model="estateName" placeholder="请输入地产名称" />
+					<input class="form-input" v-model.trim="estateName" placeholder="请输入地产名称" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png" @click="showPickerFun(0)" v-model="projectName">
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
+				@click="showPickerFun(0)" v-model="projectName">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
 				<view slot="value">
-					<input class="form-input" v-model="building" placeholder="请输入楼栋" />
+					<input class="form-input" v-model.trim="building" type="number" placeholder="请输入楼栋" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="单元" icon="/static/house_info_icons/cell.png">
 				<view slot="value">
-					<input class="form-input" v-model="unit" placeholder="请输入单元" />
+					<input class="form-input" v-model.trim="unit" type="number" placeholder="请输入单元" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="房号" icon="/static/house_info_icons/house_num.png">
 				<view slot="value">
-					<input class="form-input" v-model="num" placeholder="请输入房号" />
+					<input class="form-input" v-model.trim="num" type="number" placeholder="请输入房号" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="房型" icon="/static/house_info_icons/house_type.png" v-model="estateType" @click="showPickerFun(1)">
+			<u-cell size="large" :iconStyle="iconStyle" title="房型" icon="/static/house_info_icons/house_type.png"
+				v-model="estateType" @click="showPickerFun(1)">
 			</u-cell>
 		</view>
 		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" :title="titlePicker"
@@ -80,13 +82,68 @@
 			this.projectName = "请选择项目名称"
 		},
 		methods: {
-			async getHouseType(){
-				const {data } = await uni.$http.get(uni.$http.baseURL+'/houseTypeInfo/getAll')
+			//检查输入
+			checkInput() {
+				if (this.address == '') {
+					uni.showToast({
+						title: '请输入地产地址',
+						icon: 'error'
+					})
+					return false
+				} else if (this.estateName == '') {
+					uni.showToast({
+						title: '请输入地产名称',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.projectName == '') {
+					uni.showToast({
+						title: '请选择项目名称',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.building == '') {
+					uni.showToast({
+						title: '请填写楼栋号',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.unit == 0) {
+					uni.showToast({
+						title: '请填写单元号',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.num == "") {
+					uni.showToast({
+						title: '请输入房号',
+						icon: 'error'
+					})
+					return false
+
+				} else if (this.estateType == "") {
+					uni.showToast({
+						title: '请选择房型',
+						icon: 'error'
+					})
+					return false
+
+				}
+				return true
+			},
+			async getHouseType() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/houseTypeInfo/getAll')
 				let temp = []
 				for (let i = 0; i < data.body.length; i++) {
-					temp.push(data.body[i].typeName) 
+					temp.push(data.body[i].typeName)
 				}
-				this.candidates=temp
+				this.candidates = temp
 			},
 			showPickerFun(type) {
 				this.flag = type
@@ -150,8 +207,9 @@
 				data.building = Number(this.building)
 				data.num = Number(this.num)
 				data.unit = Number(this.unit)
-				this.bindHouse(data)
-
+				if(this.checkInput()){
+					this.bindHouse(data)
+				}
 			},
 			async bindHouse(data) {
 				const {

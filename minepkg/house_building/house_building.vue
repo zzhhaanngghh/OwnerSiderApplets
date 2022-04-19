@@ -28,7 +28,7 @@
 					<view v-else-if="progressData.length">
 						<view class="project-box">
 							<view class="title" @click="goToProgress()">
-								<text>近7天 · 景观园林 ></text>
+								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
 								<view class="pix-box">
@@ -81,7 +81,7 @@
 					<view v-else-if="progressData.length">
 						<view class="project-box">
 							<view class="title" @click="goTobreakingNews()">
-								<text>近7天 · 消防验收完成 ></text>
+								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
 								<view class="pix-box">
@@ -138,8 +138,8 @@
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
 			this.getColumns()
+			this.getNode('003')
 			this.init()
-			this.getNode()
 		},
 		onShow() {},
 		data() {
@@ -186,13 +186,15 @@
 				columns: [],
 				roleId: "1",
 				estateId: '',
+				queryTime: '',
+				queryPoint: ''
 			};
 		},
 		methods: {
 			//获取节点
-			async getNode() {
+			async getNode(da) {
 				let _params = {}
-				_params.rootPartId = "003"
+				_params.rootPartId = da
 				_params.estateId = this.estateId
 				const {
 					data
@@ -247,10 +249,12 @@
 			//初始化数据，有数据时候默认选中项目一的数据
 			async init() {
 				this.timeRadios = _utils.backTimeArray()
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
-				this.queryPoint = this.sortRadios[0].text
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
@@ -287,8 +291,8 @@
 			},
 			query(data) {
 				let _params = {}
-				_params.queryEndTime = data[0].queryEndTime
-				_params.queryStartTime = data[0].queryStartTime
+				_params.queryEndTime = data[0].time.queryEndTime
+				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
 				_params.estateId = this.estateId
 				this.fectchProgress(_params)
@@ -304,7 +308,13 @@
 			},
 			changeSub(index) {
 				this.currentSubsection = index
-				console.log(index)
+				if (this.currentSubsection === 0) {
+					this.bottomTitle = '分类筛选'
+					this.getNode('003')
+				} else {
+					this.bottomTitle = '节点筛选'
+					this.getNode('004')
+				}
 			},
 			close() {
 				this.show = false
@@ -318,6 +328,7 @@
 				})
 			},
 			goToProgress() {
+				
 				uni.navigateTo({
 					url: '/minepkg/house_progress/house_progress'
 				})

@@ -5,7 +5,7 @@
 		</view>
 		<view v-if="houseList.length">
 			<view class="hosue-list" v-for="(house,index) in houseList" :key="index">
-				<view class="house-card" @click="goToProject(house._status)">
+				<view class="house-card" @click="goToProject(house)">
 					<view class="house-top">
 						<image src="/static/house_info_icons/building.png" class="left-icon"></image>
 						<text class="house-name">{{house.estateName}}</text>
@@ -69,14 +69,15 @@
 					url: URL
 				})
 			},
-			goToProject(item) {
-				if (item == "待审核") {
+			goToProject(house) {
+				if (house._status == "待审核") {
 					this.showUToast = true
 					uni.$u.sleep(800).then(() => {
 						this.showUToast = false
 					})
 				} else {
-					this.goTo('/memberpkg/house_particulars/house_particulars')
+					this.goTo('/memberpkg/house_particulars/house_particulars?' + encodeURIComponent(JSON.stringify(
+						house)))
 				}
 
 				//查看具体数据

@@ -3,10 +3,10 @@
 	<view class="container">
 		<view class="top">
 			<view class="name">
-				<text>景观园林</text>
+				<text>{{title}}</text>
 			</view>
 			<view class="time">
-				<text>2021-12-12 15:27</text>
+				<text>{{time}}</text>
 			</view>
 		</view>
 		<view class="base-card">
@@ -61,13 +61,53 @@
 		</view>
 	</view>
 </template>
-
 <script>
 	export default {
+		onLoad(_data) {
+			let item = JSON.parse(decodeURIComponent(_data))
+			if (item.queryPoint) {
+				this.title = item.queryPoint
+			}
+			this.estateId = item.estateId
+		},
 		data() {
 			return {
-
+				title: '',
+				time: uni.$u.timeFormat(new Date(), 'yyyy-mm-dd hh:MM'),
+				estateId: '',
+				rootPartId:'',
+				sumTable:[]
 			};
+		},
+		methods: {
+			async getSum() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/progress/getProgressSum', {
+					estateId: this.estateId,
+					rootPartId: this.rootPartId
+				})
+				if(data.status === 0 ){
+					 // "allCount": 0,
+					 //    "finishedCount": 0,
+					 //    "inProgressCount": 0,
+					 //    "nodeList": [
+					 //      {
+					 //        "percentage": 0,
+					 //        "progressValue": 0
+					 //      }
+					 //    ],
+					 //    "partName": "string"
+					if(data.body.nodeList){
+						 this.sumTable = data.body.nodeList
+					}
+				}else{
+					uni.showToast({
+						title:data.message,
+						icon:'error'
+					})
+				}
+			}
 		}
 	}
 </script>

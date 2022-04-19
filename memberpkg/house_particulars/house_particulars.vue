@@ -45,19 +45,37 @@
 		onReady() {
 			this.init()
 		},
+		onLoad(_data) {
+			let _ = JSON.parse(decodeURIComponent(_data))
+			this.businessId = _.businessId
+			this.estateId = _.estateId
+			this.projectName = _.projectName
+		},
 		data() {
 			return {
 				currentSubsection: 0,
 				list: ['地产信息', '项目信息'],
+				businessId: '',
+				estateId: '',
+				projectName: ''
 			};
 		},
 		methods: {
 			async init() {
+				//TODO : 获取地产信心和项目信息
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/getCompanyInfo', {
 					companyId: ''
 				})
+				if (data.status === 0) {
+
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+				}
 			},
 			changeSub(index) {
 				this.currentSubsection = index

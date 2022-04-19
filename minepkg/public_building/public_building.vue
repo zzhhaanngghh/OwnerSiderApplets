@@ -80,7 +80,7 @@
 					<view v-else-if="progressData.length">
 						<view class="project-box">
 							<view class="title" @click="goTobreakingNews()">
-								<text>近7天 · 消防验收完成 ></text>
+								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
 								<view class="pix-box">
@@ -138,8 +138,8 @@
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
 			this.getColumns()
+			this.getNode('003')
 			this.init()
-			this.getNode()
 		},
 		onReady() {
 			// this.getColumns()
@@ -192,13 +192,14 @@
 				navigateFlag: false,
 				roleId: "1",
 				estateId: '',
+				paramsData: {}
 			};
 		},
 		methods: {
 			//获取节点
-			async getNode() {
+			async getNode(da) {
 				let _params = {}
-				_params.rootPartId = "003"
+				_params.rootPartId = da
 				_params.estateId = this.estateId
 				const {
 					data
@@ -222,6 +223,7 @@
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
 				if (data.status === 0) {
+					this.paramsData = requestParams
 					let pixs = []
 					if (this.currentSubsection === 0) {
 						//处理左侧数据
@@ -255,11 +257,13 @@
 				//TODO:初始化数据
 				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
+				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = this.estateId
+				this.paramsData = _params
 				this.fectchProgress(_params)
 			},
 			//获取顶部栏项目数据
@@ -299,14 +303,13 @@
 			},
 			changeSub(index) {
 				this.currentSubsection = index
-				if (index === 0) {
+				if (this.currentSubsection === 0) {
 					this.bottomTitle = '分类筛选'
-					//赋值分类项
+					this.getNode('003')
 				} else {
 					this.bottomTitle = '节点筛选'
-					//赋值
+					this.getNode('004')
 				}
-				console.log(index)
 			},
 			tapFab() {
 				this.show = true
@@ -317,8 +320,11 @@
 				})
 			},
 			goToProgress() {
+				this.paramsData.queryTime = this.queryTime
+				this.paramsData.queryPoint = this.queryPoint
+				let item = encodeURIComponent(JSON.stringify(this.paramsData))
 				uni.navigateTo({
-					url: '/minepkg/progress_detail/progress_detail'
+					url: '/minepkg/progress_detail/progress_detail?' + item
 				})
 			},
 		}
