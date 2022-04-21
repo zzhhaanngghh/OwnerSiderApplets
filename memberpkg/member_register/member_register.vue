@@ -8,13 +8,11 @@
 		<view class="content">
 			<view v-show="current === 0">
 				<register-form @sumbit="submit" :btn_title="btn_title" @nextpage="nextPage"></register-form>
-				<!-- <button @click="submitForm"></button> -->
 			</view>
 			<view v-show="current === 1">
 				<bind-house-form @click="submitHousingInformation"></bind-house-form>
 			</view>
 			<view v-show="current === 2">
-				<!-- <u-toast ref="uToast"></u-toast> -->
 				<button @click="intoHome" class="house-btn-sumbit intohome">完成</button>
 			</view>
 		</view>
@@ -30,28 +28,20 @@
 			};
 		},
 		methods: {
-			async registerUser() {
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseUrl + '/user/registerUser', form)
-				if (data.message === '成功') {
-					uni.$showMsg('注册成功', 'success')
-				} else {
-					// uni.$showMsg('注册失败', 'error')
-					uni.showToast({
-						title: "注册失败",
-						icon: "error"
-					})
-				}
-			},
-			submitForm() {
-				this.current = 1
-			},
 			submitHousingInformation() {
 				this.current = 2
 			},
-			nextPage() {
-				this.current += 1
+			async nextPage() {
+				let logininfo = JSON.parse(uni.getStorageSync('userRegiser'))
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/user/login', logininfo)
+				if (res.status === 0) {
+					uni.setStorageSync('authCode', res.body.authCode)
+					this.current = 1
+				} else {
+					uni.$showMsg('自动登录失败！')
+				}
 			},
 			intoHome() {
 				uni.switchTab({

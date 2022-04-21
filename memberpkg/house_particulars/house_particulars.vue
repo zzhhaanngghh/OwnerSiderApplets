@@ -46,7 +46,7 @@
 			this.init()
 		},
 		onLoad(_data) {
-			let _ = JSON.parse(decodeURIComponent(_data))
+			let _ = JSON.parse(decodeURIComponent(_data.house))
 			this.businessId = _.businessId
 			this.estateId = _.estateId
 			this.projectName = _.projectName

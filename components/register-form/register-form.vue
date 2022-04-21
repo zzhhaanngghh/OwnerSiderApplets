@@ -55,7 +55,7 @@
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
+						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
 						filePath: url,
 						name: 'file',
 						formData: {
@@ -93,24 +93,24 @@
 					this.pushData(formData)
 				}
 
-				if (this.btn_title === "下一页") {
-					//TODO:调用注册会员接口
-					this.$emit("nextpage")
-				}
-				if (this.btn_title === "完成") {
-					// this.$emit("sumbit", formData)
-					//TODO:调用注册游客接口
-					uni.switchTab({
-						url: "/pages/home/home"
-					})
-				}
+
 			},
 			async pushData(form) {
 				const {
-					data:res
+					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
 				if (res.status === 0) {
-
+					uni.setStorageSync('userRegiser', JSON.stringify(res.body))
+					if (this.btn_title === "下一页") {
+						//TODO:调用注册会员接口
+						this.$emit("nextpage")
+					}
+					if (this.btn_title === "完成") {
+						//TODO:调用注册游客接口
+						uni.switchTab({
+							url: "/pages/home/home"
+						})
+					}
 				} else {
 					uni.showToast({
 						title: res.message,

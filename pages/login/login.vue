@@ -12,11 +12,12 @@
 				<text>会员进入</text>
 			</button>
 		</view>
-		<u-action-sheet :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
+		<u-action-sheet :closeOnClickOverlay="false" :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
-				<u-button class="btn" text="不同意并退出" @click="close()"></u-button>
-				<u-button class="btn" type="success" text="同意并继续" @click="agree()"></u-button>
+				<!-- <u-button class="btn" text="不同意并退出" @click="close()">退出程序</u-button> -->
+				<navigator class="btn-exit" open-type="exit" target="miniProgram">退出程序</navigator>
+				<button class="btn" @click="agree()">同意并继续</button>
 			</view>
 		</u-action-sheet>
 	</view>
@@ -39,12 +40,13 @@
 		},
 		onReady() {
 			console.log("userName:" + uni.getStorageSync("userName"))
-			if (uni.getStorageSync("userName")) {
-				this.isShow = false
-				this.agree()
-			} else {
-				this.isShow = true
-			}
+			// if (uni.getStorageSync("userName")) {
+			// 	this.isShow = false
+			// 	this.agree()
+			// } else {
+			// 	this.isShow = true
+			// }
+			this.isShow = true
 		},
 		methods: {
 			getUserInfo() {
@@ -140,6 +142,7 @@
 
 			},
 			close() {
+
 				this.isShow = false
 			}
 		}
@@ -195,9 +198,22 @@
 			display: flex;
 			flex-direction: row;
 			// justify-content: space-around;
+			padding: 80rpx 45rpx 60rpx 45rpx;
 
+			.btn,.btn-exit {
+				width: 300rpx;
+				height: 80rpx;
+				background: #FFFFFF;
+				box-shadow: 0rpx 2rpx 10rpx 0rpx rgba(0, 0, 0, 0.18);
+				border-radius: 10rpx;
+			}
+			.btn-exit{
+				line-height: 80rpx;
+				color: #24C53E;
+			}
 			.btn {
-				// color: #00da1c;
+				background: #24C53E;
+				color: #FFFFFF;
 			}
 		}
 	}

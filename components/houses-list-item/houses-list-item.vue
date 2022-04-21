@@ -3,27 +3,27 @@
 	<view class="houses-item" @click="goto(houses)">
 		<!-- 房屋左侧图标区域 -->
 		<view class="houses-item-left">
-			<!-- <image src="houses.logo" class="houses-pic"></image>
-			 -->
-			<image src="https://s3.bmp.ovh/imgs/2022/03/b94e4bfc8c4a48d4.png" class="houses-pic"></image>
+			<image :src="getSrc(houses.image)" class="houses-pic"></image>
 		</view>
 		<!-- 房屋右侧信息区域 -->
 		<view class="houses-item-right">
 			<view class="top-title">
-				<text class="onsale">在售</text>
-				<text class="slogan">生态宜居·品质好房</text>
+				<text class="onsale">{{houses.status}}</text>
+				<text class="slogan">{{houses.tags.replaceAll(',','·')}}</text>
 			</view>
-			<view class="houses-name">{{houses.floorName}}</view>
+			<view class="houses-name">{{houses.estateType}}</view>
 			<!-- <view class="houses-info">{{houses.info}}</view> -->
 			<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
 			<!-- <view class="houses-name">轻松之都</view> -->
-			<view class="houses-info">两室一厅/80m²/深圳龙华</view>
-			<view class="houses-price">113万元/套</view>
+			<view class="houses-info">{{houses.estateType}}/80m²/深圳龙华</view>
+			<view class="houses-price">{{houses.price}}万元/套</view>
 		</view>
 	</view>
 </template>
 
 <script>
+	import _ from "lodash"
+
 	export default {
 		name: "houses-list-item",
 		props: {
@@ -33,17 +33,20 @@
 			}
 		},
 		data() {
-			return {
-
-			};
+			return {};
 		},
 		onReady() {
 			// console.log(this.houses)
 		},
 		methods: {
+			getSrc(_t) {
+				if (_.isNil(_t))
+					return null
+				return uni.$http.baseURL + '/file/download?fileId=' + _t
+			},
 			goto(item) {
 				uni.navigateTo({
-					url: '/homepkg/house_detail/house_detail?businessId=' + item.businessId
+					url: '/homepkg/house_detail/house_detail?id=' + item.businessEstateId
 				})
 			}
 		}

@@ -76,7 +76,7 @@
 						this.showUToast = false
 					})
 				} else {
-					this.goTo('/memberpkg/house_particulars/house_particulars?' + encodeURIComponent(JSON.stringify(
+					this.goTo('/memberpkg/house_particulars/house_particulars?house=' + encodeURIComponent(JSON.stringify(
 						house)))
 				}
 

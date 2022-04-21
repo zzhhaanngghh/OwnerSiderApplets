@@ -48,6 +48,7 @@
 </template>
 
 <script>
+	import _ from "lodash"
 	export default {
 		data() {
 			return {
@@ -69,10 +70,27 @@
 		onReady() {
 			this.init()
 		},
+		onLoad() {
+			this.getData()
+		},
 		onShow() {
 			this.getUserInfo()
 		},
 		methods: {
+			async getData() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessHouseTypePreview')
+				if (data.status === 0) {
+					//获取数据并处理
+					this.swiperList=data.body
+				} else {
+					uni.showToast({
+						title: data.message,
+						icon: "error"
+					})
+				}
+			},
 			//获取用户信息并存着
 			async getUserInfo() {
 				const {
@@ -85,7 +103,7 @@
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
 					console.log("获取用户信息成功")
-				}else {
+				} else {
 					uni.showToast({
 						title: res.message,
 						icon: "error"
@@ -113,7 +131,7 @@
 			},
 			init() {
 				this.fetchRealTimeInfo()
-				this.fetchData(this.pageQuery)
+				// this.fetchData(this.pageQuery)
 				this.fetchAD()
 			},
 			//获取广告轮播图
@@ -123,21 +141,30 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
 					type: 3
 				});
-				let tempData = []
-				if (data.body.length < 6) {
-					tempData = uni.$u.deepClone(data.body)
+				if (data.status === 0) {
+					let tempData = []
+					if (data.body.length < 6) {
+						tempData = uni.$u.deepClone(data.body)
+					} else {
+						tempData = data.body.slice(data.body.length - 5, data.body.length + 1)
+					}
+					let _data = []
+					for (let i = 0; i < tempData.length; i++) {
+						_data.push(JSON.parse(tempData[i].constantValue))
+					}
+					for (let i = 0; i < _data.length; i++) {
+						if (!_.isNil(_data[i].pixId))
+							_data[i].url = 'https://note.zjut.club/file/download?fileId=' + _data[i].pixId
+					}
+					console.log(_data)
+					this.adList = _data
 				} else {
-					tempData = data.body.slice(data.body.length - 5, data.body.length + 1)
+					uni.showToast({
+						title: data.message,
+						icon: 'error'
+					})
 				}
-				let _data = []
-				for (let i = 0; i < tempData.length; i++) {
-					_data.push(JSON.parse(tempData[i].constantValue))
-				}
-				for (let i = 0; i < _data.length; i++) {
-					_data[i].url = 'https://note.zjut.club/file/download?fileId=' + _data[i].pixId
-				}
-				console.log(_data)
-				this.adList = _data
+
 			},
 			goTo(url) {
 				uni.navigateTo({
@@ -193,7 +220,9 @@
 				this.total = res.body.totalSize
 				for (let i = 0; i < this.infoList.length; i++) {
 					this.infoList[i].timeFrom = uni.$u.timeFrom(Date.parse(this.infoList[i].publishDate))
-					this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i].imageUrl
+					if (!_.isNil(this.infoList[i].imageUrl))
+						this.infoList[i].pixUrl = uni.$http.baseURL + '/file/download?fileId=' + this.infoList[i]
+						.imageUrl
 				}
 				console.log(this.infoList)
 			},

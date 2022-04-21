@@ -207,7 +207,7 @@
 				data.building = Number(this.building)
 				data.num = Number(this.num)
 				data.unit = Number(this.unit)
-				if(this.checkInput()){
+				if (this.checkInput()) {
 					this.bindHouse(data)
 				}
 			},
@@ -216,13 +216,15 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/realEstate/bind', data)
 				console.log(res)
-				if (res.message == '成功') {
-					this.showModal = true
-					uni.$u.sleep(800).then(() => {
-						this.showModal = false
-						this.$emit('click')
-					})
-				}
+				// if (res.status === 0) {
+				this.showModal = true
+				uni.$u.sleep(800).then(() => {
+					this.showModal = false
+					this.$emit('click')
+				})
+				// } else {
+				// 	uni.$showMsg(res.messag)
+				// }
 			}
 		}
 	}

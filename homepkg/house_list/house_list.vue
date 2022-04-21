@@ -24,8 +24,8 @@
 		},
 		onLoad(options) {
 			// this.queryObj.queryBean = options.queryBean || {}
-			this.getHouseList()
-			// this.getData()
+			// this.getHouseList()
+			this.getData()
 		},
 		methods: {
 			async getData() {
