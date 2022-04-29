@@ -13,9 +13,6 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<view class="sticky" v-if="roleId=='2'">
-				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
-			</view>
 			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios">
 			</right-popup-query>
 			<view class="swiper-box">
@@ -24,6 +21,9 @@
 						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
 							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 						</u-empty>
+						<view class="sticky" @click="gotoBind">
+							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
+						</view>
 					</view>
 					<view v-else-if="progressData.length">
 						<view class="project-box">
@@ -77,6 +77,9 @@
 						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
 							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 						</u-empty>
+						<view class="sticky" @click="gotoBind">
+							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
+						</view>
 					</view>
 					<view v-else-if="progressData.length">
 						<view class="project-box">
@@ -84,22 +87,6 @@
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
-								<view class="pix-box">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
 								<view class="pix-box">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
@@ -192,11 +179,17 @@
 			};
 		},
 		methods: {
+			gotoBind() {
+				// this.goTo()
+				uni.navigateTo({
+					url: '/memberpkg/bind_house/bind_house'
+				})
+			},
 			//获取节点
 			async getNode(da) {
 				let _params = {}
-				_params.rootPartId = da
-				_params.estateId = this.estateId
+				// _params.rootPartId = 
+				_params.estateId = uni.getStorageSync('houseId')
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/realEstatePart/getPartInfoByParentIdAndEstateId',
@@ -288,6 +281,7 @@
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
+					uni.setStorageSync('houseId',this.estateId)
 					return
 				}
 				this.title = "房屋芯造"
@@ -307,6 +301,7 @@
 				console.log('confirm', e);
 				this.title = e.value[0].title
 				this.estateId = e.value[0].estateId
+				uni.setStorageSync('houseId',this.estateId)
 				this.showPicker = false
 			},
 			changeSub(index) {

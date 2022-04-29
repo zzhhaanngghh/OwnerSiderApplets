@@ -50,7 +50,6 @@
 				console.log(temp.body.fileId)
 				store.dispatch('user/setAVATOR', temp.body.fileId)
 				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-				// this.updateInfo(temp.body.fileId)
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
@@ -76,7 +75,7 @@
 				formData.phone = this.phone_num
 				formData.password = ''
 				formData.wxId = uni.getStorageSync('openId')
-				formData.roleId = this.btn_title === "完成" ? '1' : '2'
+				formData.roleId = '1'
 				if (this.userName == '') {
 					uni.showToast({
 						title: "姓名不能为空",

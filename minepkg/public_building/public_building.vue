@@ -12,9 +12,7 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<view class="sticky" v-if="roleId=='2'">
-				<image src="/static/plus-circle-fill.png" class="add-btn" @click="tapFab()"></image>
-			</view>
+
 			<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios"
 				:bottomTitle="bottomTitle"></right-popup-query>
 			<view class="swiper-box">
@@ -23,14 +21,17 @@
 						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
 							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 						</u-empty>
+						<view class="sticky" @click="gotoBind">
+							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
+						</view>
 					</view>
 					<view v-else-if="progressData.length">
 						<view class="project-box">
-							<view class="title" @click="goToProgress()">
+							<view class="title" @click="tapFab()">
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs">
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -38,7 +39,7 @@
 										<text class="date">11/21 15:27</text>
 									</view>
 								</view>
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -46,7 +47,7 @@
 										<text class="date">11/21 15:27</text>
 									</view>
 								</view>
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -54,7 +55,7 @@
 										<text class="date">11/21 15:27</text>
 									</view>
 								</view>
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -76,6 +77,9 @@
 						<u-empty text="绑定房源信息，享会员进度跟踪服务" width="120rpx" height="103rpx"
 							icon="/static/member_icons/default.png" textSize="24rpx" marginTop="378rpx">
 						</u-empty>
+						<view class="sticky" @click="gotoBind">
+							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
+						</view>
 					</view>
 					<view v-else-if="progressData.length">
 						<view class="title" @click="goTobreakingNews()">
@@ -83,7 +87,7 @@
 						</view>
 						<view class="project-box">
 							<view class="pixs">
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -91,23 +95,8 @@
 										<text class="date">11/21 15:27</text>
 									</view>
 								</view>
-								<view class="pix-box">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box">
+								
+								<view class="pix-box" @click="goToProgress()">
 									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
 									</image>
 									<view class="buttom">
@@ -117,7 +106,7 @@
 								</view>
 							</view>
 							<!-- <view class="pixs" v-for="(item,index) in progressData" :key="index">
-								<view class="pix-box">
+								<view class="pix-box" @click="goToProgress()">
 									<image :src="item._src" class="pix">
 									</image>
 									<view class="buttom">
@@ -206,6 +195,11 @@
 			};
 		},
 		methods: {
+			gotoBind() {
+				uni.navigateTo({
+					url: '/memberpkg/bind_house/bind_house'
+				})
+			},
 			//获取节点
 			async getNode(da) {
 				let _params = {}
@@ -315,19 +309,23 @@
 			async getColumns() {
 				//是获取项目列表还是其他
 				const {
-					data
-				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
-				if (data.status === 0) {
-					let temp = []
-					for (let i = 0; i < data.body.length; i++) {
-						temp.push(data.body[i].projectName)
+					body
+				} = await uni.$http.post(uni.$http.baseURL+ '/userEstateMap/getByQuery', {
+					estateType: '2',
+					roleId: "2",
+					userId: uni.getStorageSync('userId')
+				})
+				console.log(body)
+				if (body.length != 0) {
+					let _t = []
+					for (let i = 0; i < body.length; i++) {
+						_t.push(body[i].businessRealEstateVO)
 					}
-					this.columns = [temp]
-					this.title = temp[0]
+					this.title = _t[0].floorName
+					this.columns = [_t]
 					return
 				}
 				this.title = "公芯建造"
-
 			},
 			query(data) {
 				let _params = {}
@@ -338,9 +336,6 @@
 				if (this.currentSubsection === 0) {
 					this.fectchProgress(_params)
 				} else {
-					// partId
-					// estateId
-					// statusList
 					let _note
 					this.fetchNote(_note)
 				}
@@ -350,8 +345,10 @@
 			//切换
 			confirm(e) {
 				console.log('confirm', e);
-				this.title = e.value[0].title
-				this.estateId = e.value[0].estateId
+				this.title = e.value[0].floorName
+				this.estateId = e.value[0].floorId
+				// uni.setStorageSync("selectedProject", this.building)
+				// uni.setStorageSync("estateId", e.value[0].floorId)
 				this.showPicker = false
 			},
 			changeSub(index) {

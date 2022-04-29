@@ -11,14 +11,14 @@
 			</view>
 		</scroll-view>
 		<!-- 弹出层 -->
-		<free-popup ref="extend" :bodyWidth="240" :bodyHeight="450" :tabbarHeight="98">
+		<!-- <free-popup ref="extend" :bodyWidth="240" :bodyHeight="450" :tabbarHeight="98">
 			<view class="flex flex-column" style="width: 240rpx;" :style="getMenusStyle">
 				<view class="flex-1 flex align-center" hover-class="bg-light" v-for="(item,index) in menusList"
 					:key="index" @click="clickEvent(item.event)">
 					<text class="font-md pl-3">{{item.name}}</text>
 				</view>
 			</view>
-		</free-popup>
+		</free-popup> -->
 		<!-- 底部bar -->
 		<view class="bottom-bar">
 			<u-input type='textarea' placeholder="请输入..." class="input-block" @focus="()=>showSend=true"

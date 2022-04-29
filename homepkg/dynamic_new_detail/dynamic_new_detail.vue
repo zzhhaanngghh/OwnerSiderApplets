@@ -8,7 +8,6 @@
 <script>
 	export default {
 		onLoad(option) {
-
 			this.infoId = option.infoId
 		},
 		onReady() {

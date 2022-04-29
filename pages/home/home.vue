@@ -9,9 +9,9 @@
 				</navigator>
 			</swiper-item>
 			<swiper-item v-for="(item,i) in adList" :key="i">
-				<navigator class="swiper-item" :url="item.src">
-					<image :src="item.url"></image>
-				</navigator>
+				<view class="swiper-item" @click="goToAd(item)">
+					<image :src="getSrc(item.image)"></image>
+				</view> 
 			</swiper-item>
 		</swiper>
 		<!-- 子导航区域 -->
@@ -77,13 +77,32 @@
 			this.getUserInfo()
 		},
 		methods: {
+			getSrc(id) {
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
+			goToAd(ad) {
+				console.log(ad)
+				let _src = ''
+				if (ad.type === 'news') {
+					_src = '/homepkg/dynamic_new_detail/dynamic_new_detail?infoId=' + ad.id
+					
+				} else {
+					_src = '/homepkg/house_detail/house_detail?id=' + ad.id
+				}
+				uni.navigateTo({
+					url: _src
+				})
+			},
 			async getData() {
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessHouseTypePreview')
 				if (data.status === 0) {
 					//获取数据并处理
-					this.swiperList=data.body
+					this.swiperList = data.body
 				} else {
 					uni.showToast({
 						title: data.message,

@@ -16,7 +16,7 @@
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<!-- <u-button class="btn" text="不同意并退出" @click="close()">退出程序</u-button> -->
-				<navigator class="btn-exit" open-type="exit" target="miniProgram">退出程序</navigator>
+				<navigator class="btn-exit" open-type="exit" target="miniProgram">不同意并退出</navigator>
 				<button class="btn" @click="agree()">同意并继续</button>
 			</view>
 		</u-action-sheet>
@@ -142,7 +142,6 @@
 
 			},
 			close() {
-
 				this.isShow = false
 			}
 		}
