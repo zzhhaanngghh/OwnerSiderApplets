@@ -307,7 +307,10 @@
 			},
 			//获取顶部栏项目数据
 			async getColumns() {
-				//是获取项目列表还是其他
+				//首先获取绑定的房屋节点
+				
+				//获取对应的地产$("#")
+				//设置顶部数组
 				const {
 					body
 				} = await uni.$http.post(uni.$http.baseURL+ '/userEstateMap/getByQuery', {

@@ -121,10 +121,14 @@
 
 <script>
 	import _utils from "@/common/_utils.js"
+	import _checkSelect from "@/common/checkSelect.js"
 	export default {
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
+			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
+			//获取选择的房屋绑定的检查项
+			this.fetchHouseNode()
 			this.getNode('003')
 			this.init()
 		},
@@ -179,6 +183,9 @@
 			};
 		},
 		methods: {
+			fetchHouseNode(){
+				
+			},
 			gotoBind() {
 				// this.goTo()
 				uni.navigateTo({
@@ -287,6 +294,7 @@
 				this.title = "房屋芯造"
 			},
 			query(data) {
+				console.log(data)
 				let _params = {}
 				_params.queryEndTime = data[0].time.queryEndTime
 				_params.queryStartTime = data[0].time.queryStartTime
