@@ -3,75 +3,25 @@
 	<view class="container">
 		<view class="top">
 			<view class="name">
-				<text>{{title}}</text>
+				<text>{{progress.title}}</text>
 			</view>
 			<view class="time">
-				<text>{{time}}</text>
+				<text>{{progress.createTime}}</text>
 			</view>
 		</view>
 		<view class="base-card">
-			<advanced-lable content="地基与基础" class="title"></advanced-lable>
-			<view class="pixs">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
+			<advanced-lable :content="progress.attributes.partName" class="title"></advanced-lable>
+			<view class="pixs" v-for="(img,index) in progress.pixs">
+				<image :src="getSrc(img)" class="pix"></image>
 			</view>
 		</view>
-		<view class="base-card">
-			<advanced-lable content="主体结构" class="title"></advanced-lable>
-			<view class="pixs">
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix"></image>
-			</view>
-		</view>
-		<!-- <view v-for="( progess, index) in progressList" :key="index">
-			<view class="base-card">
-				<advanced-lable content="progess.name" class="title"></advanced-lable>
-				<view class="pixs" v-for="(pix, i) in progess.pixs">
-					<image :src="pix._src" class="pix"></image>
-				</view>
-			</view>
-		</view> -->
 		<view class="base-card">
 			<advanced-lable content="进度数据看板" class="title"></advanced-lable>
-			<!-- <view class="progress-boxs" v-for="(item,index) in sumTable" :key='index'>
-				<view class="progress-box">
-					<text>item.progressValue</text>
-					<progress :percent="item.percentage" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
-				</view>
-			</view> -->
-
 			<view class="progress-boxs">
 				<view class="progress-box">
-					<text>基坑支护：</text>
-					<progress percent="20" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
-				</view>
-				<view class="progress-box">
-					<text>地基：</text>
-					<progress percent="40" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
-				</view>
-				<view class="progress-box">
-					<text>地下防水：</text>
-					<progress percent="60" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
-				</view>
-				<view class="progress-box">
-					<text>混泥土结构：</text>
-					<progress percent="80" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
-				</view>
-				<view class="progress-box">
-					<text>铝合金结构：</text>
-					<progress percent="80" font-size='14' show-info activeColor="red" stroke-width="8"
-						border-radius='10' />
+					<text>{{progress.attributes.partName}}</text>
+					<progress :percent="progress.progressValue" font-size='14' show-info activeColor="red"
+						stroke-width="8" border-radius='10' />
 				</view>
 			</view>
 		</view>
@@ -80,34 +30,10 @@
 <script>
 	export default {
 		onLoad(_data) {
-			this.getSum()
-			let item = JSON.parse(decodeURIComponent(_data))
-			if (item.queryPoint) {
-				this.title = item.queryPoint
-			}
-			this.estateId = item.estateId
-			let _list = item._list
-			// "createTime": "string",
-			//       "estateId": "string",
-			//       "images": "string",
-			//       "partId": "string",
-			//       "progressId": "string",
-			//       "progressStatus": 0,
-			//       "progressValue": 0
-			if (_list.length != 0) {
-				for (let i = 0; i < _list.length; i++) {
-					let item = _list[i].images
-					let pixs = []
-					if (item.length != 0) {
-						for (let j = 0; j < item.length; j++) {
-							let _src = uni.$http.baseURL + '/file/download?fileId=' + item[j]
-							pixs.push(_src)
-						}
-					}
-					_list.pixs = pixs
-				}
-			}
-			this.progressList = _list
+			let item = JSON.parse(decodeURIComponent(_data.item))
+			this.progress = item
+			this.progress.pixs = item.images.split(',')
+			this.init()
 
 		},
 		data() {
@@ -117,10 +43,34 @@
 				estateId: '',
 				rootPartId: '',
 				sumTable: [],
-				progressList: []
+				progress: []
 			};
 		},
 		methods: {
+			getSrc(id) {
+				// let idArray = ids.split(',')
+				// let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
+			init() {
+				if (_list.length != 0) {
+					for (let i = 0; i < _list.length; i++) {
+						let item = _list[i].images
+						let pixs = []
+						if (item.length != 0) {
+							for (let j = 0; j < item.length; j++) {
+								let _src = uni.$http.baseURL + '/file/download?fileId=' + item[j]
+								pixs.push(_src)
+							}
+						}
+						_list.pixs = pixs
+					}
+				}
+				this.progressList = _list
+			},
 			async getSum() {
 				const {
 					data

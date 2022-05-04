@@ -9,12 +9,12 @@
 			</view>
 		</u-navbar>
 		<view class="tabs">
+			<!-- 房屋芯造 -->
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-
-			<right-popup-query :show="show" @click="query" :bottomRadios.sync="sortRadios" :topRadios.sync="timeRadios"
-				:bottomTitle="bottomTitle"></right-popup-query>
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios">
+			</right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
@@ -25,42 +25,18 @@
 							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
 						</view>
 					</view>
-					<view v-else-if="progressData.length">
+					<view v-else-if="progressList.length != 0">
 						<view class="project-box">
-							<view class="title" @click="tapFab()">
+							<view class="title" @click="()=>show = true">
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
-							<view class="pixs">
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+							<view class="pixs" v-for="(progress,index) in progressList">
+								<view class="pix-box" @click="goToProgress(progress)">
+									<image :src="getSrc(progress.images)" class="pix">
 									</image>
 									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
+										<text class="photographer">拍摄者：{{progress.photographer}}</text>
+										<text class="date">{{progress.createTime}}</text>
 									</view>
 								</view>
 							</view>
@@ -81,40 +57,21 @@
 							<image src="/static/plus-circle-fill.png" class="add-btn"></image>
 						</view>
 					</view>
-					<view v-else-if="progressData.length">
-						<view class="title" @click="goTobreakingNews()">
-							<text>{{queryTime}} · {{queryPoint}} ></text>
-						</view>
+					<view v-else-if="newsList.length != 0">
 						<view class="project-box">
-							<view class="pixs">
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
+							<view class="title" @click="()=>show = true">
+								<text>{{queryTime}} · {{queryPoint}} ></text>
+							</view>
+							<view class="pixs" v-for="(news,index) in newsList">
+								<view class="pix-box" @click="goTobreakingNews(news)">
+									<image :src="getSrc(news.images)" class="pix">
 									</image>
 									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-								
-								<view class="pix-box" @click="goToProgress()">
-									<image src="https://s3.bmp.ovh/imgs/2022/03/f2ae120f69f16b54.png" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
+										<text class="photographer">拍摄者：{{news.photographer}}</text>
+										<text class="date">{{news.createTime}}</text>
 									</view>
 								</view>
 							</view>
-							<!-- <view class="pixs" v-for="(item,index) in progressData" :key="index">
-								<view class="pix-box" @click="goToProgress()">
-									<image :src="item._src" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：赵四</text>
-										<text class="date">11/21 15:27</text>
-									</view>
-								</view>
-							</view> -->
 						</view>
 					</view>
 					<view v-else>
@@ -122,267 +79,230 @@
 							textSize="24rpx" marginTop="378rpx">
 						</u-empty>
 					</view>
-
 				</view>
 			</view>
 		</view>
-		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" @cancel="()=>showPicker=false"
-			@confirm="confirm" title="选择项目" @close="showPicker=false"></u-picker>
+		<u-picker closeOnClickOverlay :show="showPicker" :columns="columns" @confirm="confirm" keyName="title"
+			@cancel="()=>showPicker=false" @close="()=>showPicker=false" title="选择项目"></u-picker>
 	</view>
 </template>
 
 <script>
 	import _utils from "@/common/_utils.js"
+	import _public from "@/common/public.js"
+	import _constant from "@/common/constant.js"
 	export default {
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
+			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
-			this.getNode('003')
-			this.init()
+			this.initProgress()
 		},
-		onReady() {
-			// this.getColumns()
-		},
+		onShow() {},
 		data() {
 			return {
-				bottomTitle: '分类筛选',
-				queryTime: '',
-				queryPoint: '',
-				columns: [],
 				showPicker: false,
-				title: '公建芯造',
-				progressData: [],
-				roleId: '',
-				list: ['项目进度', '项目大事件'],
+				progressList: [],
+				title: '',
+				list: ['项目进度', '项目大事记'],
 				currentSubsection: 0,
 				timeRadios: [],
-				sortRadios: [{
-						checked: true,
-						text: '园林景观'
-					},
-					{
-						checked: false,
-						text: '屋面工程'
-					},
-					{
-						checked: false,
-						text: '地下室'
-					},
-					{
-						checked: false,
-						text: '市政管网'
-					},
-					{
-						checked: false,
-						text: '首层大堂'
-					}, {
-						checked: false,
-						text: '公共走...'
-					}
-				],
+				sortRadios: [],
 				show: false,
 				pattern: {
 					buttonColor: "#E62129"
 				},
 				newsList: [],
-				cacheTab: [],
-				scrollInto: "",
-				showTips: false,
-				navigateFlag: false,
-				roleId: "1",
+				columns: [],
+				roleId: "",
 				estateId: '',
-				paramsData: {}
+				queryTime: '',
+				queryPoint: '',
 			};
 		},
 		methods: {
+			//返回图片地址
+			getSrc(ids) {
+				if (typeof ids == undefined || ids == null || ids == '') {
+					return
+				}
+				let idArray = ids.split(',')
+				let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
+			//绑定房源
 			gotoBind() {
 				uni.navigateTo({
 					url: '/memberpkg/bind_house/bind_house'
 				})
 			},
-			//获取节点
-			async getNode(da) {
-				let _params = {}
-				_params.rootPartId = da
-				_params.estateId = this.estateId
-				const {
-					data
-				} = await uni.$http.get(uni.$http.baseURL + '/realEstatePart/getPartInfoByParentIdAndEstateId',
-					_params)
-				if (data.status === 0) {
-					//获取数据并处理
-					this.sortRadios = _utils.tranferNode(data.body)
-				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
-					return
-				}
-
-			},
-			async fetchNote(requestParams) {
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', requestParams)
-				if (data.status === 0) {
-					this.paramsData = requestParams
-					let pixs = []
-					if (this.currentSubsection === 1) {
-						//处理右侧数据
-						let _list = data.body
-						this.paramsData._list = _list
-						for (let i = 0; i < _list.length; i++) {
-							if (_list[i].images.length != 0) {
-								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
-								pixs.push(item)
-							}
-						}
-						//添加拍摄者其他信息
-						// this.imagelist = pixs
-					} else {
-						//处理右侧数据
-					}
-				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
-					return
-				}
-				//fake date
-				this.progressData.push({
-					key: new Date()
-				})
-			},
-			//筛选查询进度列表
-			async fectchProgress(requestParams) {
+			//查询进度列表
+			async fectchProgressList(requestParams) {
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
 				if (data.status === 0) {
-					this.paramsData = requestParams
-					let pixs = []
-					if (this.currentSubsection === 0) {
-						//处理左侧数据
-						let _list = data.body
-						this.paramsData._list = _list
-						for (let i = 0; i < _list.length; i++) {
-							if (_list[i].images.length != 0) {
-								let item = uni.$http.baseURL + '/file/download?fileId=' + _list[i].images[0]
-								pixs.push(item)
-							}
-						}
-						//添加拍摄者其他信息
-						// this.imagelist = pixs
-					} else {
-						//处理右侧数据
-					}
+					this.progressList = data.body
 				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
-					return
+					uni.$showMsg(data.message)
 				}
-				//fake date
-				this.progressData.push({
-					key: new Date()
-				})
+			},
+			//查询房屋节点列表
+			async fectchNodeList(params) {
+				let _push_form = {}
+				if (typeof params.estateId == undefined || params.estateId == null) {
+					_push_form.estateIds = []
+					_push_form.partId = params.rootPartId
+				} else {
+					_push_form.estateIds = [params.estateId]
+					_push_form.partId = params.rootPartId
+				}
+				// _push_form.startTime = params.startTime
+				if (params.projectId == 'null') {} else {
+					_push_form.projectId = params.projectId
+				}
+				_push_form.statusList = params.statusList
+				_push_form.type = params.type
+				_push_form.queryEndTime = params.queryEndTime
+				_push_form.queryStartTime = params.queryStartTime
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
+				if (data.status !== 0) {
+					uni.$showMsg(data.message)
+					this.newsList = []
+				} else {
+					this.newsList = data.body
+				}
 			},
 			//初始化数据，有数据时候默认选中项目一的数据
-			async init() {
+			async initProgress() {
 				this.timeRadios = _utils.backTimeArray()
+				let para = {}
+				para.estateId = uni.getStorageSync('estateId')
+				para.id = await _constant.getConstentPartId('地产信息')
+				const data = await _public.getSelectNode(para)
+				// console.log(data)
+				if (data.length != 0) {
+					this.sortRadios = _utils.tranferNode(data);
+				}
+				console.log(this.sortRadios)
 				//TODO:初始化数据
-				//获取进度列表，得到数组并将每个数组的imag[0],拼接成新的图片
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = this.estateId
+				_params.estateId = uni.getStorageSync('estateId')
+				this.fectchProgressList(_params)
+			},
+			async initNode() {
+				this.timeRadios = _utils.backTimeArray()
+				let para = {}
+				para.estateId = uni.getStorageSync('estateId')
+				para.id = await _constant.getConstentPartId('项目大事记')
+				let temp = []
+				let result = await _public.getByParent(para.id)
+				for (let i = 0; i < result.length; i++) {
+					let child = await _public.getByParent(result[i].partId)
+					temp = [...temp, ...child]
+				}
+				this.sortRadios = _utils.tranferNode(temp);
+				//初始化房屋节点数据
+				let _params = {}
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.node.estateId
 				this.paramsData = _params
-				this.fectchProgress(_params)
+				this.fectchNodeList(_params)
 			},
 			//获取顶部栏项目数据
 			async getColumns() {
-				//首先获取绑定的房屋节点
-				
-				//获取对应的地产$("#")
-				//设置顶部数组
-				const {
-					body
-				} = await uni.$http.post(uni.$http.baseURL+ '/userEstateMap/getByQuery', {
-					estateType: '2',
-					roleId: "2",
+				let form = {
+					estateType: 1,
+					roleId: this.roleId,
 					userId: uni.getStorageSync('userId')
-				})
-				console.log(body)
-				if (body.length != 0) {
-					let _t = []
-					for (let i = 0; i < body.length; i++) {
-						_t.push(body[i].businessRealEstateVO)
+				}
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
+				let temp = []
+				if (data.status === 0) {
+					for (let i = 0; i < data.body.length; i++) {
+						let item = data.body[i]
+						let _data = {}
+						_data.title = item.businessRealEstateVO.floorName
+						_data.estateId = item.businessRealEstateVO.floorId
+						temp.push(_data)
 					}
-					this.title = _t[0].floorName
-					this.columns = [_t]
+					this.columns = [temp]
+					this.title = temp[0].title
+					this.estateId = temp[0].estateId
+					uni.setStorageSync('estateId', this.estateId)
 					return
 				}
-				this.title = "公芯建造"
+				this.title = "公建芯造"
 			},
+			//条件查询
 			query(data) {
+				console.log(data)
 				let _params = {}
-				_params.queryEndTime = data[0].queryEndTime
-				_params.queryStartTime = data[0].queryStartTime
+				_params.queryEndTime = data[0].time.queryEndTime
+				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
-				_params.estateId = this.estateId
+				_params.estateId = uni.getStorageSync('estateId')
+				this.queryTime = data[0].text
+				this.queryPoint = data[1].text
 				if (this.currentSubsection === 0) {
-					this.fectchProgress(_params)
+					//查进度
+					this.fectchProgressList(_params)
 				} else {
-					let _note
-					this.fetchNote(_note)
+					this.fectchNodeList(_params)
 				}
 				this.show = false
-				console.log(data)
 			},
-			//切换
+			//切换顶部数据
 			confirm(e) {
 				console.log('confirm', e);
-				this.title = e.value[0].floorName
-				this.estateId = e.value[0].floorId
-				// uni.setStorageSync("selectedProject", this.building)
-				// uni.setStorageSync("estateId", e.value[0].floorId)
+				this.title = e.value[0].title
+				this.estateId = e.value[0].estateId
+				uni.setStorageSync('estateId', this.estateId)
 				this.showPicker = false
 			},
+			//切换左右
 			changeSub(index) {
 				this.currentSubsection = index
 				if (this.currentSubsection === 0) {
 					this.bottomTitle = '分类筛选'
-					this.getNode('003')
+					this.initProgress()
 				} else {
 					this.bottomTitle = '节点筛选'
-					this.getNode('004')
+					this.initNode()
 				}
 			},
-			tapFab() {
-				this.show = true
-			},
-			goTobreakingNews() {
-				// this.paramsData.queryTime = this.queryTime
-				// this.paramsData.queryPoint = this.queryPoint
-
-				let item = encodeURIComponent(JSON.stringify(this.paramsData))
+			//房屋节点详情
+			goTobreakingNews(news) {
+				let item = news
+				item.title = this.queryPoint
+				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
-					url: '/minepkg/breaking_news/breaking_news' + item
+					url: '/minepkg/node_detail/node_detail?item=' + _item
 				})
 			},
-			goToProgress() {
-				this.paramsData.queryTime = this.queryTime
-				this.paramsData.queryPoint = this.queryPoint
-
-				let item = encodeURIComponent(JSON.stringify(this.paramsData))
+			//进度详情
+			goToProgress(progress) {
+				let item = progress
+				item.title = this.queryPoint
+				let _item = encodeURIComponent(JSON.stringify(item))
 				uni.navigateTo({
-					url: '/minepkg/progress_detail/progress_detail?' + item
+					url: '/minepkg/progress_detail/progress_detail?item=' + _item
 				})
 			},
 		}
@@ -390,10 +310,6 @@
 </script>
 
 <style lang="scss" scoped>
-	.tabs {
-		position: relative;
-	}
-
 	.tab-bar {
 		display: flex;
 		flex-direction: row;
@@ -416,12 +332,12 @@
 		height: 2516rpx;
 	}
 
-	.title {
-		margin-top: 20rpx;
-		margin-left: 30rpx;
-	}
-
 	.project-box {
+		.title {
+			margin-top: 20rpx;
+			margin-left: 30rpx;
+		}
+
 		.pixs {
 			display: flex;
 			flex-wrap: wrap;
@@ -468,6 +384,56 @@
 		}
 	}
 
+	.popup-content {
+		width: 460rpx;
+		display: flex;
+		flex-direction: column;
+
+		padding: 30rpx;
+		background-color: #fff;
+		border: 2rpx solid #efefef;
+
+		.base-content {
+			margin-top: 28rpx;
+			padding: 20rpx;
+
+			.taglist {
+				display: flex;
+				flex-flow: wrap;
+				align-items: center;
+				flex-direction: row;
+
+				.tag {
+					margin: 20rpx 20rpx 10rpx 0;
+				}
+			}
+		}
+
+		.btns {
+			position: fixed;
+			display: flex;
+			flex-direction: row;
+			bottom: 40rpx;
+			align-items: center;
+			border-radius: 20rpx;
+			// border: 1rpx solid #EC4C42;
+
+			.btn {
+				width: 220rpx;
+				border: 1rpx solid #EC4C42;
+			}
+
+			.agree {
+				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
+				border-radius: 0rpx 33rpx 33rpx 0rpx;
+			}
+
+			.reset {
+				border-radius: 33rpx 0rpx 0rpx 33rpx;
+				color: #EC4C42;
+			}
+		}
+	}
 
 	.sticky {
 		position: fixed;
@@ -493,7 +459,6 @@
 		margin-left: 20rpx;
 
 		.title {
-			// width: 180rpx;
 			overflow: hidden;
 			/* #ifndef APP-NVUE */
 			white-space: nowrap;

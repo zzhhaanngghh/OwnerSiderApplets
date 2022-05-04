@@ -139,8 +139,8 @@
 					url: '/memberpkg/bind_house/bind_house'
 				})
 			},
-			//筛选查询进度列表
-			async fectchProgress(requestParams) {
+			//查询进度列表
+			async fectchProgressList(requestParams) {
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
@@ -148,6 +148,34 @@
 					this.progressList = data.body
 				} else {
 					uni.$showMsg(data.message)
+				}
+			},
+			//查询房屋节点列表
+			async fectchNodeList(params) {
+				let _push_form = {}
+				if (typeof params.estateId == undefined || params.estateId == null) {
+					_push_form.estateIds = []
+					_push_form.partId = params.rootPartId
+				} else {
+					_push_form.estateIds = [params.estateId]
+					_push_form.partId = params.rootPartId
+				}
+				// _push_form.startTime = params.startTime
+				if (params.projectId == 'null') {} else {
+					_push_form.projectId = params.projectId
+				}
+				_push_form.statusList = params.statusList
+				_push_form.type = params.type
+				_push_form.queryEndTime = params.queryEndTime
+				_push_form.queryStartTime = params.queryStartTime
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
+				if (data.status !== 0) {
+					uni.$showMsg(data.message)
+					this.newsList = []
+				} else {
+					this.newsList = data.body
 				}
 			},
 			//初始化数据，有数据时候默认选中项目一的数据
@@ -170,7 +198,30 @@
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = uni.getStorageSync('houseId')
-				this.fectchProgress(_params)
+				this.fectchProgressList(_params)
+			},
+			async initNode() {
+				this.timeRadios = _utils.backTimeArray()
+				let para = {}
+				para.estateId = uni.getStorageSync('houseId')
+				para.id = await _constant.getConstentPartId('房屋节点')
+				let temp = []
+				let result = await _public.getByParent(para.id)
+				for (let i = 0; i < result.length; i++) {
+					let child = await _public.getByParent(result[i].partId)
+					temp = [...temp, ...child]
+				}
+				this.sortRadios = _utils.tranferNode(temp);
+				//初始化房屋节点数据
+				let _params = {}
+				this.queryTime = this.timeRadios[0].text
+				this.queryPoint = this.sortRadios[0].text
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.node.estateId
+				this.paramsData = _params
+				this.fectchNodeList(_params)
 			},
 			//获取顶部栏项目数据
 			async getColumns() {
@@ -208,12 +259,14 @@
 				_params.queryEndTime = data[0].time.queryEndTime
 				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
-				_params.estateId = this.estateId
-				this.fectchProgress(_params)
+				_params.estateId = uni.getStorageSync('houseId')
+				this.queryTime = data[0].text
+				this.queryPoint = data[1].text
 				if (this.currentSubsection === 0) {
 					//查进度
+					this.fectchProgressList(_params)
 				} else {
-
+					this.fectchNodeList(_params)
 				}
 				this.show = false
 			},
