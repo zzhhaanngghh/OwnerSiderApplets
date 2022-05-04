@@ -132,7 +132,7 @@
 		background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
 		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 		border-radius: 44rpx;
-		color: #FFFFFF;
+		color: #FFFFFF !important;
 	}
 
 	.userId {

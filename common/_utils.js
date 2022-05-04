@@ -1,17 +1,19 @@
 export default {
 	//时间倒推转换
 	backTime(day) {
-		if (day == 'all')
+		if (day == 'all'){
 			return {
-				queryStartTime: '0',
-				queryEndTime: '0'
+				queryStartTime: uni.$u.timeFormat(new Date(-1), 'yyyy-mm-dd'),
+				queryEndTime: uni.$u.timeFormat(false,'yyyy-mm-dd')
 			}
+		}
 		const now = new Date()
-		const back = new Date(now.getDate() - day)
+		const back = new Date(now.setDate(now.getDate() - day))
 		let item = {
 			queryStartTime: uni.$u.timeFormat(back, 'yyyy-mm-dd'),
-			queryEndTime: uni.$u.timeFormat(now, 'yyyy-mm-dd')
+			queryEndTime: uni.$u.timeFormat(false,'yyyy-mm-dd')
 		}
+		// console.log(item)
 		return item
 	},
 	//时间倒推数组

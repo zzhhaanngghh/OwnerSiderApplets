@@ -19,6 +19,7 @@
 						<view class="tag" v-for="(item, index) in bottomRadiosClone" :key="index">
 							<view :class="item.checked?'checked':'tag-item'" @click.stop="bottomRadiosClick(item.text)">
 								<text>{{item.text}}</text>
+								<!-- <u-tooltip :text="item.text" overlay></u-tooltip> -->
 							</view>
 						</view>
 					</view>
@@ -43,9 +44,20 @@
 			topRadios: Array,
 			bottomTitle: String
 		},
-		onReady() {
-			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+		beforeMount() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			// this.resetQuery()
+			// this.resetQuery()
+			console.log('botteo')
+			console.log(this.bottomRadios)
+		},
+		watch: {
+			bottomRadios() {
+				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+				console.log(this.bottomRadios)
+				this.resetQuery()
+			},
 		},
 		name: "right-popup-query",
 		data() {
@@ -80,12 +92,13 @@
 					if (this.topRadiosClone[i].text === name)
 						flag = i
 				}
-				this.topName = this.topRadiosClone[flag].time
+				this.topName = this.topRadiosClone[flag]
 			},
 			queryConfirm() {
 				let temp = [this.topName,
 					this.bottomName
 				]
+				console.log(temp)
 				this.$emit("click", temp)
 
 			},
@@ -114,7 +127,7 @@
 				flex-direction: row;
 
 				.tag {
-					margin: 0 16rpx 20rpx 0;
+					margin: 0 5rpx 20rpx 0;
 				}
 			}
 		}
@@ -161,6 +174,11 @@
 		color: #333333;
 		text-align: center;
 		font-size: 26rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 
 	.checked {
