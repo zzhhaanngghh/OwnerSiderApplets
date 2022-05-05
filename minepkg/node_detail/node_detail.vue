@@ -45,7 +45,7 @@
 		methods: {
 			getSrc(id) {
 				if ((typeof id) != undefined && id != '') {
-					let _src = $C.baseUrl + '/file/download?fileId=' + id
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
 					return _src
 				}
 			},

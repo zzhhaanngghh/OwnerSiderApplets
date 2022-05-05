@@ -33,8 +33,6 @@
 			let item = JSON.parse(decodeURIComponent(_data.item))
 			this.progress = item
 			this.progress.pixs = item.images.split(',')
-			this.init()
-
 		},
 		data() {
 			return {
@@ -54,22 +52,6 @@
 					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
 					return _src
 				}
-			},
-			init() {
-				if (_list.length != 0) {
-					for (let i = 0; i < _list.length; i++) {
-						let item = _list[i].images
-						let pixs = []
-						if (item.length != 0) {
-							for (let j = 0; j < item.length; j++) {
-								let _src = uni.$http.baseURL + '/file/download?fileId=' + item[j]
-								pixs.push(_src)
-							}
-						}
-						_list.pixs = pixs
-					}
-				}
-				this.progressList = _list
 			},
 			async getSum() {
 				const {

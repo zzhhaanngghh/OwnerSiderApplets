@@ -82,7 +82,7 @@
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/userAgreement', {
-					agreeId: '123123123124'
+					agreeId: 'dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr'
 				})
 				if (res.status === 0) {
 					this.statementData = res.body.text

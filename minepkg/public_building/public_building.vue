@@ -226,13 +226,13 @@
 			//获取顶部栏项目数据
 			async getColumns() {
 				let form = {
-					estateType: 1,
+					estateType: 2,
 					roleId: this.roleId,
 					userId: uni.getStorageSync('userId')
 				}
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
+				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessEstateList')
 				let temp = []
 				if (data.status === 0) {
 					for (let i = 0; i < data.body.length; i++) {

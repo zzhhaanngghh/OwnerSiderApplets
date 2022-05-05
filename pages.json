@@ -175,16 +175,14 @@
 				"navigationBarTextStyle": "white"
 			}
 
-		}    ,{
-                    "path" : "follow/follow",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "关注公众号",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "follow/follow",
+			"style": {
+				"navigationBarTitleText": "关注公众号",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}, {
 		"root": "memberpkg",
 		"pages": [{

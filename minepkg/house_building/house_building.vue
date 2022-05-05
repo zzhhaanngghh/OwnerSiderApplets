@@ -13,7 +13,7 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios">
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios" :bottomTitle='bottomTitle'>
 			</right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
@@ -43,6 +43,9 @@
 						</view>
 					</view>
 					<view v-else>
+						<view class="title" @click="()=>show = true">
+							<text>{{queryTime}} · {{queryPoint}} ></text>
+						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
 							textSize="24rpx" marginTop="378rpx">
 						</u-empty>
@@ -64,17 +67,20 @@
 							</view>
 							<view class="pixs" v-for="(news,index) in newsList">
 								<view class="pix-box" @click="goTobreakingNews(news)">
-									<image :src="getSrc(news.images)" class="pix">
+									<image :src="getSrc(news.imgs)" class="pix">
 									</image>
 									<view class="buttom">
 										<text class="photographer">拍摄者：{{news.photographer}}</text>
-										<text class="date">{{news.createTime}}</text>
+										<text class="date">{{news.startTime}}</text>
 									</view>
 								</view>
 							</view>
 						</view>
 					</view>
 					<view v-else>
+						<view class="title" @click="()=>show = true">
+							<text>{{queryTime}} · {{queryPoint}} ></text>
+						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
 							textSize="24rpx" marginTop="378rpx">
 						</u-empty>
@@ -92,7 +98,7 @@
 	import _public from "@/common/public.js"
 	import _constant from "@/common/constant.js"
 	export default {
-		onLoad() {
+		created() {
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
@@ -118,6 +124,7 @@
 				estateId: '',
 				queryTime: '',
 				queryPoint: '',
+				bottomTitle:'分类筛选'
 			};
 		},
 		methods: {
@@ -183,7 +190,7 @@
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
 				para.estateId = uni.getStorageSync('houseId')
-				para.id = await _constant.getConstentPartId('房产信息')
+				para.id = await _constant.getConstentPartId('房屋信息')
 				const data = await _public.getSelectNode(para)
 				// console.log(data)
 				if (data.length != 0) {
@@ -219,7 +226,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = this.node.estateId
+				_params.estateId = uni.getStorageSync('houseId')
 				this.paramsData = _params
 				this.fectchNodeList(_params)
 			},
