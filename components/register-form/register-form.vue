@@ -71,7 +71,7 @@
 			formSubmit() {
 				const formData = {}
 				formData.userName = this.userName
-				formData.headUrl = uni.getStorageSync('avator')
+				formData.headerUrl = uni.getStorageSync('avator')
 				formData.phone = this.phone_num
 				formData.password = ''
 				formData.wxId = uni.getStorageSync('openId')
@@ -149,7 +149,6 @@
 		display: flex;
 		justify-content: flex-end;
 		align-items: flex-end;
-
 		.avatorimg {
 			width: 204rpx;
 			height: 204rpx;

@@ -173,11 +173,7 @@
 			},
 
 			async prepareRender() {
-				if (this.btn === '提交') {
-					this.content = ''
-				} else {
-					this.content = '请耐心等待工作人员审核 审核结果将以手机短信通知 '
-				}
+
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
@@ -215,13 +211,23 @@
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/realEstate/bind', data)
-				console.log(res)
-				// if (res.status === 0) {
-				this.showModal = true
-				uni.$u.sleep(800).then(() => {
-					this.showModal = false
-					this.$emit('click')
-				})
+				if (res.status == 0) {
+					if (this.btn === '提交') {
+						this.content = ''
+					} else {
+						this.content = '请耐心等待工作人员审核 审核结果将以手机短信通知 '
+					}
+					console.log(res)
+					// if (res.status === 0) {
+					this.showModal = true
+					uni.$u.sleep(800).then(() => {
+						this.showModal = false
+						this.$emit('click')
+					})
+				} else {
+					uni.$showMsg(res.message)
+				}
+
 				// } else {
 				// 	uni.$showMsg(res.messag)
 				// }
