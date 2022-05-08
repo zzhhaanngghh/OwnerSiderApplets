@@ -5,12 +5,12 @@
 				<view class="card">
 					<u-cell size="large" :iconStyle="iconStyle" title="姓名" icon="/static/wish_pool_icons/user.png">
 						<block slot="value">
-							<input class="form-input" v-model.trim="userName" type="number" placeholder="请输入姓名" />
+							<input class="form-input" v-model.trim="userName" type="text" placeholder="请输入姓名" />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 						<block slot="value">
-							<input class="form-input" v-model.trim="contact" placeholder="请输入联系方式" />
+							<input class="form-input" v-model.trim="contact" type="number"  placeholder="请输入联系方式" />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink

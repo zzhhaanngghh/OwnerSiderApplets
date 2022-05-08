@@ -21,40 +21,53 @@
 
 <script>
 	import store from '@/store/store.js'
+	import graceChecker from "@/common/graceChecker.js"
+
 	export default {
-		onLoad() {
-			// this.getCode()
-		},
 		data() {
 			return {
 				phone: '',
 				password: '',
-				formData: {}
+				formData: {},
 			};
 		},
 		methods: {
-			isBlank(str) {
-				return (str === '' || str.trim() === '')
-			},
 			formSubmit(e) {
-				const formData = e.detail.value
-				console.log(formData)
-				if (this.isBlank(formData.password) || this.isBlank(formData.phone)) {
-					return uni.$showMsg('输入参数不能为空', 'error')
+				let formData = e.detail.value
+				const loginRule = [{
+						name: "phone",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "手机号不能为空"
+					},
+					{
+						name: "phone",
+						checkType: "phoneno",
+						errorMsg: "手机号格式不正确"
+					},
+					{
+						name: "password",
+						checkType: "string",
+						checkRule: "1,100",
+						errorMsg: "密码不能为空"
+					},
+				]
+				let checkRes = graceChecker.check(formData, loginRule)
+				if (checkRes) {
+					// formData.userName = ''
+					formData.userType = '2'
+					if (!uni.getStorageSync('openId')) {
+						this.getCode();
+						formData.wxId = this.pathCode()
+					} else {
+						formData.wxId = uni.getStorageSync('openId')
+					}
+					console.log(formData)
+					this.fecthData(formData)
+					this.getUserInfo()
+				} else {
+					uni.$showMsg(graceChecker.error)
 				}
-				formData.userName = ''
-				formData.userType = '1'
-				if (!uni.getStorageSync('openId')) {
-					this.getCode();
-					formData.wxId = this.pathCode()
-				}else{
-					formData.wxId = uni.getStorageSync('openId')
-				}
-				
-
-				console.log(formData)
-				this.fecthData(formData)
-				this.getUserInfo()
 			},
 			getCode() {
 				uni.login({
@@ -96,13 +109,13 @@
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
 				console.log(res.body.authCode)
-				uni.setStorageSync('authCode', res.body.authCode)
-				if (res.message === '成功') {
+				if (res.status === 0) {
+					uni.setStorageSync('authCode', res.body.authCode)
 					uni.switchTab({
 						url: "/pages/home/home"
 					})
 				} else {
-					return uni.$showMsg()
+					return uni.$showMsg(res.message)
 				}
 
 			}

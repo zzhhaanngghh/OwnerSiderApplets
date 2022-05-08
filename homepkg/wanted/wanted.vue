@@ -4,7 +4,7 @@
 			<view class="form-top">
 				<u-cell size="large" :iconStyle="iconStyle" title="姓名" icon="/static/wish_pool_icons/user.png">
 					<block slot="value">
-						<input class="form-input" v-model.trim="workerName" type="number" placeholder="请输入姓名" />
+						<input class="form-input" v-model.trim="workerName" type="text" placeholder="请输入姓名" />
 					</block>
 				</u-cell>
 				<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
@@ -28,7 +28,7 @@
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>
-							<checkbox :value="skill.skillName" class="item" color="#f8003d">
+							<checkbox :value="skill.skillId" class="item" color="#f8003d">
 								<text>{{skill.skillName}}</text>
 							</checkbox>
 						</view>
@@ -73,7 +73,8 @@
 				workerName: '',
 				contact: '',
 				skillList: [],
-				skillNameList: []
+				skillNameList: [],
+				skillIdList: []
 			};
 		},
 		created() {
@@ -97,6 +98,7 @@
 			checkOther: function(e) {
 				let values = e.detail.value
 				console.log(values)
+				//todo 待调整
 				if (values.includes('其他')) {
 					this.showOther = true
 				} else {
@@ -168,10 +170,14 @@
 				tempData.workerId = uni.getStorageSync("userId")
 				tempData.skillNameList = this.skillNameList
 				console.log(tempData)
-				if (this.checkInput()){
+				let _list = {
+					skillIdList: this.skillIdList,
+					workerVO: tempData
+				}
+				if (this.checkInput()) {
 					const {
 						data
-					} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
+					} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', _list)
 					if (data.status === 0) {
 						uni.navigateTo({
 							url: '/homepkg/success_page/success_page'

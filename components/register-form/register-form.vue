@@ -126,10 +126,7 @@
 				if (res.status === 0) {
 					if (res.body) this.phone_num = res.body
 				} else {
-					uni.showToast({
-						title: res.message,
-						icon: "error"
-					})
+					uni.$showMsg(res.message)
 				}
 			}
 		}
@@ -149,6 +146,7 @@
 		display: flex;
 		justify-content: flex-end;
 		align-items: flex-end;
+
 		.avatorimg {
 			width: 204rpx;
 			height: 204rpx;

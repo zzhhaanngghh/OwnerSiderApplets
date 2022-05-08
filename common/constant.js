@@ -35,5 +35,8 @@ export default {
 		// 		break;
 		// }
 		return '1'
-	}
+	},
+	privacyTreatyId: 'fecmzvefuiezpvhdfwsocbvpcdzroruxnbaynnczphyagouiayrwtbzhuhbuhuem',
+	userTreatyId: 'zknboyaitksthudndlvrxrsivbeddfkiggvftvhvizauasdzfbwxykgdldbbutaq'
+
 }

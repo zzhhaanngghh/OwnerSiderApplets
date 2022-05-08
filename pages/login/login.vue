@@ -12,19 +12,23 @@
 				<text>会员进入</text>
 			</button>
 		</view>
-		<u-action-sheet :closeOnClickOverlay="false" :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10" class="statement">
+		<u-action-sheet :closeOnClickOverlay="false" :show="isShow" @close="isShow = false" title="隐私权限声明" :round="10"
+			class="statement">
 			<u-parse :content="statementData"></u-parse>
 			<view class="btns">
 				<!-- <u-button class="btn" text="不同意并退出" @click="close()">退出程序</u-button> -->
 				<navigator class="btn-exit" open-type="exit" target="miniProgram">不同意并退出</navigator>
-				<button class="btn" @click="agree()">同意并继续</button>
+				<button class="btn" open-type="getPhoneNumber" @getphonenumber="decryptPhoneNumber"
+					@click="()=>isShow = false">同意并继续</button>
 			</view>
 		</u-action-sheet>
+
 	</view>
 </template>
 
 <script>
 	import store from '@/store/store.js'
+	import _constant from "@/common/constant.js"
 	export default {
 		data() {
 			return {
@@ -35,39 +39,38 @@
 			};
 		},
 		onLoad() {
+			this.isShow = true
 			this.setStatementData();
 			this.getCode();
 		},
-		onReady() {
-			console.log("userName:" + uni.getStorageSync("userName"))
-			// if (uni.getStorageSync("userName")) {
-			// 	this.isShow = false
-			// 	this.agree()
-			// } else {
-			// 	this.isShow = true
-			// }
-			this.isShow = true
-		},
 		methods: {
-			getUserInfo() {
-				uni.getUserProfile({
-					desc: "获取用户信息",
-					complete: (res) => {
-						if (res.errMsg === "getUserProfile:fail auth deny") return uni.showToast({
-							title: "授权失败!",
-							duration: 1500,
-							icon: "error"
-						})
-						this.isShowForm = true
-						store.dispatch('user/setUserName', res.userInfo.nickName)
-						console.log(res.userInfo)
-					}
+			async decryptPhoneNumber(e) {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
+					code: e.detail.code
 				})
+				if (res.status === 0) {
+					uni.setStorageSync('phone', res.body)
+					// this.getUserInfo()
+					this.isShowForm = true
+					
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
-			agree() {
-				this.close()
-				this.getUserInfo()
-			},
+			// getUserInfo() {
+			// 	uni.getUserProfile({
+			// 		desc: "获取用户信息",
+			// 		complete: (res) => {
+			// 			if (res.errMsg === "getUserProfile:fail auth deny") return uni.$showMsg('授权失败',
+			// 				'error')
+			// 			this.isShowForm = true
+			// 			store.dispatch('user/setUserName', res.userInfo.nickName)
+			// 			console.log(res.userInfo)
+			// 		}
+			// 	})
+			// },
 			getCode() {
 				uni.login({
 					onlyAuthorize: true,
@@ -79,10 +82,11 @@
 			},
 			//初始化声明协议
 			async setStatementData() {
+				let id = await _constant.privacyTreatyId
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/user/userAgreement', {
-					agreeId: 'dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr'
+					agreeId: id
 				})
 				if (res.status === 0) {
 					this.statementData = res.body.text
@@ -112,7 +116,12 @@
 				})
 				if (res2.status === 0) {
 					if (res2.body.exist) {
-						this.goto('/homepkg/login_form/login_form')
+						if (this.checkout) {
+							this.goto('/homepkg/login_form/login_form')
+						} else {
+							// this.goto('/memberpkg/guest_register/guest_register')
+							this.tryAutoLogin()
+						}
 					} else {
 						if (this.checkout) {
 							this.goto('/memberpkg/member_register/member_register')
@@ -125,6 +134,25 @@
 						title: res2.message,
 						icon: "error"
 					})
+				}
+			},
+			async tryAutoLogin() {
+				let _push_form = {}
+				console.log(uni.getStorageSync('phone'))
+				_push_form.phone = uni.getStorageSync('phone')
+				_push_form.password = ''
+				_push_form.userType = '1'
+				_push_form.wxId=uni.getStorageSync('openId')
+				const {
+					data
+				} = await uni.$http.post(uni.$http.baseURL + '/user/login', _push_form)
+				if (data.status === 0) {
+					uni.setStorageSync('authCode', data.body.authCode)
+					uni.switchTab({
+						url: "/pages/home/home"
+					})
+				} else {
+					return uni.$showMsg(data.message)
 				}
 			},
 			guestInto() {
@@ -140,9 +168,6 @@
 				const code = store.getters['user/code']
 				this.tranferOpenId(code)
 
-			},
-			close() {
-				this.isShow = false
 			}
 		}
 	}
@@ -199,17 +224,20 @@
 			// justify-content: space-around;
 			padding: 80rpx 45rpx 60rpx 45rpx;
 
-			.btn,.btn-exit {
+			.btn,
+			.btn-exit {
 				width: 300rpx;
 				height: 80rpx;
 				background: #FFFFFF;
 				box-shadow: 0rpx 2rpx 10rpx 0rpx rgba(0, 0, 0, 0.18);
 				border-radius: 10rpx;
 			}
-			.btn-exit{
+
+			.btn-exit {
 				line-height: 80rpx;
 				color: #24C53E;
 			}
+
 			.btn {
 				background: #24C53E;
 				color: #FFFFFF;
