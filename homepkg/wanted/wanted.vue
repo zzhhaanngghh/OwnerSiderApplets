@@ -28,7 +28,7 @@
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>
-							<checkbox :value="skill.skillId" class="item" color="#f8003d">
+							<checkbox :value="skill.skillName" class="item" color="#f8003d">
 								<text>{{skill.skillName}}</text>
 							</checkbox>
 						</view>
@@ -74,7 +74,6 @@
 				contact: '',
 				skillList: [],
 				skillNameList: [],
-				skillIdList: []
 			};
 		},
 		created() {
@@ -101,10 +100,18 @@
 				//todo 待调整
 				if (values.includes('其他')) {
 					this.showOther = true
+					let temp = []
+					for (let i = 0; i < values.length; i++) {
+						if (values[i] != '其他') {
+							temp.push(values[i])
+						}
+					}
+					this.skillNameList = temp
 				} else {
 					this.showOther = false
+					this.skillNameList = values
+					
 				}
-				this.skillNameList = values
 			},
 			datePicker: function(e) {
 				this.freeTime = e.detail.value
@@ -160,7 +167,6 @@
 				return true
 			},
 			async submitForm() {
-
 				let tempData = {}
 				tempData.workerDesc = this.workerDesc
 				tempData.address = this.address.toString()
@@ -168,16 +174,12 @@
 				tempData.workerName = this.workerName
 				tempData.contact = this.contact
 				tempData.workerId = uni.getStorageSync("userId")
-				tempData.skillNameList = this.skillNameList
+				tempData.workerSkillName = this.skillNameList
 				console.log(tempData)
-				let _list = {
-					skillIdList: this.skillIdList,
-					workerVO: tempData
-				}
 				if (this.checkInput()) {
 					const {
 						data
-					} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', _list)
+					} = await uni.$http.post(uni.$http.baseURL + '/worker/addOrUpdateWorker', tempData)
 					if (data.status === 0) {
 						uni.navigateTo({
 							url: '/homepkg/success_page/success_page'
