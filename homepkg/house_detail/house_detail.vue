@@ -40,14 +40,14 @@
 					<view class="label">开盘时间</view>
 					<view class="content">{{openingQuotation}}</view>
 				</view>
-				<view class="base-info-item">
+				<!-- <view class="base-info-item">
 					<view class="label">物业类型</view>
 					<view class="content">{{propertyType}}</view>
-				</view>
-				<view class="base-info-item">
+				</view> -->
+				<!-- <view class="base-info-item">
 					<view class="label">预售证</view>
 					<view class="content">{{preSaleCertificate}}</view>
-				</view>
+				</view> -->
 				<view class="base-info-item">
 					<view class="label">建筑类别</view>
 					<view class="content">{{buildingCategory}}</view>
@@ -85,10 +85,10 @@
 					<view class="label">户数</view>
 					<view class="content">{{houseHoldsNum}}户</view>
 				</view>
-				<view class="base-info-item">
+				<!-- <view class="base-info-item">
 					<view class="label">容积数</view>
 					<view class="content">{{volume}}</view>
-				</view>
+				</view> -->
 				<view class="base-info-item">
 					<view class="label">绿化率</view>
 					<view class="content">{{greeningRate}}%</view>

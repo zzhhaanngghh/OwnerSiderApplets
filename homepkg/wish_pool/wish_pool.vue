@@ -10,7 +10,7 @@
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 						<block slot="value">
-							<input class="form-input" v-model.trim="contact" type="number"  placeholder="请输入联系方式" />
+							<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式" />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
@@ -29,19 +29,13 @@
 			<view class="form-buttom">
 				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
-					<view class="top">
-						<checkbox value="房屋验房" color="#f8003d">
-							<text>房屋验房</text>
-						</checkbox>
-						<checkbox value="房屋改造或维修" color="#f8003d">
-							<text>房屋改造或维修</text>
-						</checkbox>
-					</view>
-					<view class="buttom" color="#f8003d">
-						<checkbox value="房屋验房">
-							<text>房屋验房</text>
-						</checkbox>
-						<checkbox value="其他" color="#f8003d">
+					<view class="checkbox">
+						<view v-for="(skill,skillId) in skillList" :key=skillId>
+							<checkbox :value="skill.skillName" class="item" color="#f8003d">
+								<text>{{skill.skillName}}</text>
+							</checkbox>
+						</view>
+						<checkbox value="其他" class="item" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
 					</view>
@@ -84,30 +78,44 @@
 				wishDesc: '',
 				userName: '',
 				contact: '',
-				wish: []
+				wish: [],
+				skillList: []
 			};
 		},
+		onLoad() {
+			this.init()
+		},
 		methods: {
+			async init() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/workerSkill/getAllSkill', {
+					type: 1
+				})
+				if (data.status === 0) {
+					this.skillList = data.body
+				} else {
+					uni.$showMsg(data.message)
+				}
+			},
 			checkOther: function(e) {
 				let values = e.detail.value
-				let temp = []
 				console.log(values)
+				//todo 待调整
 				if (values.includes('其他')) {
 					this.showOther = true
-					temp.push("其他")
+					let temp = []
+					for (let i = 0; i < values.length; i++) {
+						if (values[i] != '其他') {
+							temp.push(values[i])
+						}
+					}
+					this.wish = temp
 				} else {
 					this.showOther = false
+					this.wish = values
+
 				}
-				if (values.includes('房屋验房')) {
-					temp.push("房屋验房")
-				}
-				if (values.includes('房屋改造或维修')) {
-					temp.push("房屋改造或维修")
-				}
-				if (values.includes('房屋验房')) {
-					temp.push("房屋验房")
-				}
-				this.wish = temp
 			},
 			datePicker: function(e) {
 				this.wishTime = e.detail.value
@@ -216,25 +224,30 @@
 				border: 1rpx solid #EBEEF5;
 				padding: 20rpx;
 
-				.lable {}
-
 				.checkout-group {
-					checkbox {
-						width: 50%;
+					.checkbox {
+						display: flex;
+						flex-direction: row;
+						flex-wrap: wrap;
 
 						text {
 							margin-left: 20rpx;
 							font-size: 28rpx;
 							color: #333333;
+							margin-right: 20rpx;
 						}
+						.item {
+							margin-top: 10rpx;
+							// width: 50%;
+						}
+
+						// width: 80%;
 					}
 
-					padding:30rpx 20rpx;
+					padding: 20rpx 30rpx;
 
-					.buttom {
-						margin-top: 30rpx;
-					}
 				}
+
 
 				.slot {
 					margin-left: 20rpx;

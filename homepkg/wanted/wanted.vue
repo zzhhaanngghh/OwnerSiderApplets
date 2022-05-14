@@ -84,14 +84,13 @@
 			async init() {
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/workerSkill/getAllSkill')
+				} = await uni.$http.get(uni.$http.baseURL + '/workerSkill/getAllSkill', {
+					type: 2
+				})
 				if (data.status === 0) {
 					this.skillList = data.body
 				} else {
-					uni.showToast({
-						title: data.message,
-						icon: "error"
-					})
+					uni.$showMsg(data.message)
 				}
 			},
 			checkOther: function(e) {
@@ -110,7 +109,7 @@
 				} else {
 					this.showOther = false
 					this.skillNameList = values
-					
+
 				}
 			},
 			datePicker: function(e) {
