@@ -160,13 +160,13 @@
 			//查询房屋节点列表
 			async fectchNodeList(params) {
 				let _push_form = {}
-				if (typeof params.estateId == undefined || params.estateId == null) {
+				// if (typeof params.estateId == undefined || params.estateId == null) {
 					_push_form.estateIds = []
-					_push_form.partId = params.rootPartId
-				} else {
-					_push_form.estateIds = [params.estateId]
-					_push_form.partId = params.rootPartId
-				}
+				// } else {
+				// 	_push_form.estateIds = [params.estateId]
+				// }
+				_push_form.partId = params.rootPartId
+				
 				// _push_form.startTime = params.startTime
 				if (params.projectId == 'null') {} else {
 					_push_form.projectId = params.projectId

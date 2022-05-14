@@ -13,7 +13,8 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios">
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
+				:bottomTitle='bottomTitle'>
 			</right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
@@ -43,6 +44,9 @@
 						</view>
 					</view>
 					<view v-else>
+						<view class="title" @click="()=>show = true">
+							<text>{{queryTime}} · {{queryPoint}} ></text>
+						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
 							textSize="24rpx" marginTop="378rpx">
 						</u-empty>
@@ -64,17 +68,20 @@
 							</view>
 							<view class="pixs" v-for="(news,index) in newsList">
 								<view class="pix-box" @click="goTobreakingNews(news)">
-									<image :src="getSrc(news.images)" class="pix">
+									<image :src="getSrc(news.imgs)" class="pix">
 									</image>
 									<view class="buttom">
 										<text class="photographer">拍摄者：{{news.photographer}}</text>
-										<text class="date">{{news.createTime}}</text>
+										<text class="date">{{news.startTime}}</text>
 									</view>
 								</view>
 							</view>
 						</view>
 					</view>
 					<view v-else>
+						<view class="title" @click="()=>show = true">
+							<text>{{queryTime}} · {{queryPoint}} ></text>
+						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
 							textSize="24rpx" marginTop="378rpx">
 						</u-empty>
@@ -96,7 +103,6 @@
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
-			this.initProgress()
 		},
 		onShow() {},
 		data() {
@@ -118,6 +124,7 @@
 				estateId: '',
 				queryTime: '',
 				queryPoint: '',
+				bottomTitle: '分类筛选'
 			};
 		},
 		methods: {
@@ -153,14 +160,9 @@
 			//查询房屋节点列表
 			async fectchNodeList(params) {
 				let _push_form = {}
-				if (typeof params.estateId == undefined || params.estateId == null) {
-					_push_form.estateIds = []
-					_push_form.partId = params.rootPartId
-				} else {
-					_push_form.estateIds = [params.estateId]
-					_push_form.partId = params.rootPartId
-				}
-				// _push_form.startTime = params.startTime
+				// if (typeof params.estateId == undefined || params.estateId == null) {
+				_push_form.estateIds = [params.estateId]
+				_push_form.partId = params.rootPartId
 				if (params.projectId == 'null') {} else {
 					_push_form.projectId = params.projectId
 				}
@@ -182,7 +184,7 @@
 			async initProgress() {
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
-				para.estateId = uni.getStorageSync('estateId')
+				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('地产信息')
 				const data = await _public.getSelectNode(para)
 				// console.log(data)
@@ -197,13 +199,13 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = uni.getStorageSync('estateId')
+				_params.estateId = this.estateId
 				this.fectchProgressList(_params)
 			},
 			async initNode() {
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
-				para.estateId = uni.getStorageSync('estateId')
+				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('项目大事记')
 				let temp = []
 				let result = await _public.getByParent(para.id)
@@ -219,7 +221,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = this.node.estateId
+				_params.estateId = uni.getStorageSync('houseId')
 				this.paramsData = _params
 				this.fectchNodeList(_params)
 			},
@@ -232,20 +234,21 @@
 				}
 				const {
 					data
-				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessEstateList')
+				} = await uni.$http.post(uni.$http.baseURL + '/userEstateMap/getByQuery', form)
 				let temp = []
 				if (data.status === 0) {
 					for (let i = 0; i < data.body.length; i++) {
 						let item = data.body[i]
 						let _data = {}
-						_data.title = item.businessRealEstateVO.floorName
-						_data.estateId = item.businessRealEstateVO.floorId
+						_data.title = item.businessEstateName
+						_data.estateId = item.businessEstateId
 						temp.push(_data)
 					}
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
-					uni.setStorageSync('estateId', this.estateId)
+					uni.setStorageSync('houseId', this.estateId)
+					this.initProgress()
 					return
 				}
 				this.title = "公建芯造"
@@ -257,7 +260,7 @@
 				_params.queryEndTime = data[0].time.queryEndTime
 				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
-				_params.estateId = uni.getStorageSync('estateId')
+				_params.estateId = this.estateId
 				this.queryTime = data[0].text
 				this.queryPoint = data[1].text
 				if (this.currentSubsection === 0) {
@@ -273,7 +276,7 @@
 				console.log('confirm', e);
 				this.title = e.value[0].title
 				this.estateId = e.value[0].estateId
-				uni.setStorageSync('estateId', this.estateId)
+				uni.setStorageSync('houseId', this.estateId)
 				this.showPicker = false
 			},
 			//切换左右

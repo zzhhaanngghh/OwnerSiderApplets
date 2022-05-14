@@ -75,6 +75,9 @@
 					uni.$u.sleep(800).then(() => {
 						this.showUToast = false
 					})
+				} else if (house._status == "未通过") {
+					this.goTo('/memberpkg/rebind_house/rebind_house?house=' + encodeURIComponent(JSON.stringify(
+						house)))
 				} else {
 					this.goTo('/memberpkg/house_particulars/house_particulars?house=' + encodeURIComponent(JSON.stringify(
 						house)))

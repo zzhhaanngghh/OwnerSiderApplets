@@ -213,7 +213,16 @@
 				"enablePullDownRefresh": false
 			}
 
-		}]
+		}    ,{
+                    "path" : "rebind_house/rebind_house",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "重新绑定",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
 	}],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",

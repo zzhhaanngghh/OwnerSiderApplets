@@ -10,7 +10,7 @@
 			</view>
 		</view>
 		<view class="base-card">
-			<advanced-lable :content="progress.attributes.partName" class="title"></advanced-lable>
+			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
 			<view class="pixs" v-for="(img,index) in progress.pixs">
 				<image :src="getSrc(img)" class="pix"></image>
 			</view>

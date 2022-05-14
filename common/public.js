@@ -148,7 +148,7 @@ export default {
 		const {
 			data
 		} = await uni.$http.get(uni.$http.baseURL + "/realEstatePart/getByParent", {
-			parentId: id
+			parentId: id,
 		})
 		if (data.status === 0) {
 			return data.body

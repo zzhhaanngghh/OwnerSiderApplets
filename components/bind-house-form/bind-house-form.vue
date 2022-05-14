@@ -7,14 +7,14 @@
 					<input class="form-input" v-model.trim="address" placeholder="请输入地产位置" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/house_name.png">
 				<view slot="value">
-					<input class="form-input" v-model.trim="estateName" placeholder="请输入地产名称" />
+					<input class="form-input" v-model.trim="estateName" placeholder="请输入项目名称" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
+		<!-- 	<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
 				@click="showPickerFun(0)" v-model="projectName">
-			</u-cell>
+			</u-cell> -->
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
 				<view slot="value">
 					<input class="form-input" v-model.trim="building" type="number" placeholder="请输入楼栋" />
@@ -79,7 +79,11 @@
 		},
 		created() {
 			this.estateType = "请选择房型"
-			this.projectName = "请选择项目名称"
+			// this.projectName = "请选择项目名称"
+		},
+			
+		onReady(){
+			this.getHouseType()
 		},
 		methods: {
 			//检查输入
