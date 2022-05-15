@@ -48,16 +48,24 @@
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 			// this.resetQuery()
-			// this.resetQuery()
-			console.log('botteo')
+			console.log('beforeMount')
 			console.log(this.bottomRadios)
 		},
 		watch: {
+			topRadios() {
+				this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+				console.log(this.bottomRadios)
+				this.resetQuery()
+			},
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 				console.log(this.bottomRadios)
 				this.resetQuery()
 			},
+		},
+		updated() {
+			console.log(this.topRadiosClone)
+			console.log(this.bottomRadiosClone)
 		},
 		name: "right-popup-query",
 		data() {

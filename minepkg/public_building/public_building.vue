@@ -148,9 +148,14 @@
 			},
 			//查询进度列表
 			async fectchProgressList(requestParams) {
+				let _params = {}
+				_params.queryEndTime = requestParams.queryEndTime
+				_params.queryStartTime = requestParams.queryStartTime
+				_params.rootPartId = requestParams.rootPartId
+				_params.estateId = requestParams.estateId
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
+				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', _params)
 				if (data.status === 0) {
 					this.progressList = data.body
 				} else {
@@ -159,10 +164,11 @@
 			},
 			//查询房屋节点列表
 			async fectchNodeList(params) {
+				console.log(params)
 				let _push_form = {}
 				// if (typeof params.estateId == undefined || params.estateId == null) {
 				_push_form.estateIds = [params.estateId]
-				_push_form.partId = params.rootPartId
+				_push_form.rootPartId = params.rootPartId
 				if (params.projectId == 'null') {} else {
 					_push_form.projectId = params.projectId
 				}
@@ -183,11 +189,11 @@
 			//初始化数据，有数据时候默认选中项目一的数据
 			async initProgress() {
 				this.timeRadios = _utils.backTimeArray()
+				console.log(this.timeRadios)
 				let para = {}
 				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('地产信息')
 				const data = await _public.getSelectNode(para)
-				// console.log(data)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
 				}
@@ -240,8 +246,8 @@
 					for (let i = 0; i < data.body.length; i++) {
 						let item = data.body[i]
 						let _data = {}
-						_data.title = item.businessEstateName
-						_data.estateId = item.businessEstateId
+						_data.title = item.businessRealEstateVO.floorName
+						_data.estateId = item.businessRealEstateVO.floorId
 						temp.push(_data)
 					}
 					this.columns = [temp]

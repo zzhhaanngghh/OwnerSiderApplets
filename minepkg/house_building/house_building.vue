@@ -98,7 +98,7 @@
 	import _public from "@/common/public.js"
 	import _constant from "@/common/constant.js"
 	export default {
-		created() {
+		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
