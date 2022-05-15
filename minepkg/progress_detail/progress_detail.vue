@@ -19,7 +19,7 @@
 			<advanced-lable content="进度数据看板" class="title"></advanced-lable>
 			<view class="progress-boxs">
 				<view class="progress-box">
-					<text>{{progress.attributes.partName}}</text>
+					<text>{{progress.partName}}</text>
 					<progress :percent="progress.progressValue" font-size='14' show-info activeColor="red"
 						stroke-width="8" border-radius='10' />
 				</view>
