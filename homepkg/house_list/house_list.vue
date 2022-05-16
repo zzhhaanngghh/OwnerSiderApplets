@@ -1,6 +1,6 @@
 <template>
 	<view class="house-list">
-		<view v-for="(houses , i ) in housesList" :key="i" @click="gotoDetail(houses)">
+		<view v-for="(houses , i ) in housesList" :key="i">
 			<houses-list-item :houses="houses"></houses-list-item>
 		</view>
 	</view>
@@ -34,7 +34,7 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/getBusinessHouseTypePreview')
 				if (data.status === 0) {
 					//获取数据并处理
-					this.housesList=data.body
+					this.housesList = data.body
 				} else {
 					uni.showToast({
 						title: data.message,
@@ -72,12 +72,6 @@
 				this.isLoading = false
 				this.housesList = []
 				this.getHouseList(() => uni.stopPullDownRefresh())
-			},
-			//点击跳转到商品详情页
-			gotoDetail(item) {
-				uni.navigateTo({
-					url: '/homepkg/house_detail/house_detail?houses_id=' + item.houses_id
-				})
 			}
 		}
 	}
