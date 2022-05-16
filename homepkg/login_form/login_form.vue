@@ -64,7 +64,6 @@
 					}
 					console.log(formData)
 					this.fecthData(formData)
-					this.getUserInfo()
 				} else {
 					uni.$showMsg(graceChecker.error)
 				}
@@ -108,9 +107,10 @@
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
-				console.log(res.body.authCode)
+				console.log(res)
 				if (res.status === 0) {
 					uni.setStorageSync('authCode', res.body.authCode)
+					this.getUserInfo()
 					uni.switchTab({
 						url: "/pages/home/home"
 					})

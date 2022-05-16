@@ -12,7 +12,7 @@
 					<input class="form-input" v-model.trim="estateName" placeholder="请输入项目名称" />
 				</view>
 			</u-cell>
-		<!-- 	<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
+			<!-- 	<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
 				@click="showPickerFun(0)" v-model="projectName">
 			</u-cell> -->
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
@@ -47,9 +47,6 @@
 		props: {
 			btn: String
 		},
-		onReady() {
-			this.prepareRender()
-		},
 		name: "bind-house-form",
 		data() {
 			return {
@@ -69,7 +66,7 @@
 				estateName: "",
 				estateType: "",
 				num: '',
-				projectName: "",
+				// projectName: "",
 				unit: '',
 				showModal: false,
 				content: '',
@@ -81,8 +78,8 @@
 			this.estateType = "请选择房型"
 			// this.projectName = "请选择项目名称"
 		},
-			
-		onReady(){
+
+		onReady() {
 			this.getHouseType()
 		},
 		methods: {
@@ -95,13 +92,6 @@
 					})
 					return false
 				} else if (this.estateName == '') {
-					uni.showToast({
-						title: '请输入地产名称',
-						icon: 'error'
-					})
-					return false
-
-				} else if (this.projectName == '') {
 					uni.showToast({
 						title: '请选择项目名称',
 						icon: 'error'
@@ -152,10 +142,10 @@
 			showPickerFun(type) {
 				this.flag = type
 				switch (type) {
-					case 0:
-						this.titlePicker = '选择项目'
-						this.columns = [this.projectArray]
-						break;
+					// case 0:
+					// 	this.titlePicker = '选择项目'
+					// 	this.columns = [this.projectArray]
+					// 	break;
 					case 1:
 						this.titlePicker = '选择房型'
 						this.columns = [this.candidates]
@@ -165,9 +155,9 @@
 			},
 			confirm(e) {
 				switch (this.flag) {
-					case 0:
-						this.projectName = e.value[0]
-						break;
+					// case 0:
+					// 	this.projectName = e.value[0]
+					// 	break;
 					case 1:
 						this.estateType = e.value[0]
 						break;
@@ -176,28 +166,28 @@
 				this.showPicker = false
 			},
 
-			async prepareRender() {
+			// async prepareRender() {
 
-				const {
-					data
-				} = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
-					type: 4
-				})
-				let p = []
-				for (let i = 0; i < data.body.length; i++) {
-					p.push(data.body[i].constantValue)
-				}
-				this.candidates = p
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
-				let t = []
-				for (let i = 0; i < res.body.length; i++) {
-					t.push(res.body[i].projectName)
-				}
-				this.projectArray = t
-				this.getHouseType()
-			},
+			// 	// const {
+			// 	// 	data
+			// 	// } = await uni.$http.get(uni.$http.baseURL + '/constant/getByType', {
+			// 	// 	type: 4
+			// 	// })
+			// 	// let p = []
+			// 	// for (let i = 0; i < data.body.length; i++) {
+			// 	// 	p.push(data.body[i].constantValue)
+			// 	// }
+			// 	// this.candidates = p
+			// 	// const {
+			// 	// 	data: res
+			// 	// } = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
+			// 	// let t = []
+			// 	// for (let i = 0; i < res.body.length; i++) {
+			// 	// 	t.push(res.body[i].projectName)
+			// 	// }
+			// 	// this.projectArray = t
+			// 	this.getHouseType()
+			// },
 			formSubmit() {
 				const data = {}
 				data.estateName = this.estateName

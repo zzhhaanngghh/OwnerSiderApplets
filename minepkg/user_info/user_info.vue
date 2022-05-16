@@ -21,8 +21,8 @@
 			</u-cell-group>
 		</view>
 		<button class="btn" @click="() => showModal = true">退出登录</button>
-		<u-modal width="600rpx" content="是否确认退出登录？" :show="showModal" showCancelButton closeOnClickOverlay @confirm="confirm"
-			@cancel="() => showModal = false" @close="() => showModal = false"></u-modal>
+		<u-modal width="600rpx" content="是否确认退出登录？" :show="showModal" showCancelButton closeOnClickOverlay
+			@confirm="confirm" @cancel="() => showModal = false" @close="() => showModal = false"></u-modal>
 	</view>
 </template>
 
@@ -48,11 +48,13 @@
 		},
 		methods: {
 			confirm() {
-				uni.setStorageSync('roleId', 0)
+				uni.$http.get(uni.$http.baseURL + '/user/loginOut')
+				uni.removeStorageSync('roleId')
+				uni.removeStorageSync('phone')
+				uni.removeStorageSync('authCode')
 				uni.switchTab({
 					url: '/pages/mine/mine'
 				})
-				uni.$http.get(uni.$http.baseURL + '/user/loginOut')
 			},
 			// 新增图片
 			async afterRead(event) {

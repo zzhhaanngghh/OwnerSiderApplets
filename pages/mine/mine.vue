@@ -16,12 +16,12 @@
 				@click="goto('/minepkg/public_building/public_building')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="房屋芯造" isLink icon="/static/mine_icons/house.png"
-				@click="goto('/minepkg/house_building/house_building')">
+				@click="goto('/minepkg/house_building/house_building?type=0')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
 				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
-			<u-cell v-if="showPwd" size="large" :iconStyle="iconStyle" title="修改密码" isLink
+			<u-cell v-if="uni.getStorageSync('roleId') == 2" size="large" :iconStyle="iconStyle" title="修改密码" isLink
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
 			</u-cell>
 		</view>
@@ -71,13 +71,11 @@
 				//跳转到关注公众号
 			},
 			checkLogin() {
-				if (uni.getStorageSync('roleId') == 0) {
-					this.showPwd = false
+				if (uni.getStorageSync('roleId')) {
 					this.userInfo.userName = '去登录'
 					this.userInfo.userId = '-'
 					this.avatorSrc = ''
 				} else {
-					this.showPwd = true
 					this.getUserInfo()
 				}
 			},
@@ -87,7 +85,7 @@
 				this.userInfo.userId = uni.getStorageSync('userId')
 			},
 			goto(url) {
-				if (!this.showPwd) {
+				if (uni.getStorageSync('roleId' == 2)) {
 					uni.navigateTo({
 						url: '/homepkg/login_form/login_form'
 					})

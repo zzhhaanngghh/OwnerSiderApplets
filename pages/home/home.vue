@@ -11,7 +11,7 @@
 			<swiper-item v-for="(item,i) in adList" :key="i">
 				<view class="swiper-item" @click="goToAd(item)">
 					<image :src="getSrc(item.image)"></image>
-				</view> 
+				</view>
 			</swiper-item>
 		</swiper>
 		<!-- 子导航区域 -->
@@ -88,7 +88,7 @@
 				let _src = ''
 				if (ad.type === 'news') {
 					_src = '/homepkg/dynamic_new_detail/dynamic_new_detail?infoId=' + ad.id
-					
+
 				} else {
 					_src = '/homepkg/house_detail/house_detail?id=' + ad.id
 				}
@@ -202,7 +202,7 @@
 					this.showModalSwicth()
 					return
 				}
-				this.goTo('/minepkg/house_building/house_building')
+				this.goTo('/minepkg/house_building/house_building?type=1')
 			},
 			bindProgress() {
 				let roleId = uni.getStorageSync('roleId')
@@ -210,7 +210,7 @@
 					this.showModalSwicth()
 					return
 				}
-				this.goTo('/minepkg/house_progress/house_progress')
+				this.goTo('/minepkg/house_building/house_building?type=0')
 			},
 			skipToList() {
 				this.goTo('/homepkg/house_list/house_list')

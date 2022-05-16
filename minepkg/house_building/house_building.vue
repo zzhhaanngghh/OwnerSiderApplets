@@ -13,7 +13,8 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios" :bottomTitle='bottomTitle'>
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
+				:bottomTitle='bottomTitle'>
 			</right-popup-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
@@ -98,7 +99,8 @@
 	import _public from "@/common/public.js"
 	import _constant from "@/common/constant.js"
 	export default {
-		onLoad() {
+		onLoad(para) {
+			this.currentSubsection = para.type
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
@@ -124,7 +126,7 @@
 				estateId: '',
 				queryTime: '',
 				queryPoint: '',
-				bottomTitle:'分类筛选'
+				bottomTitle: '分类筛选'
 			};
 		},
 		methods: {
@@ -161,12 +163,12 @@
 			async fectchNodeList(params) {
 				let _push_form = {}
 				// if (typeof params.estateId == undefined || params.estateId == null) {
-					_push_form.estateIds = []
+				_push_form.estateIds = []
 				// } else {
 				// 	_push_form.estateIds = [params.estateId]
 				// }
 				_push_form.partId = params.rootPartId
-				
+
 				// _push_form.startTime = params.startTime
 				if (params.projectId == 'null') {} else {
 					_push_form.projectId = params.projectId
