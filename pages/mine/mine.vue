@@ -63,7 +63,7 @@
 		},
 		methods: {
 			showPwd() {
-				return uni.getStorageSync('roleId') === 2
+				return uni.getStorageSync('roleId') == 2
 			},
 			followWechat() {
 				this.showFollowCard = false

@@ -4,7 +4,7 @@
 			<view slot="center" @click="()=>showPicker=true">
 				<view class="nav-title">
 					<text class="title">{{ title }}</text>
-					<u-icon v-if="title!=='公建芯造'" name="arrow-down"></u-icon>
+					<u-icon v-if="roleId ==2" name="arrow-down"></u-icon>
 				</view>
 			</view>
 		</u-navbar>
@@ -101,10 +101,17 @@
 	export default {
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
+			if (this.roleId == 1) {
+				this.title = '公芯建造'
+			} else {
+
+			}
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
 		},
-		onShow() {},
+		onShow() {
+			this.getColumns()
+		},
 		data() {
 			return {
 				showPicker: false,
