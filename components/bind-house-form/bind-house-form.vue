@@ -2,9 +2,9 @@
 	<view class="container">
 		<!-- 绑定房源信息 -->
 		<view class="card">
-			<u-cell size="large" :iconStyle="iconStyle" title="地产位置" icon="/static/house_info_icons/house_location.png">
+			<u-cell size="large" :iconStyle="iconStyle" title="项目位置" icon="/static/house_info_icons/house_location.png">
 				<view slot="value">
-					<input class="form-input" v-model.trim="address" placeholder="请输入地产位置" />
+					<input class="form-input" v-model.trim="address" placeholder="请输入项目位置" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/house_name.png">
@@ -78,7 +78,6 @@
 			this.estateType = "请选择房型"
 			// this.projectName = "请选择项目名称"
 		},
-
 		onReady() {
 			this.getHouseType()
 		},
@@ -87,7 +86,7 @@
 			checkInput() {
 				if (this.address == '') {
 					uni.showToast({
-						title: '请输入地产地址',
+						title: '请输入项目地址',
 						icon: 'error'
 					})
 					return false

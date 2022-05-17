@@ -9,7 +9,7 @@
 				</u-cell>
 				<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 					<block slot="value">
-						<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式" />
+						<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式" disabled />
 					</block>
 				</u-cell>
 				<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
@@ -78,6 +78,12 @@
 		},
 		created() {
 			this.init()
+		},
+		onLoad() {
+			this.contact=uni.getStorageSync('phone')
+		},
+		onShow() {
+			this.contact=uni.getStorageSync('phone')
 		},
 		methods: {
 			//初始化技能列表

@@ -162,18 +162,18 @@
 				});
 				if (data.status === 0) {
 					let tempData = []
-					if (data.body.length < 6) {
-						tempData = uni.$u.deepClone(data.body)
-					} else {
-						tempData = data.body.slice(data.body.length - 5, data.body.length + 1)
-					}
+					// if (data.body.length < 6) {
+					tempData = uni.$u.deepClone(data.body)
+					// } else {
+					// 	tempData = data.body.slice(data.body.length - 5, data.body.length + 1)
+					// }
 					let _data = []
-					for (let i = 0; i < tempData.length; i++) {
+					for (let i = 0; i < 5; i++) {
 						_data.push(JSON.parse(tempData[i].constantValue))
 					}
 					for (let i = 0; i < _data.length; i++) {
 						if (!_.isNil(_data[i].pixId))
-							_data[i].url = 'https://note.zjut.club/file/download?fileId=' + _data[i].pixId
+							_data[i].url = uni.$http.baseURL + '/file/download?fileId=' + _data[i].pixId
 					}
 					console.log(_data)
 					this.adList = _data

@@ -21,7 +21,7 @@
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
 				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
-			<u-cell v-if="uni.getStorageSync('roleId') == 2" size="large" :iconStyle="iconStyle" title="修改密码" isLink
+			<u-cell v-if="showPwd" size="large" :iconStyle="iconStyle" title="修改密码" isLink
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
 			</u-cell>
 		</view>
@@ -55,7 +55,6 @@
 					userId: ''
 				},
 				avatorSrc: '',
-				showPwd: false,
 				iconStyle: {
 					width: '40rpx',
 					height: '40rpx'
@@ -63,6 +62,9 @@
 			};
 		},
 		methods: {
+			showPwd() {
+				return uni.getStorageSync('roleId') === 2
+			},
 			followWechat() {
 				this.showFollowCard = false
 				uni.navigateTo({
@@ -71,12 +73,12 @@
 				//跳转到关注公众号
 			},
 			checkLogin() {
-				if (uni.getStorageSync('roleId')) {
+				if (uni.getStorageSync('roleId') == 1 || uni.getStorageSync('roleId') == 2) {
+					this.getUserInfo()
+				} else {
 					this.userInfo.userName = '去登录'
 					this.userInfo.userId = '-'
 					this.avatorSrc = ''
-				} else {
-					this.getUserInfo()
 				}
 			},
 			getUserInfo() {
@@ -85,13 +87,12 @@
 				this.userInfo.userId = uni.getStorageSync('userId')
 			},
 			goto(url) {
-				if (uni.getStorageSync('roleId' == 2)) {
+				if (uni.getStorageSync('roleId') == 0) {
 					uni.navigateTo({
 						url: '/homepkg/login_form/login_form'
 					})
 					return
 				}
-
 				uni.navigateTo({
 					url: url
 				})

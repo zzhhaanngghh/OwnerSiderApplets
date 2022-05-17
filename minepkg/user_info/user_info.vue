@@ -47,14 +47,21 @@
 			};
 		},
 		methods: {
-			confirm() {
-				uni.$http.get(uni.$http.baseURL + '/user/loginOut')
-				uni.removeStorageSync('roleId')
-				uni.removeStorageSync('phone')
-				uni.removeStorageSync('authCode')
-				uni.switchTab({
-					url: '/pages/mine/mine'
-				})
+			async confirm() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/user/loginOut')
+				if (data.status === 0) {
+					uni.setStorageSync('roleId', 0)
+					uni.removeStorageSync('phone')
+					uni.removeStorageSync('authCode')
+					uni.switchTab({
+						url: '/pages/mine/mine'
+					})
+				} else {
+					uni.$showMsg(data.message)
+				}
+
 			},
 			// 新增图片
 			async afterRead(event) {
