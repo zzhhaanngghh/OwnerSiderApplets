@@ -95,7 +95,7 @@
 				</view>
 				<view class="base-info-item">
 					<view class="label">开发商</view>
-					<view class="content">{{developerName}}</view>
+					<view class="content">{{propertyName}}</view>
 				</view>
 			</view>
 			<!-- 建筑规划 -->
@@ -217,7 +217,8 @@
 				this.schoolAround = item.planing.schoolAround
 				this.surroundHospitals = item.planing.surroundHospitals
 				this.trafficAround = item.planing.trafficAround
-
+				
+				this.propertyName = item.propertyName
 				this.constructionArea = item.sellInfo.constructionArea
 				this.floorSpace = item.sellInfo.floorSpace
 				this.greeningRate = item.sellInfo.greeningRate

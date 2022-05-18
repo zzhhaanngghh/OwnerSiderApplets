@@ -105,12 +105,19 @@
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
-			this.initProgress()
+			if (this.currentSubsection == 0) {
+				this.initProgress()
+			} else {
+				this.initNode()
+			}
 			if (this.roleId == 1) {
 				this.title = '房屋芯造'
 			} else {
 
 			}
+		},
+		created() {
+			this.getColumns()
 		},
 		onShow() {
 			this.getColumns()
@@ -199,7 +206,7 @@
 			async initProgress() {
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
-				para.estateId = uni.getStorageSync('houseId')
+				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('房屋信息')
 				const data = await _public.getSelectNode(para)
 				// console.log(data)
@@ -214,13 +221,13 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = uni.getStorageSync('houseId')
+				_params.estateId = this.estateId
 				this.fectchProgressList(_params)
 			},
 			async initNode() {
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
-				para.estateId = uni.getStorageSync('houseId')
+				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('房屋节点')
 				let temp = []
 				let result = await _public.getByParent(para.id)
@@ -236,7 +243,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = uni.getStorageSync('houseId')
+				_params.estateId = this.estateId
 				this.paramsData = _params
 				this.fectchNodeList(_params)
 			},
@@ -264,10 +271,9 @@
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
-					uni.setStorageSync('houseId', this.estateId)
-					return
+				} else {
+					uni.$showMsg(data.message)
 				}
-				this.title = "房屋芯造"
 			},
 			//条件查询
 			query(data) {
@@ -276,7 +282,7 @@
 				_params.queryEndTime = data[0].time.queryEndTime
 				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
-				_params.estateId = uni.getStorageSync('houseId')
+				_params.estateId = this.estateId
 				this.queryTime = data[0].text
 				this.queryPoint = data[1].text
 				if (this.currentSubsection === 0) {
@@ -292,7 +298,6 @@
 				console.log('confirm', e);
 				this.title = e.value[0].title
 				this.estateId = e.value[0].estateId
-				uni.setStorageSync('houseId', this.estateId)
 				this.showPicker = false
 			},
 			//切换左右

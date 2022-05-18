@@ -112,6 +112,9 @@
 		onShow() {
 			this.getColumns()
 		},
+		created() {
+			this.getColumns()
+		},
 		data() {
 			return {
 				showPicker: false,
@@ -234,7 +237,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.estateId = uni.getStorageSync('houseId')
+				_params.estateId = this.estateId
 				this.paramsData = _params
 				this.fectchNodeList(_params)
 			},
@@ -260,11 +263,8 @@
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
-					uni.setStorageSync('houseId', this.estateId)
 					this.initProgress()
-					return
 				}
-				this.title = "公建芯造"
 			},
 			//条件查询
 			query(data) {
@@ -289,7 +289,6 @@
 				console.log('confirm', e);
 				this.title = e.value[0].title
 				this.estateId = e.value[0].estateId
-				uni.setStorageSync('houseId', this.estateId)
 				this.showPicker = false
 			},
 			//切换左右
