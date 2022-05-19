@@ -33,7 +33,12 @@ uni.$http.beforeRequest = function(options) {
 	};
 }
 // 请求完成之后做一些事情
-uni.$http.afterRequest = function() {
+uni.$http.afterRequest = function(res) {
+	console.log(res)
+	const {data} = res
+	if (data.status == 20005) {
+		
+	}
 	uni.hideLoading({
 		fail() {}
 	})

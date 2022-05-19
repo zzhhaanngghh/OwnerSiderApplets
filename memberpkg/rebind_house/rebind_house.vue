@@ -7,14 +7,16 @@
 					<input class="form-input" v-model.trim="address" placeholder="请输入地产位置" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/house_name.png">
+			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">
 				<view slot="value">
-					<input class="form-input" v-model.trim="estateName" placeholder="请输入项目名称" />
+					<input class="form-input" v-model.trim="estateName" placeholder="请输入地产名称" />
 				</view>
 			</u-cell>
-			<!-- 	<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
-				@click="showPickerFun(0)" v-model="projectName">
-			</u-cell> -->
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png">
+				<view slot="value">
+					<input class="form-input" v-model.trim="projectName" placeholder="请输入项目名称" />
+				</view>
+			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
 				<view slot="value">
 					<input class="form-input" v-model.trim="building" type="number" placeholder="请输入楼栋" />
@@ -77,7 +79,6 @@
 		},
 		created() {
 			this.estateType = "请选择房型"
-			this.projectName = ""
 		},
 		onLoad(para) {
 			let copy = JSON.parse(decodeURIComponent(para.house))
@@ -189,14 +190,14 @@
 					p.push(data.body[i].constantValue)
 				}
 				this.candidates = p
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
-				let t = []
-				for (let i = 0; i < res.body.length; i++) {
-					t.push(res.body[i].projectName)
-				}
-				this.projectArray = t
+				// const {
+				// 	data: res
+				// } = await uni.$http.get(uni.$http.baseURL + '/developer/getProjectList')
+				// let t = []
+				// for (let i = 0; i < res.body.length; i++) {
+				// 	t.push(res.body[i].projectName)
+				// }
+				// this.projectArray = t
 				this.getHouseType()
 			},
 			formSubmit() {
@@ -205,7 +206,7 @@
 				data.estateName = this.estateName
 				data.address = this.address
 				data.estateType = this.estateType
-				// data.projectName = this.projectName
+				data.projectName = this.projectName
 				data.building = Number(this.building)
 				data.num = Number(this.num)
 				data.unit = Number(this.unit)

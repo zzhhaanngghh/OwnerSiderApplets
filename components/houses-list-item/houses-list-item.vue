@@ -11,11 +11,11 @@
 				<text class="onsale">{{houses.status}}</text>
 				<text class="slogan">{{houses.tags.replaceAll(',','·')}}</text>
 			</view>
-			<view class="houses-name">{{houses.estateType}}</view>
+			<view class="houses-name">{{houses.projectName}}</view>
 			<!-- <view class="houses-info">{{houses.info}}</view> -->
 			<!-- <view class="houses-price">{{houses.price}}万元/套</view> -->
 			<!-- <view class="houses-name">轻松之都</view> -->
-			<view class="houses-info">{{houses.estateType}}/80m²/深圳龙华</view>
+			<view class="houses-info">{{houses.estateType}}/{{houses.constructionArea}}m²/{{houses.address}}</view>
 			<view class="houses-price">{{houses.price}}万元/套</view>
 		</view>
 	</view>
@@ -39,6 +39,9 @@
 			// console.log(this.houses)
 		},
 		methods: {
+			getValue(value) {
+				return value
+			},
 			getSrc(_t) {
 				if (_.isNil(_t))
 					return null
@@ -110,6 +113,16 @@
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
+				width: 500rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
 			}
 
 			.houses-price {

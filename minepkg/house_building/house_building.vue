@@ -112,9 +112,9 @@
 			this.getColumns()
 			
 		},
-		onShow() {
-			this.getColumns()
-		},
+		// onShow() {
+		// 	this.getColumns()
+		// },
 		data() {
 			return {
 				showPicker: false,
@@ -244,7 +244,7 @@
 			async getColumns() {
 				let form = {
 					estateType: 1,
-					roleId: this.roleId,
+					roleId: '2',
 					userId: uni.getStorageSync('userId')
 				}
 				const {

@@ -7,14 +7,16 @@
 					<input class="form-input" v-model.trim="address" placeholder="请输入项目位置" />
 				</view>
 			</u-cell>
-			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/house_name.png">
+			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">
 				<view slot="value">
-					<input class="form-input" v-model.trim="estateName" placeholder="请输入项目名称" />
+					<input class="form-input" v-model.trim="estateName" placeholder="请输入地产名称" />
 				</view>
 			</u-cell>
-			<!-- 	<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png"
-				@click="showPickerFun(0)" v-model="projectName">
-			</u-cell> -->
+			<u-cell size="large" :iconStyle="iconStyle" title="项目名称" icon="/static/house_info_icons/project_name.png">
+				<view slot="value">
+					<input class="form-input" v-model.trim="projectName" placeholder="请输入项目名称" />
+				</view>
+			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="楼栋" icon="/static/house_info_icons/building.png">
 				<view slot="value">
 					<input class="form-input" v-model.trim="building" type="number" placeholder="请输入楼栋" />
@@ -66,7 +68,7 @@
 				estateName: "",
 				estateType: "",
 				num: '',
-				// projectName: "",
+				projectName: "",
 				unit: '',
 				showModal: false,
 				content: '',
@@ -76,7 +78,6 @@
 		},
 		created() {
 			this.estateType = "请选择房型"
-			// this.projectName = "请选择项目名称"
 		},
 		onReady() {
 			this.getHouseType()
@@ -92,12 +93,19 @@
 					return false
 				} else if (this.estateName == '') {
 					uni.showToast({
+						title: '请选择地产名称',
+						icon: 'error'
+					})
+					return false
+
+				}  else if (this.projectName == '') {
+					uni.showToast({
 						title: '请选择项目名称',
 						icon: 'error'
 					})
 					return false
 
-				} else if (this.building == '') {
+				}else if (this.building == '') {
 					uni.showToast({
 						title: '请填写楼栋号',
 						icon: 'error'

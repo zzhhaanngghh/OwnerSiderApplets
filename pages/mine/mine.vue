@@ -21,7 +21,7 @@
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
 				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
-			<u-cell v-if="showPwd" size="large" :iconStyle="iconStyle" title="修改密码" isLink
+			<u-cell v-if="showPwd()" size="large" :iconStyle="iconStyle" title="修改密码" isLink
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
 			</u-cell>
 		</view>
@@ -63,7 +63,8 @@
 		},
 		methods: {
 			showPwd() {
-				return uni.getStorageSync('roleId') == 2
+				let result = uni.getStorageSync('roleId') == 2
+				return result
 			},
 			followWechat() {
 				this.showFollowCard = false
