@@ -112,9 +112,6 @@
 		onShow() {
 			this.getColumns()
 		},
-		created() {
-			this.getColumns()
-		},
 		data() {
 			return {
 				showPicker: false,
@@ -263,7 +260,9 @@
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
-					this.initProgress()
+					if (data.body.length != 0) {
+						this.initProgress()
+					}
 				}
 			},
 			//条件查询

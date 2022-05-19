@@ -104,20 +104,13 @@
 			this.currentSubsection = Number(para.type)
 			this.roleId = uni.getStorageSync('roleId')
 			//获取顶部数据-绑定的房屋列表
-			this.getColumns()
-			if (this.currentSubsection == 0) {
-				this.initProgress()
-			} else {
-				this.initNode()
-			}
 			if (this.roleId == 1) {
 				this.title = '房屋芯造'
 			} else {
 
 			}
-		},
-		created() {
 			this.getColumns()
+			
 		},
 		onShow() {
 			this.getColumns()
@@ -271,6 +264,13 @@
 					this.columns = [temp]
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
+					if (data.body.length != 0) {
+						if (this.currentSubsection == 0) {
+							this.initProgress()
+						} else {
+							this.initNode()
+						}
+					}
 				} else {
 					uni.$showMsg(data.message)
 				}
