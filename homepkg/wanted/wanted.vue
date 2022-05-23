@@ -24,7 +24,7 @@
 				</u-cell>
 			</view>
 			<view class="form-buttom">
-				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
+				<advanced-lable :content="dynamicLable" class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>

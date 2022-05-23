@@ -100,6 +100,7 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
+					uni.setStorageSync('password',res.body.password)
 					console.log("获取用户信息成功")
 				}
 			},

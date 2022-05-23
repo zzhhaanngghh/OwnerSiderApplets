@@ -52,11 +52,6 @@
 			console.log(this.bottomRadios)
 		},
 		watch: {
-			topRadios() {
-				this.topRadiosClone = uni.$u.deepClone(this.topRadios)
-				console.log(this.bottomRadios)
-				this.resetQuery()
-			},
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 				console.log(this.bottomRadios)

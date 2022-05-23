@@ -79,7 +79,7 @@
 				</view>
 				<view class="base-info-item">
 					<view class="label">产权</view>
-					<view class="content">{{propertyType}}{{property}}年</view>
+					<view class="content">{{property}}年</view>
 				</view>
 				<view class="base-info-item">
 					<view class="label">户数</view>
@@ -95,7 +95,7 @@
 				</view>
 				<view class="base-info-item">
 					<view class="label">开发商</view>
-					<view class="content">{{propertyName}}</view>
+					<view class="content">{{floorName}}</view>
 				</view>
 			</view>
 			<!-- 建筑规划 -->

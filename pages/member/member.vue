@@ -12,7 +12,7 @@
 						<text class="house-status">{{house._status}}</text>
 					</view>
 					<view class="house-buttom">
-						<text class="project-name"> {{house.estateName}}</text>
+						<text class="project-name"> {{house.projectName}}</text>
 						<text
 							class="house-type">{{house.building}}栋·{{house.unit}}单元·{{house.num}}·{{house.estateType}}</text>
 						<text class="house-address">{{house.address}}</text>

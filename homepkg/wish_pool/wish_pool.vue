@@ -27,7 +27,7 @@
 			</view>
 
 			<view class="form-buttom">
-				<advanced-lable :content=dynamicLable class="lable"></advanced-lable>
+				<advanced-lable :content="dynamicLable" class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>
@@ -155,13 +155,6 @@
 				} else if (this.wishDesc == '' && this.showOther) {
 					uni.showToast({
 						title: '请填写自定义技能',
-						icon: 'error'
-					})
-					return false
-
-				} else if (this.wish.length == 0) {
-					uni.showToast({
-						title: '请填绑定需求',
 						icon: 'error'
 					})
 					return false

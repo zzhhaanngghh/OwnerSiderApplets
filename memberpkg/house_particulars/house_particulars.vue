@@ -26,13 +26,15 @@
 		</view>
 		<view v-if="currentSubsection === 1" class="project-info">
 			<view class="card">
-				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
-				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+				<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
+					<swiper-item v-for="(src,index) in pixs" :key="index">
+						<image :src="getSrc(src)" class="swiper-img"></image>
+					</swiper-item>
+				</swiper>
 			</view>
 
 			<view class="card">
-				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
-				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+				<text>{{info}}</text>
 			</view>
 
 		</view>
@@ -57,18 +59,25 @@
 				list: ['地产信息', '项目信息'],
 				businessId: '',
 				estateId: '',
-				projectName: ''
+				projectName: '',
+				pixs: [],
+				form: ''
 			};
 		},
 		methods: {
+			getSrc(_src) {
+				return uni.$http.baseURL + '/file/download?fileId=' + _src
+			},
 			async init() {
 				//TODO : 获取地产信心和项目信息
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/developer/getCompanyInfo', {
-					companyId: ''
+					userId: ''
 				})
 				if (data.status === 0) {
+					let result = data.body
+					this.form = JSON.parse(result.companyDes)
 
 				} else {
 					uni.showToast({
@@ -79,8 +88,36 @@
 			},
 			changeSub(index) {
 				this.currentSubsection = index
-				console.log(index)
-			}
+				switch (index) {
+					case 0:
+						break;
+					default:
+						this.getExtra()
+						break;
+				}
+			},
+			//获取额外信息
+			async getExtra() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/estateManage/getBusinessRealEstateExtraInfo', {
+					estateId: this.businessId
+				})
+				let _t = JSON.parse(JSON.stringify(res.body))
+				if (res.status == 0) {
+					// this.tranferDataExtra(_t)
+					let _extra = _t.imgs.split(',')
+					if (_extra.length != 0) {
+						this.pixs = _extra
+					}
+					this.info = _t.attributes
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
+			},
 		}
 	}
 </script>

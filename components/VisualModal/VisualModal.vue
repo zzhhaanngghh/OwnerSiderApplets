@@ -85,6 +85,7 @@
 		overflow: hidden;
 		opacity: 0.5;
 		background: #000000;
+		background-color: transparent;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;

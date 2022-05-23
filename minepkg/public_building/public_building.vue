@@ -16,6 +16,9 @@
 			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
 				:bottomTitle='bottomTitle'>
 			</right-popup-query>
+			<right-popup-node-query :show="showNode" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
+				:bottomTitle='bottomTitle'>
+			</right-popup-node-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
@@ -31,13 +34,15 @@
 							<view class="title" @click="()=>show = true">
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
-							<view class="pixs" v-for="(progress,index) in progressList">
-								<view class="pix-box" @click="goToProgress(progress)">
-									<image :src="getSrc(progress.images)" class="pix">
-									</image>
-									<view class="buttom">
-										<text class="photographer">拍摄者：{{progress.photographer}}</text>
-										<text class="date">{{progress.createTime}}</text>
+							<view class="pixs">
+								<view v-for="(progress,index) in progressList" :key="index">
+									<view class="pix-box" @click="goToProgress(progress)">
+										<image :src="getSrc(progress.images)" class="pix">
+										</image>
+										<view class="buttom">
+											<text class="photographer">拍摄者：{{progress.photographer}}</text>
+											<text class="date">{{progress.createTime}}</text>
+										</view>
 									</view>
 								</view>
 							</view>
@@ -63,7 +68,7 @@
 					</view>
 					<view v-else-if="newsList.length != 0">
 						<view class="project-box">
-							<view class="title" @click="()=>show = true">
+							<view class="title" @click="()=>showNode = true">
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs" v-for="(news,index) in newsList">
@@ -79,7 +84,7 @@
 						</view>
 					</view>
 					<view v-else>
-						<view class="title" @click="()=>show = true">
+						<view class="title" @click="()=>showNode = true">
 							<text>{{queryTime}} · {{queryPoint}} ></text>
 						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
@@ -122,6 +127,7 @@
 				timeRadios: [],
 				sortRadios: [],
 				show: false,
+				showNode: false,
 				pattern: {
 					buttonColor: "#E62129"
 				},
@@ -160,6 +166,7 @@
 				_params.queryStartTime = requestParams.queryStartTime
 				_params.rootPartId = requestParams.rootPartId
 				_params.estateId = requestParams.estateId
+				_params.progressStatus = 3
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', _params)
@@ -175,14 +182,17 @@
 				let _push_form = {}
 				// if (typeof params.estateId == undefined || params.estateId == null) {
 				_push_form.estateIds = [params.estateId]
-				_push_form.rootPartId = params.rootPartId
-				if (params.projectId == 'null') {} else {
-					_push_form.projectId = params.projectId
+				if (params.partLevel == 2) {
+					_push_form.rootPartId = params.rootPartId
+				} else if (params.partLevel == 3) {
+					_push_form.partId = params.rootPartId
 				}
 				_push_form.statusList = params.statusList
 				_push_form.type = params.type
 				_push_form.queryEndTime = params.queryEndTime
 				_push_form.queryStartTime = params.queryStartTime
+				_push_form.statusList = [3]
+
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
@@ -199,7 +209,7 @@
 				console.log(this.timeRadios)
 				let para = {}
 				para.estateId = this.estateId
-				para.id = await _constant.getConstentPartId('地产信息')
+				para.id = await _constant.getConstentPartId('公芯建造')
 				const data = await _public.getSelectNode(para)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);
@@ -226,7 +236,7 @@
 					let child = await _public.getByParent(result[i].partId)
 					temp = [...temp, ...child]
 				}
-				this.sortRadios = _utils.tranferNode(temp);
+				this.sortRadios = _utils.tranferNode(result);
 				//初始化房屋节点数据
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
@@ -234,6 +244,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.partLevel = this.sortRadios[0].partLevel
 				_params.estateId = this.estateId
 				this.paramsData = _params
 				this.fectchNodeList(_params)
@@ -278,10 +289,13 @@
 				if (this.currentSubsection === 0) {
 					//查进度
 					this.fectchProgressList(_params)
+					this.show = false
+
 				} else {
+					_params.partLevel = data[1].partLevel
 					this.fectchNodeList(_params)
+					this.showNode = false
 				}
-				this.show = false
 			},
 			//切换顶部数据
 			confirm(e) {
@@ -355,12 +369,13 @@
 		.pixs {
 			display: flex;
 			flex-wrap: wrap;
+			flex-direction: row;
 
 			.pix-box {
 				display: flex;
 				flex-direction: column;
 				justify-content: flex-start;
-				margin: 30rpx 0 0 30rpx;
+				margin: 30rpx 0 30rpx 0;
 				background: #FFFFFF;
 				width: 335rpx;
 				height: 345rpx;

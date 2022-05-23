@@ -1,17 +1,17 @@
 export default {
 	//时间倒推转换
 	backTime(day) {
-		if (day == 'all'){
+		if (day == 'all') {
 			return {
 				queryStartTime: uni.$u.timeFormat(new Date(-1), 'yyyy-mm-dd hh:MM:ss'),
-				queryEndTime: uni.$u.timeFormat(false,'yyyy-mm-dd hh:MM:ss')
+				queryEndTime: uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss')
 			}
 		}
 		const now = new Date()
 		const back = new Date(now.setDate(now.getDate() - day))
 		let item = {
 			queryStartTime: uni.$u.timeFormat(back, 'yyyy-mm-dd hh:MM:ss'),
-			queryEndTime: uni.$u.timeFormat(false,'yyyy-mm-dd hh:MM:ss')
+			queryEndTime: uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss')
 		}
 		// console.log(item)
 		return item
@@ -58,6 +58,7 @@ export default {
 			}
 			item.text = array[i].partName
 			item.rootPartId = array[i].partId
+			item.partLevel = array[i].partLevel
 			temp.push(item)
 		}
 		return temp

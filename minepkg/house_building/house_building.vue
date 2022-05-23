@@ -16,6 +16,9 @@
 			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
 				:bottomTitle='bottomTitle'>
 			</right-popup-query>
+			<right-popup-node-query :show="showNode" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
+				:bottomTitle='bottomTitle'>
+			</right-popup-node-query>
 			<view class="swiper-box">
 				<view v-if="currentSubsection ===0" class='project-progress'>
 					<view v-if="roleId=='1'">
@@ -63,7 +66,7 @@
 					</view>
 					<view v-else-if="newsList.length != 0">
 						<view class="project-box">
-							<view class="title" @click="()=>show = true">
+							<view class="title" @click="()=>showNode = true">
 								<text>{{queryTime}} · {{queryPoint}} ></text>
 							</view>
 							<view class="pixs" v-for="(news,index) in newsList">
@@ -79,7 +82,7 @@
 						</view>
 					</view>
 					<view v-else>
-						<view class="title" @click="()=>show = true">
+						<view class="title" @click="()=>showNode = true">
 							<text>{{queryTime}} · {{queryPoint}} ></text>
 						</view>
 						<u-empty text="暂无记录~" width="120rpx" height="103rpx" icon="/static/noRecord.png"
@@ -110,7 +113,7 @@
 
 			}
 			this.getColumns()
-			
+
 		},
 		// onShow() {
 		// 	this.getColumns()
@@ -125,6 +128,7 @@
 				timeRadios: [],
 				sortRadios: [],
 				show: false,
+				showNode: false,
 				pattern: {
 					buttonColor: "#E62129"
 				},
@@ -172,19 +176,16 @@
 				let _push_form = {}
 				// if (typeof params.estateId == undefined || params.estateId == null) {
 				_push_form.estateIds = []
-				// } else {
-				// 	_push_form.estateIds = [params.estateId]
-				// }
-				_push_form.partId = params.rootPartId
-
-				// _push_form.startTime = params.startTime
-				if (params.projectId == 'null') {} else {
-					_push_form.projectId = params.projectId
+				if (params.partLevel == 2) {
+					_push_form.rootPartId = params.rootPartId
+				} else if (params.partLevel == 3) {
+					_push_form.partId = params.rootPartId
 				}
 				_push_form.statusList = params.statusList
 				_push_form.type = params.type
 				_push_form.queryEndTime = params.queryEndTime
 				_push_form.queryStartTime = params.queryStartTime
+				_push_form.statusList = [3]
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
@@ -200,7 +201,7 @@
 				this.timeRadios = _utils.backTimeArray()
 				let para = {}
 				para.estateId = this.estateId
-				para.id = await _constant.getConstentPartId('房屋信息')
+				para.id = await _constant.getConstentPartId('房屋芯造')
 				const data = await _public.getSelectNode(para)
 				// console.log(data)
 				if (data.length != 0) {
@@ -215,6 +216,7 @@
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = this.estateId
+				_params.progressStatus = 3
 				this.fectchProgressList(_params)
 			},
 			async initNode() {
@@ -228,7 +230,7 @@
 					let child = await _public.getByParent(result[i].partId)
 					temp = [...temp, ...child]
 				}
-				this.sortRadios = _utils.tranferNode(temp);
+				this.sortRadios = _utils.tranferNode(result);
 				//初始化房屋节点数据
 				let _params = {}
 				this.queryTime = this.timeRadios[0].text
@@ -236,6 +238,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.partLevel = this.sortRadios[0].partLevel
 				_params.estateId = this.estateId
 				this.paramsData = _params
 				this.fectchNodeList(_params)
@@ -283,15 +286,18 @@
 				_params.queryStartTime = data[0].time.queryStartTime
 				_params.rootPartId = data[1].rootPartId
 				_params.estateId = this.estateId
+				_params.progressStatus = 3
 				this.queryTime = data[0].text
 				this.queryPoint = data[1].text
 				if (this.currentSubsection === 0) {
 					//查进度
 					this.fectchProgressList(_params)
+					this.show = false
 				} else {
+					_params.partLevel = data[1].partLevel
 					this.fectchNodeList(_params)
+					this.showNode = false
 				}
-				this.show = false
 			},
 			//切换顶部数据
 			confirm(e) {
@@ -365,12 +371,13 @@
 		.pixs {
 			display: flex;
 			flex-wrap: wrap;
+			flex-direction: row;
 
 			.pix-box {
 				display: flex;
 				flex-direction: column;
 				justify-content: flex-start;
-				margin: 30rpx 0 0 30rpx;
+				margin: 30rpx 0 30rpx 0;
 				background: #FFFFFF;
 				width: 335rpx;
 				height: 345rpx;
