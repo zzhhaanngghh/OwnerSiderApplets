@@ -49,8 +49,9 @@
 		},
 		onLoad(_data) {
 			let _ = JSON.parse(decodeURIComponent(_data.house))
+			console.log(_)
 			this.businessId = _.businessId
-			this.estateId = _.estateId
+			this.developerId = _.developerId
 			this.projectName = _.projectName
 		},
 		data() {
@@ -58,7 +59,7 @@
 				currentSubsection: 0,
 				list: ['地产信息', '项目信息'],
 				businessId: '',
-				estateId: '',
+				developerId: '',
 				projectName: '',
 				pixs: [],
 				form: ''
@@ -72,8 +73,8 @@
 				//TODO : 获取地产信心和项目信息
 				const {
 					data
-				} = await uni.$http.post(uni.$http.baseURL + '/developer/getCompanyInfo', {
-					userId: ''
+				} = await uni.$http.get(uni.$http.baseURL + '/developer/getDeveloperCompanyInfo', {
+					userId: this.developerId
 				})
 				if (data.status === 0) {
 					let result = data.body

@@ -26,7 +26,7 @@
 				</view>
 				<view class="base-content">
 					<text>{{childName}}</text>
-					<view class="taglist">
+					<view class="taglist-y">
 						<view class="tag" v-for="(item, index) in childern" :key="index">
 							<view :class="item.checked?'checked':'tag-item'" @click.stop="childernClick(item.text)">
 								<text>{{item.text}}</text>
@@ -57,25 +57,16 @@
 			topRadios: Array,
 			bottomTitle: String
 		},
-		beforeMount() {
-			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
-			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-			// this.resetQuery()
-			// this.resetQuery()
-			console.log('botteo')
-			console.log(this.bottomRadios)
-		},
 		mounted() {
+			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			console.log(this.bottomRadios)
 			this.topRadiosClick(this.topRadios[0].text)
-			this.bottomRadiosClick(this.bottomRadios[0].text)
 		},
 		watch: {
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-				console.log(this.bottomRadios)
-				// this.bottomName=this.bottomRadios[0].text
-				this.topRadiosClick(this.topRadiosClone[0].text)
-				// this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				this.bottomRadiosClick(this.bottomRadios[0].text)
 			},
 		},
 		name: "right-popup-node-query",
@@ -144,6 +135,40 @@
 </script>
 
 <style lang="scss" scoped>
+	.taglist-y {
+		margin-top: 30rpx;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+
+		.tag {
+			margin: 0 5rpx 20rpx 0;
+
+			.tag-item,
+			.checked {
+				width: 100%;
+				display: inline-block;
+				line-height: 56rpx;
+				border-radius: 28rpx;
+				background: #F0F0F0;
+				color: #333333;
+				text-align: center;
+				font-size: 26rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+			}
+
+			.checked {
+				background: linear-gradient(0deg, #E93423 0%, #FB6858 100%);
+				color: #FFFFFF;
+			}
+
+		}
+	}
+
 	.popup-content {
 		width: 560rpx;
 		display: flex;

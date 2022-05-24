@@ -105,16 +105,16 @@
 				}
 			},
 			async fecthData(form) {
-				// let form = {
-				// 	password: "024679",
-				// 	phone: "13926565709",
-				// 	userType: "2",
-				// 	userName: "测试",
-				// 	wxId: "ojzfk4sFw7bGa3Cyj5ibpnyelpmU"
-				// }
+				let form1 = {
+					password: "024679",
+					phone: "13926565709",
+					userType: "2",
+					userName: "测试",
+					wxId: "ojzfk4sFw7bGa3Cyj5ibpnyelpmU"
+				}
 				const {
 					data: res
-				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
+				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form1)
 				console.log(res)
 				if (res.status === 0) {
 					uni.setStorageSync('authCode', res.body.authCode)

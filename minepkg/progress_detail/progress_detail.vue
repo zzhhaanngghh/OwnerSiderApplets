@@ -11,8 +11,11 @@
 		</view>
 		<view class="base-card">
 			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
-			<view class="pixs" v-for="(img,index) in progress.pixs">
-				<image :src="getSrc(img)" class="pix"></image>
+			<view class="pixs" >
+				<view v-for="(img,index) in progress.pixs">
+					<image :src="getSrc(img)" class="pix"></image>
+				</view>
+				
 			</view>
 		</view>
 		<view class="base-card">
@@ -122,6 +125,7 @@
 				display: flex;
 				flex-wrap: wrap;
 				margin-top: 20rpx;
+				flex-direction: row;
 
 				// justify-content: space-around;
 				.pix {

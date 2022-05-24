@@ -44,17 +44,10 @@
 			topRadios: Array,
 			bottomTitle: String
 		},
-		beforeMount() {
-			console.log(this.topRadios)
-			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
-			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-			// this.resetQuery()
-			console.log('beforeMount')
-			console.log(this.bottomRadios)
-		},
 		mounted() {
-			console.log('mounted')
-			console.log(this.topRadios)
+			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
+			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			this.resetQuery()
 		},
 		watch: {
 			bottomRadios() {

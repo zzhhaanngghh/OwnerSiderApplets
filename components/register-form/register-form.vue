@@ -37,7 +37,7 @@
 		data() {
 			return {
 				userName: '',
-				phone_num: '请授权手机号',
+				phone_num: uni.getStorageSync('phone'),
 				avator: '/static/avator_icons/avator-default.png'
 			};
 		},

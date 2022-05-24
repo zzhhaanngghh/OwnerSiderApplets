@@ -9,12 +9,12 @@
 					<view class="house-top">
 						<image src="/static/house_info_icons/building.png" class="left-icon"></image>
 						<text class="house-name">{{house.estateName}}</text>
-						<text class="house-status">{{house._status}}</text>
+						<text class="house-status">{{getStatus(house.reviewStatus)}}</text>
 					</view>
 					<view class="house-buttom">
 						<text class="project-name"> {{house.projectName}}</text>
 						<text
-							class="house-type">{{house.building}}栋·{{house.unit}}单元·{{house.num}}·{{house.estateType}}</text>
+							class="house-type">{{house.building}}栋·{{house.unit}}单元·{{house.num}}号·{{house.estateType}}</text>
 						<text class="house-address">{{house.address}}</text>
 					</view>
 				</view>
@@ -44,24 +44,25 @@
 			this.fecthData()
 		},
 		methods: {
+			getStatus(status) {
+				switch (status) {
+					case 1:
+						return "待审核"
+						break;
+					case 2:
+						return "已通过"
+						break;
+					case 3:
+						return "未通过"
+						break;
+				}
+			},
 			async fecthData() {
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/realEstateList')
 				if (res.status == 0) {
 					let tempData = uni.$u.deepClone(res.body)
-					for (let i = 0; i < tempData.length; i++) {
-						let _status = "待审核"
-						switch (tempData[i].reviewStatus) {
-							case 2:
-								_status = "已通过"
-								break;
-							case 3:
-								_status = "未通过"
-								break;
-						}
-						tempData[i]._status = _status
-					}
 					console.log(tempData)
 					this.houseList = tempData
 				} else {

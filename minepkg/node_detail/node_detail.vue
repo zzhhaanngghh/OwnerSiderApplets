@@ -55,7 +55,7 @@
 				this.title = temp.title
 				this.progressData = temp
 				this.progressData.pixs = temp.imgs.split(',')
-				if (this.progressData.partName == null) {
+				if (this.progressData.estateLocation != null) {
 
 				} else {
 					this.progressData.estateLocation = this.progressData.partName
@@ -84,6 +84,16 @@
 				font-size: 28rpx;
 				font-weight: bold;
 				color: #333333;
+				width: 300rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
 			}
 
 			.time {
