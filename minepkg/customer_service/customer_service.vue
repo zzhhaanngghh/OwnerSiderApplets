@@ -21,7 +21,9 @@
 
 <script>
 	export default {
-		onLoad(e) {this.fetchProjectList()},
+		onLoad(e) {
+			this.fetchProjectList()
+		},
 		data() {
 			return {
 				notSelected: true,
@@ -39,7 +41,7 @@
 				userName: "测试",
 				phone: "13333333330",
 				userList: []
-				
+
 			};
 		},
 		methods: {
@@ -84,10 +86,8 @@
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/getResidentInfoList', form)
-				let temp = []
 				if (data.status === 0) {
-					this.phone = data.body.phone
-					this.userName = data.body.userName
+					this.userList = data.body
 				}
 			},
 			callPhone(p) {
@@ -144,7 +144,7 @@
 			background: #FFFFFF;
 			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
 			border-radius: 44rpx;
-
+			margin-bottom: 20rpx;
 			.form-cell {
 				height: 176rpx;
 				margin-top: 30rpx;
