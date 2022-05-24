@@ -75,7 +75,7 @@
 				console.log(this.bottomRadios)
 				// this.bottomName=this.bottomRadios[0].text
 				this.topRadiosClick(this.topRadiosClone[0].text)
-				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				// this.bottomRadiosClick(this.bottomRadiosClone[0].text)
 			},
 		},
 		name: "right-popup-node-query",

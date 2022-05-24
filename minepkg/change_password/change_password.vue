@@ -6,8 +6,8 @@
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
 				<input class="form-input" name="password" :type="passwordType0" placeholder="请输入密码" />
-				<image v-if="showPwd0" src="/static/hidden-eye.png" @tap.stop="showKey(0)" class="eye"></image>
-				<image v-if="!showPwd0" src="/static/show-eye.png" @tap.stop="showKey(0)" class="eye"></image>
+				<image v-show="showPwd0" src="/static/hidden-eye.png" @click.stop="showKey(0)" class="eye"></image>
+				<image v-show="!showPwd0" src="/static/show-eye.png" @click.stop="showKey(0)" class="eye"></image>
 			</view>
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
@@ -41,6 +41,7 @@
 		},
 		methods: {
 			showKey(index) {
+				console.log(index)
 				switch (index) {
 					case 0:
 						this.showPwd0 = !this.showPwd0
@@ -172,13 +173,7 @@
 			margin-left: 30rpx;
 		}
 
-		.eye {
-			position: absolute;
-			width: 41rpx;
-			height: 28rpx;
-			top: 30rpx;
-			right: 90rpx;
-		}
+		
 
 		margin-top: 44rpx;
 		// padding-left: 50rpx;
@@ -205,5 +200,13 @@
 			border: 1rpx solid #e62029;
 			border-radius: 44rpx;
 		}
+	}
+	.eye {
+		position: absolute;
+		width: 41rpx;
+		height: 28rpx;
+		top: 30rpx;
+		right: 40rpx;
+		z-index: 999;
 	}
 </style>

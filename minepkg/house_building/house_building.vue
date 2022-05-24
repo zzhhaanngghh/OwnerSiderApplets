@@ -102,6 +102,10 @@
 	import _public from "@/common/public.js"
 	import _constant from "@/common/constant.js"
 	export default {
+		created() {
+			this.initProgress()
+			// this.initNode()
+		},
 		onLoad(para) {
 			console.log(para)
 			this.currentSubsection = Number(para.type)

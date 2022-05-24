@@ -10,7 +10,8 @@
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="联系方式" icon="/static/wish_pool_icons/phone.png">
 						<block slot="value">
-							<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式" disabled />
+							<input class="form-input" v-model.trim="contact" type="number" placeholder="请输入联系方式"
+								disabled />
 						</block>
 					</u-cell>
 					<u-cell size="large" :iconStyle="iconStyle" title="所在地" isLink
@@ -82,14 +83,14 @@
 				skillList: []
 			};
 		},
-		onLoad() {
+		created() {
 			this.init()
 		},
 		onLoad() {
-			this.contact=uni.getStorageSync('phone')
+			this.contact = uni.getStorageSync('phone')
 		},
 		onShow() {
-			this.contact=uni.getStorageSync('phone')
+			this.contact = uni.getStorageSync('phone')
 		},
 		methods: {
 			async init() {
@@ -228,7 +229,7 @@
 						display: flex;
 						flex-direction: row;
 						flex-wrap: wrap;
-
+						
 						text {
 							margin-left: 20rpx;
 							font-size: 28rpx;
@@ -237,7 +238,7 @@
 						}
 						.item {
 							margin-top: 10rpx;
-							// width: 50%;
+							// width: 100%;
 						}
 
 						// width: 80%;

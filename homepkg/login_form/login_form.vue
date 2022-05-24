@@ -84,7 +84,7 @@
 			async getOpenId(code) {
 				const {
 					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId2', {
 					code: code
 				})
 				store.dispatch('user/setOpenID', res.body)
@@ -100,11 +100,18 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
-					uni.setStorageSync('password',res.body.password)
+					uni.setStorageSync('password', res.body.password)
 					console.log("获取用户信息成功")
 				}
 			},
 			async fecthData(form) {
+				// let form = {
+				// 	password: "024679",
+				// 	phone: "13926565709",
+				// 	userType: "2",
+				// 	userName: "测试",
+				// 	wxId: "ojzfk4sFw7bGa3Cyj5ibpnyelpmU"
+				// }
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)

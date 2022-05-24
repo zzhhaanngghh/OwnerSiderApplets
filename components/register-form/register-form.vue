@@ -120,7 +120,7 @@
 			async decryptPhoneNumber(e) {
 				const {
 					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
 					code: e.detail.code
 				})
 				if (res.status === 0) {

@@ -47,7 +47,7 @@
 			async decryptPhoneNumber(e) {
 				const {
 					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode', {
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
 					code: e.detail.code
 				})
 				if (res.status === 0) {
@@ -105,7 +105,7 @@
 			async tranferOpenId(code) {
 				const {
 					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId', {
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getOpenId2', {
 					code: code
 				})
 				store.dispatch('user/setOpenID', res.body)
@@ -115,6 +115,8 @@
 					wxId: res.body
 				})
 				if (res2.status === 0) {
+					// this.goto('/homepkg/login_form/login_form')
+					
 					if (res2.body.exist) {
 						if (this.checkout) {
 							this.goto('/homepkg/login_form/login_form')

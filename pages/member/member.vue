@@ -48,21 +48,27 @@
 				const {
 					data: res
 				} = await uni.$http.get(uni.$http.baseURL + '/realEstate/realEstateList')
-				let tempData = uni.$u.deepClone(res.body)
-				for (let i = 0; i < tempData.length; i++) {
-					let _status = "待审核"
-					switch (tempData[i].reviewStatus) {
-						case 2:
-							_status = "已通过"
-							break;
-						case 3:
-							_status = "未通过"
-							break;
+				if (res.status == 0) {
+					let tempData = uni.$u.deepClone(res.body)
+					for (let i = 0; i < tempData.length; i++) {
+						let _status = "待审核"
+						switch (tempData[i].reviewStatus) {
+							case 2:
+								_status = "已通过"
+								break;
+							case 3:
+								_status = "未通过"
+								break;
+						}
+						tempData[i]._status = _status
 					}
-					tempData[i]._status = _status
+					console.log(tempData)
+					this.houseList = tempData
+				} else {
+					this.houseList = []
+					uni.$showMsg(res.message)
 				}
-				console.log(tempData)
-				this.houseList = tempData
+
 			},
 			goTo(URL) {
 				uni.navigateTo({

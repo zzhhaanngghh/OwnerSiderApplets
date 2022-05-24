@@ -5,14 +5,15 @@
 				<view>{{getValue()}}</view>
 			</view>
 		</picker>
-		<view class="form-card">
+		<view class="form-card" v-for="(user,index) in userList">
 			<view class="form-cell">
 				<text class="title">驻场人员名称：</text>
-				<text class="value">{{userName}}</text>
+				<text class="value">{{user.userName}}</text>
 			</view>
 			<view class="form-cell">
 				<text class="title">驻场人员手机号：</text>
-				<button class="btn value" style="color:darkgreen;" @click="callPhone()">{{phone}}</button>
+				<button class="btn value" style="color:darkgreen;"
+					@click="callPhone(user.phone)">{{user.phone}}</button>
 			</view>
 		</view>
 	</view>
@@ -20,7 +21,7 @@
 
 <script>
 	export default {
-		onLoad(e) {},
+		onLoad(e) {this.fetchProjectList()},
 		data() {
 			return {
 				notSelected: true,
@@ -36,7 +37,9 @@
 				project: '',
 				index: 0,
 				userName: "测试",
-				phone: "13333333330"
+				phone: "13333333330",
+				userList: []
+				
 			};
 		},
 		methods: {
@@ -54,7 +57,7 @@
 			async fetchProjectList() {
 				let form = {
 					estateType: 2,
-					roleId: this.roleId,
+					roleId: "2",
 					userId: uni.getStorageSync('userId')
 				}
 				const {
@@ -70,7 +73,6 @@
 						temp.push(_data)
 					}
 					this.columns = temp
-					this.estateId = temp[0].estateId
 				}
 			},
 			//获取项目列表
@@ -88,9 +90,8 @@
 					this.userName = data.body.userName
 				}
 			},
-			callPhone() {
-				let _phone = this.phone.slice(0, 3) + '-' + this.phone.slice(3, 7) + '-' + this.phone.slice(7, this.phone
-					.length)
+			callPhone(p) {
+				let _phone = p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7, p.length)
 				uni.showActionSheet({
 					itemList: [_phone, '呼叫'],
 					success: function(res) {

@@ -45,22 +45,23 @@
 			bottomTitle: String
 		},
 		beforeMount() {
+			console.log(this.topRadios)
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 			// this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 			// this.resetQuery()
 			console.log('beforeMount')
 			console.log(this.bottomRadios)
 		},
+		mounted() {
+			console.log('mounted')
+			console.log(this.topRadios)
+		},
 		watch: {
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
 				console.log(this.bottomRadios)
-				this.resetQuery()
+				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
 			},
-		},
-		updated() {
-			console.log(this.topRadiosClone)
-			console.log(this.bottomRadiosClone)
 		},
 		name: "right-popup-query",
 		data() {

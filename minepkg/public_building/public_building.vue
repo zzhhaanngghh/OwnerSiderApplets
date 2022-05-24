@@ -104,10 +104,14 @@
 	import _public from "@/common/public.js"
 	import _constant from "@/common/constant.js"
 	export default {
+		created() {
+			this.initProgress()
+			// this.initNode()
+		},
 		onLoad() {
 			this.roleId = uni.getStorageSync('roleId')
 			if (this.roleId == 1) {
-				this.title = '公芯建造'
+				this.title = '公建芯造'
 			} else {
 
 			}
@@ -209,7 +213,7 @@
 				console.log(this.timeRadios)
 				let para = {}
 				para.estateId = this.estateId
-				para.id = await _constant.getConstentPartId('公芯建造')
+				para.id = await _constant.getConstentPartId('公建芯造')
 				const data = await _public.getSelectNode(para)
 				if (data.length != 0) {
 					this.sortRadios = _utils.tranferNode(data);

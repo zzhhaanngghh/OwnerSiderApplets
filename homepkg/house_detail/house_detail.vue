@@ -95,7 +95,7 @@
 				</view>
 				<view class="base-info-item">
 					<view class="label">开发商</view>
-					<view class="content">{{floorName}}</view>
+					<view class="content">{{propertyName}}</view>
 				</view>
 			</view>
 			<!-- 建筑规划 -->
@@ -176,7 +176,8 @@
 				priceMin: 0,
 				priceMax: 0,
 				tags: '',
-				pixs: ''
+				pixs: '',
+				propertyName:''
 			};
 		},
 		onLoad(options) {
