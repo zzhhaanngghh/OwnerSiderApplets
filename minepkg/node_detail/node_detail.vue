@@ -24,7 +24,7 @@
 				<u-cell size="normal" title="现场情况" :border="false"></u-cell>
 				<view class="pixs">
 					<view v-for="(img,i) in progressData.pixs">
-						<image :src="getSrc(img)" class="pix"></image>
+						<image :src="getSrc(img)" class="pix" @tap="previewImage(i)"></image>
 					</view>
 				</view>
 			</u-cell-group>
@@ -43,6 +43,19 @@
 			};
 		},
 		methods: {
+			//预览轮播图
+			previewImage: function(index) {
+				let pixSrcs = []
+				for (let i = 0; i < this.progressData.pixs.length; i++) {
+					let element = this.getSrc(this.progressData.pixs[i])
+					pixSrcs.push(element)
+				}
+				//uniapp预览轮播图
+				uni.previewImage({
+					current: index, //预览图片的下标
+					urls: pixSrcs //预览图片的地址，必须要数组形式，如果不是数组形式就转换成数组形式就可以
+				})
+			},
 			getSrc(id) {
 				if ((typeof id) != undefined && id != '') {
 					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
@@ -84,7 +97,7 @@
 				font-size: 28rpx;
 				font-weight: bold;
 				color: #333333;
-				width: 300rpx;
+				width: 200rpx;
 				overflow: hidden;
 				/* #ifndef APP-NVUE */
 				white-space: nowrap;
@@ -118,12 +131,13 @@
 				display: flex;
 				flex-wrap: wrap;
 				margin-top: 20rpx;
-
+				flex-direction: row;
 				// justify-content: space-around;
 				.pix {
-					width: 140rpx;
-					height: 140rpx;
-					margin: 0 20rpx 20rpx 0;
+				width: 200rpx;
+				height: 200rpx;
+				margin-right: 10rpx;
+				margin-bottom: 20rpx;
 				}
 			}
 

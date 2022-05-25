@@ -12,8 +12,8 @@
 		<view class="base-card">
 			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
 			<view class="pixs" >
-				<view v-for="(img,index) in progress.pixs">
-					<image :src="getSrc(img)" class="pix"></image>
+				<view v-for="(img,index) in progress.pixs" >
+					<image :src="getSrc(img)" class="pix" @tap="previewImage(index)"></image>
 				</view>
 				
 			</view>
@@ -48,6 +48,19 @@
 			};
 		},
 		methods: {
+			//预览轮播图
+			previewImage: function(index) {
+				let pixSrcs = []
+				for (let i = 0; i < this.progress.pixs.length; i++) {
+					let element = this.getSrc(this.progress.pixs[i])
+					pixSrcs.push(element)
+				}
+				//uniapp预览轮播图
+				uni.previewImage({
+					current: index, //预览图片的下标
+					urls: pixSrcs //预览图片的地址，必须要数组形式，如果不是数组形式就转换成数组形式就可以
+				})
+			},
 			getSrc(id) {
 				// let idArray = ids.split(',')
 				// let id = idArray[0]
@@ -131,7 +144,8 @@
 				.pix {
 					width: 200rpx;
 					height: 200rpx;
-					margin: 0 17rpx 20rpx 0;
+					margin-right: 10rpx;
+					margin-bottom: 20rpx;
 				}
 			}
 

@@ -3,11 +3,8 @@
 	<view class="flex-box">
 		<!-- 轮播图 -->
 		<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
-			<!-- <swiper-item>
-				<image src="https://s3.bmp.ovh/imgs/2022/03/527c7b7a09a18757.png" class="swiper-img"></image>
-			</swiper-item> -->
 			<swiper-item v-for="(src,index) in pixs" :key="index">
-				<image :src="getSrc(src)" class="swiper-img"></image>
+				<image :src="getSrc(src)" class="swiper-img" @tap="previewImage(index)"></image>
 			</swiper-item>
 		</swiper>
 		<!-- 房屋简介 -->
@@ -176,8 +173,8 @@
 				priceMin: 0,
 				priceMax: 0,
 				tags: '',
-				pixs: '',
-				propertyName:''
+				pixs: [],
+				propertyName: ''
 			};
 		},
 		onLoad(options) {
@@ -187,6 +184,19 @@
 			this.getHhouseType()
 		},
 		methods: {
+			//预览轮播图
+			previewImage: function(index) {
+				let pixSrcs = []
+				for (let i = 0; i < this.pixs.length; i++) {
+					let element = this.getSrc(this.pixs[i])
+					pixSrcs.push(element)
+				}
+				//uniapp预览轮播图
+				uni.previewImage({
+					current: index, //预览图片的下标
+					urls: pixSrcs //预览图片的地址，必须要数组形式，如果不是数组形式就转换成数组形式就可以
+				})
+			},
 			//转换楼盘数据
 			tranferData(ks) {
 				let item = JSON.parse(ks)
@@ -218,7 +228,7 @@
 				this.schoolAround = item.planing.schoolAround
 				this.surroundHospitals = item.planing.surroundHospitals
 				this.trafficAround = item.planing.trafficAround
-				
+
 				this.propertyName = item.propertyName
 				this.constructionArea = item.sellInfo.constructionArea
 				this.floorSpace = item.sellInfo.floorSpace
@@ -228,8 +238,11 @@
 				this.property = item.sellInfo.property
 				this.volume = item.sellInfo.volume
 			},
-			getSrc(_src) {
-				return uni.$http.baseURL + '/file/download?fileId=' + _src
+			getSrc(id) {
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
 			},
 			//转换额外信息
 			// tranferDataExtra(it) {
@@ -286,9 +299,8 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/estateManage/getBusinessRealEstateExtraInfo', {
 					estateId: this.floorId
 				})
-				let _t = JSON.parse(JSON.stringify(res.body))
 				if (res.status === 0) {
-					// this.tranferDataExtra(_t)
+					let _t = res.body
 					let _extra = _t.imgs.split(',')
 					if (_extra.length != 0) {
 						this.pixs = _extra
@@ -298,10 +310,7 @@
 					this.priceMax = _t.priceMax
 					this.priceMin = _t.priceMin
 				} else {
-					uni.showToast({
-						title: res.message,
-						icon: "error"
-					})
+					uni.$showMsg(res.message)
 				}
 			},
 			//实现轮播图预览效果

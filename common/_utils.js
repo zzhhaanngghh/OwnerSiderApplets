@@ -10,7 +10,7 @@ export default {
 		const now = new Date()
 		const back = new Date(now.setDate(now.getDate() - day))
 		let item = {
-			queryStartTime: uni.$u.timeFormat(back, 'yyyy-mm-dd hh:MM:ss'),
+			queryStartTime: uni.$u.timeFormat(back, 'yyyy-mm-dd') + " 00:00:00",
 			queryEndTime: uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss')
 		}
 		// console.log(item)
@@ -22,7 +22,7 @@ export default {
 		_array.push({
 			checked: true,
 			text: '今天',
-			time: this.backTime(1)
+			time: this.backTime(0)
 		})
 		_array.push({
 			checked: false,
