@@ -11,6 +11,11 @@
 		</view>
 		<view class="base-card">
 			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
+			<view v-if="progress.attributes.video != null && progress.attributes.video !='' ">
+				<text>视频</text>
+				<video :src="getSrc(progress.attributes.video )" controls
+					style="width: 600rpx; height: 300rpx;"></video>
+			</view>
 			<view class="pixs" >
 				<view v-for="(img,index) in progress.pixs" >
 					<image :src="getSrc(img)" class="pix" @tap="previewImage(index)"></image>
