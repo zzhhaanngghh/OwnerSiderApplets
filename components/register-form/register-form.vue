@@ -4,7 +4,7 @@
 		<view class="register-form-container">
 			<view class="avatar">
 				<u-upload @afterRead="afterRead" name="2" :maxCount="1" :previewFullImage="false">
-					<u-avatar :src="avator" size="204" class="avatorimg" mode="widthFix"></u-avatar>
+					<u-avatar :src="getSrc(avator)" size="204" class="avatorimg" mode="widthFix"></u-avatar>
 				</u-upload>
 				<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
 			</view>
@@ -38,18 +38,22 @@
 			return {
 				userName: '',
 				phone_num: uni.getStorageSync('phone'),
-				avator: '/static/avator_icons/avator-default.png'
+				avator: '',
 			};
 		},
 		methods: {
 			// 新增图片
 			async afterRead(event) {
 				// console.log(event)
-				const result = await this.uploadFilePromise(event.file.url)
-				const temp = JSON.parse(result)
-				console.log(temp.body.fileId)
-				store.dispatch('user/setAVATOR', temp.body.fileId)
-				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
+				const data = await this.uploadFilePromise(event.file.url)
+				let _data = JSON.parse(data)
+				if (_data.status == 0) {
+					store.dispatch('user/setAVATOR', _data.body.fileId)
+					this.avator = uni.$http.baseURL + '/file/download?fileId=' + _data.body.fileId
+				} else {
+					uni.$showMsg(_data.message)
+				}
+
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
@@ -61,9 +65,7 @@
 							'fileType': 1
 						},
 						success: (res) => {
-							setTimeout(() => {
-								resolve(res.data)
-							}, 1000)
+							resolve(res.data)
 						}
 					});
 				})

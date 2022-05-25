@@ -174,7 +174,8 @@
 				priceMax: 0,
 				tags: '',
 				pixs: [],
-				propertyName: ''
+				propertyName: '',
+				connectPhone: ""
 			};
 		},
 		onLoad(options) {
@@ -309,6 +310,7 @@
 					this.tags = _t.tags.replaceAll(",", '·')
 					this.priceMax = _t.priceMax
 					this.priceMin = _t.priceMin
+					this.connectPhone = _t.attributes.phone
 				} else {
 					uni.$showMsg(res.message)
 				}
@@ -317,11 +319,11 @@
 			// 设置轮播图
 			callPhone() {
 				uni.showActionSheet({
-					itemList: ['198-1234-5678', '呼叫'],
+					itemList: [this.connectPhone, '呼叫'],
 					success: function(res) {
 						if (res.tapIndex === 1) {
 							uni.makePhoneCall({
-								phoneNumber: '198-1234-5678'
+								phoneNumber: this.connectPhone
 							});
 							console.log(res);
 						}

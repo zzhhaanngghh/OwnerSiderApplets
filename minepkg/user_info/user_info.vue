@@ -6,7 +6,7 @@
 					<block slot="right-icon">
 						<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
 							class="uploadAvator">
-							<u-avatar :src="avator" class="avator" size="80"></u-avatar>
+							<u-avatar :src="avatorSrc" class="avator" size="80"></u-avatar>
 						</u-upload>
 					</block>
 				</u-cell>
@@ -33,7 +33,7 @@
 			this.init()
 		},
 		onShow() {
-			this.avator = uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator')
+			this.avator = uni.getStorageSync('avator')
 			this.userName = uni.getStorageSync('userName')
 		},
 		data() {
@@ -43,10 +43,31 @@
 				phone: uni.getStorageSync('phone'),
 				isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
 				userId: uni.getStorageSync('userId'),
-				avator: uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator'),
+				avator: uni.getStorageSync('avator'),
+				avatorSrc: '',
 			};
 		},
+		watch: {
+			avatorSrc: {
+				immediate: true,
+				handler(newVal) {
+					this.avatorSrc = newVal
+				}
+			}
+		},
 		methods: {
+			//返回图片地址
+			getSrc(ids) {
+				if (typeof ids == undefined || ids == null || ids == '') {
+					return
+				}
+				let idArray = ids.split(',')
+				let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
 			async confirm() {
 				const {
 					data
@@ -64,28 +85,37 @@
 
 			},
 			// 新增图片
-			async afterRead(event) {
+			afterRead(event) {
 				// console.log(event)
-				const result = await this.uploadFilePromise(event.file.url)
-				const temp = JSON.parse(result)
-				console.log(temp.body.fileId)
-				store.dispatch('user/setAVATOR', temp.body.fileId)
-				this.avator = uni.$http.baseURL + '/file/download?fileId=' + temp.body.fileId
-				this.updateInfo(temp.body.fileId)
-			},
-			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
-						url: 'https://note.zjut.club/file/upload', // 仅为示例，非真实的接口地址
-						filePath: url,
+						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
+						filePath: event.file.url,
 						name: 'file',
 						formData: {
 							'fileType': 1
 						},
 						success: (res) => {
-							setTimeout(() => {
-								resolve(res.data)
-							}, 1000)
+							console.log(res)
+							if (res.statusCode == 200) {
+								let {
+									data
+								} = res
+
+								let _data = JSON.parse(data)
+								console.log(_data)
+								if (_data.status == 0) {
+									uni.setStorageSync('avator', _data.body.fileId)
+									this.avator = _data.body.fileId
+									this.avatorSrc = this.getSrc(this.avator)
+									this.updateInfo(this.avator)
+								} else {
+									uni.$showMsg(_data.message)
+								}
+							} else {
+
+							}
+							// resolve(res.data)
 						}
 					});
 				})

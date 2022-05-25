@@ -7,18 +7,18 @@
 		<view v-if="currentSubsection === 0" class="house-info">
 			<view class="card">
 				<advanced-lable content="公司介绍"></advanced-lable>
-				<image src="https://s1.328888.xyz/2022/04/15/ilcuX.png" class="img"></image>
-				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+				<image :src="getSrcs(estateInfo.imgs)" class="img"></image>
+				<text>{{estateInfo.companyInfo}}</text>
 			</view>
 			<view class="card">
 				<advanced-lable content="楼盘信息"></advanced-lable>
-				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
-				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+				<image :src="getSrcs(estateInfo.imgs1)" class="img"></image>
+				<text>{{estateInfo.estateDes}}</text>
 			</view>
 			<view class="card">
 				<advanced-lable content="公司动态"></advanced-lable>
-				<image src="https://s1.328888.xyz/2022/04/15/ilw3C.png" class="img"></image>
-				<text>当建筑不断进化，建筑师亦需不断增强与建筑材料、建结构的了解与沟通，并将自己缜空、精益求精的思想灌于建筑本身。当这一系列复杂而又充满着智慧举措完成，建筑师往往需要一个能充分领悟自己建筑思想、感悟构企图，同时具有高超的视觉表现能力的合作伙。</text>
+				<image :src="getSrcs(estateInfo.imgs2)" class="img"></image>
+				<text>{{estateInfo.newsDes}}</text>
 			</view>
 
 
@@ -32,7 +32,6 @@
 					</swiper-item>
 				</swiper>
 			</view>
-
 			<view class="card">
 				<text>{{info}}</text>
 			</view>
@@ -62,12 +61,29 @@
 				developerId: '',
 				projectName: '',
 				pixs: [],
-				form: ''
+				estateInfo: {},
+				info:""
 			};
 		},
 		methods: {
-			getSrc(_src) {
-				return uni.$http.baseURL + '/file/download?fileId=' + _src
+			getSrcs(ids) {
+				if (typeof ids == undefined || ids == null || ids == '') {
+					return
+				}
+				let idArray = ids
+				let id = idArray[0]
+				if ((typeof id) != undefined && id != '') {
+					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+					return _src
+				}
+			},
+			getSrc(id) {
+				if (typeof id == undefined || id == null || id == '') {
+					return
+				}
+				let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+				return _src
+
 			},
 			async init() {
 				//TODO : 获取地产信心和项目信息
@@ -78,8 +94,7 @@
 				})
 				if (data.status === 0) {
 					let result = data.body
-					this.form = JSON.parse(result.companyDes)
-
+					this.estateInfo = JSON.parse(result.companyDes)
 				} else {
 					uni.showToast({
 						title: data.message,
@@ -111,12 +126,9 @@
 					if (_extra.length != 0) {
 						this.pixs = _extra
 					}
-					this.info = _t.attributes
+					this.info = _t.attributes.desc
 				} else {
-					uni.showToast({
-						title: res.message,
-						icon: "error"
-					})
+					uni.$showMsg(res.message)
 				}
 			},
 		}
@@ -139,7 +151,7 @@
 			.card {
 				display: flex;
 				flex-direction: column;
-
+				margin-bottom: 20rpx;
 				.img {
 					margin: 20rpx 0 20rpx 0;
 					width: 690rpx;
