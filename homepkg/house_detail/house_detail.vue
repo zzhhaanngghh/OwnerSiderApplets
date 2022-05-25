@@ -367,6 +367,7 @@
 		background: #FFFFFF;
 		display: flex;
 		flex-direction: column;
+		padding-top: 20rpx;
 
 		.top-title {
 			display: flex;

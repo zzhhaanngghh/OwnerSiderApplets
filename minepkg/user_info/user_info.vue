@@ -4,9 +4,9 @@
 			<u-cell-group>
 				<u-cell title="头像" :rightIconStyle="iconStyle" size="large">
 					<block slot="right-icon">
-						<u-upload @afterRead="afterRead" name="1" :maxCount="1" :previewFullImage="false"
-							class="uploadAvator">
-							<u-avatar :src="avatorSrc" class="avator" size="80"></u-avatar>
+						<u-upload @afterRead="afterRead" :multiple="true" name="2" @delete="deletePic"
+							:fileList="fileList" :maxCount="1" :previewFullImage="false">
+							<image :src="defaultAvator" mode="widthFix" style="width: 80rpx;height: 80rpx;"></image>
 						</u-upload>
 					</block>
 				</u-cell>
@@ -30,10 +30,17 @@
 	import store from '@/store/store.js'
 	export default {
 		onLoad() {
-			this.init()
+			//初始化个人信息
+			this.phone = uni.getStorageSync('phone')
+			this.avator = uni.getStorageSync('avator')
+			this.userId = uni.getStorageSync('userId')
+			if (this.avator != null && this.avator != '') {
+				this.defaultAvator = this.getSrc(this.avator)
+			}
 		},
 		onShow() {
 			this.avator = uni.getStorageSync('avator')
+			this.defaultAvator = this.getSrc(this.avator)
 			this.userName = uni.getStorageSync('userName')
 		},
 		data() {
@@ -45,15 +52,10 @@
 				userId: uni.getStorageSync('userId'),
 				avator: uni.getStorageSync('avator'),
 				avatorSrc: '',
+				defaultAvator: '/static/avator_icons/avator-default.png',
+				avatorId: '',
+				fileList: []
 			};
-		},
-		watch: {
-			avatorSrc: {
-				immediate: true,
-				handler(newVal) {
-					this.avatorSrc = newVal
-				}
-			}
 		},
 		methods: {
 			//返回图片地址
@@ -84,38 +86,49 @@
 				}
 
 			},
+			deletePic(event) {
+				this.fileList.splice(event.index, 1)
+			},
 			// 新增图片
-			afterRead(event) {
-				// console.log(event)
+			async afterRead(event) {
+				// 当设置 mutiple 为 true 时, file 为数组格式，否则为对象格式
+				console.log(event)
+				let lists = [].concat(event.file)
+				let fileListLen = this.fileList.length
+				lists.map((item) => {
+					// this.fileList.push({
+					// 	...item,
+					// 	status: 'success',
+					// 	message: ''
+					// })
+				})
+				for (let i = 0; i < lists.length; i++) {
+					const result = await this.uploadFilePromise(lists[i].url)
+					const temp = JSON.parse(result)
+					this.avatorId = temp.body.fileId
+					this.updateInfo(this.avatorId)
+					// let item = this.fileList[fileListLen]
+					// this.fileList.splice(fileListLen, 1, Object.assign(item, {
+					// 	status: 'success',
+					// 	message: '',
+					// 	urlId: temp.body.fileId
+					// }))
+					// fileListLen++
+				}
+				console.log(this.fileList)
+			},
+			// 新增图片
+			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
 						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
-						filePath: event.file.url,
+						filePath: url,
 						name: 'file',
 						formData: {
 							'fileType': 1
 						},
 						success: (res) => {
-							console.log(res)
-							if (res.statusCode == 200) {
-								let {
-									data
-								} = res
-
-								let _data = JSON.parse(data)
-								console.log(_data)
-								if (_data.status == 0) {
-									uni.setStorageSync('avator', _data.body.fileId)
-									this.avator = _data.body.fileId
-									this.avatorSrc = this.getSrc(this.avator)
-									this.updateInfo(this.avator)
-								} else {
-									uni.$showMsg(_data.message)
-								}
-							} else {
-
-							}
-							// resolve(res.data)
+							resolve(res.data)
 						}
 					});
 				})
@@ -132,12 +145,13 @@
 				const {
 					data: res
 				} = await uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
-			},
-			init() {
-				//初始化个人信息
-				this.phone = uni.getStorageSync('phone')
-				this.avator = uni.getStorageSync('avator')
-				this.userId = uni.getStorageSync('userId')
+				if (res.status == 0) {
+					uni.$showMsg('头像更新成功')
+					this.defaultAvator = this.getSrc(this.avatorId)
+					this.setStorageSync('avator', this.avatorId)
+				} else {
+					uni.$showMsg(res.message)
+				}
 			},
 			goto(url) {
 				uni.navigateTo({

@@ -1,8 +1,9 @@
 <template>
 	<view class="register-form-container">
 		<view class="avatar">
-			<u-upload @afterRead="afterRead" name="2" :maxCount="1" :previewFullImage="false">
-				<u-avatar :src="avatorSrc" size="204" class="avatorimg" mode="widthFix"></u-avatar>
+			<u-upload @afterRead="afterRead" :multiple="true" name="2" @delete="deletePic" :fileList="fileList"
+				:maxCount="1" :previewFullImage="false" width="204" height="204">
+				<image :src="defaultAvator" mode="widthFix" style="width: 204rpx;height: 204rpx;"></image>
 			</u-upload>
 			<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
 		</view>
@@ -22,69 +23,75 @@
 </template>
 
 <script>
+	import store from '@/store/store.js'
+
 	export default {
 		data() {
 			return {
 				userName: '',
 				phone_num: uni.getStorageSync('phone'),
-				avator: '',
-				avatorSrc: '',
-				
-			}
-		},
-		watch: {
-			avatorSrc: {
-				immediate: true,
-				handler(newVal) {
-					this.avatorSrc = newVal
-				}
+				defaultAvator: '/static/avator_icons/avator-default.png',
+				avatorId: '',
+				fileList: []
 			}
 		},
 		methods: {
+			// 删除图片
+			deletePic(event) {
+				this.fileList.splice(event.index, 1)
+			},
 			//返回图片地址
-			getSrc(ids) {
-				if (typeof ids == undefined || ids == null || ids == '') {
+			getSrc(id) {
+				if (typeof id == undefined || id == null || id == '') {
 					return
 				}
-				let idArray = ids.split(',')
-				let id = idArray[0]
-				if ((typeof id) != undefined && id != '') {
-					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
-					return _src
-				}
+				// let idArray = ids.split(',')
+				// let id = idArray[0]
+				// if ((typeof id) != undefined && id != '') {
+				let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+				return _src
+				// }
 			},
 			// 新增图片
-			afterRead(event) {
-				// console.log(event)
+			async afterRead(event) {
+				// 当设置 mutiple 为 true 时, file 为数组格式，否则为对象格式
+				console.log(event)
+				let lists = [].concat(event.file)
+				let fileListLen = this.fileList.length
+				lists.map((item) => {
+					this.fileList.push({
+						...item,
+						status: 'success',
+						message: ''
+					})
+				})
+				for (let i = 0; i < lists.length; i++) {
+					const result = await this.uploadFilePromise(lists[i].url)
+					const temp = JSON.parse(result)
+					this.avatorId = temp.body.fileId
+					let item = this.fileList[fileListLen]
+					this.fileList.splice(fileListLen, 1, Object.assign(item, {
+						status: 'success',
+						message: '',
+						urlId: temp.body.fileId
+					}))
+					fileListLen++
+				}
+				console.log(this.fileList)
+			},
+			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
 					let a = uni.uploadFile({
 						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
-						filePath: event.file.url,
+						filePath: url,
 						name: 'file',
 						formData: {
 							'fileType': 1
 						},
 						success: (res) => {
-							console.log(res)
-							if (res.statusCode == 200) {
-								let {
-									data
-								} = res
-
-								let _data = JSON.parse(data)
-								console.log(_data)
-								if (_data.status == 0) {
-									uni.setStorageSync('avator', _data.body.fileId)
-									this.avator = _data.body.fileId
-									this.avatorSrc = this.getSrc(this.avator)
-									
-								} else {
-									uni.$showMsg(_data.message)
-								}
-							} else {
-
-							}
-							// resolve(res.data)
+							setTimeout(() => {
+								resolve(res.data)
+							}, 1000)
 						}
 					});
 				})
@@ -92,7 +99,7 @@
 			formSubmit() {
 				const formData = {}
 				formData.userName = this.userName
-				formData.headerUrl = uni.getStorageSync('avator')
+				formData.headerUrl = this.avatorId
 				formData.phone = this.phone_num
 				formData.password = ''
 				formData.wxId = uni.getStorageSync('openId')
@@ -157,6 +164,10 @@
 		display: flex;
 		justify-content: flex-end;
 		align-items: flex-end;
+
+		/deep/ .u-upload__wrap__preview__image {
+			border-radius: 50%;
+		}
 
 		.avatorimg {
 			width: 204rpx;

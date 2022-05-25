@@ -276,11 +276,11 @@
 					this.title = temp[0].title
 					this.estateId = temp[0].estateId
 					if (data.body.length != 0) {
-						if (this.currentSubsection == 0) {
-							this.initProgress()
-						} else {
-							this.initNode()
-						}
+						// if (this.currentSubsection == 0) {
+						this.initProgress()
+						// } else {
+						this.initNode()
+						// }
 					}
 				} else {
 					uni.$showMsg(data.message)

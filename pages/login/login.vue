@@ -54,7 +54,7 @@
 					uni.setStorageSync('phone', res.body)
 					// this.getUserInfo()
 					this.isShowForm = true
-					
+
 				} else {
 					uni.$showMsg(res.message)
 				}
@@ -116,7 +116,7 @@
 				})
 				if (res2.status === 0) {
 					// this.goto('/homepkg/login_form/login_form')
-					
+
 					if (res2.body.exist) {
 						if (this.checkout) {
 							this.goto('/homepkg/login_form/login_form')
@@ -144,7 +144,7 @@
 				_push_form.phone = uni.getStorageSync('phone')
 				_push_form.password = ''
 				_push_form.userType = '1'
-				_push_form.wxId=uni.getStorageSync('openId')
+				_push_form.wxId = uni.getStorageSync('openId')
 				const {
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', _push_form)

@@ -5,19 +5,19 @@
 		<form @submit="formSubmit" @reset="formReset" class="change-pwd">
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
-				<input class="form-input" name="password" :type="passwordType0" placeholder="请输入密码" />
+				<input class="form-input" name="password" :password="showPwd0" placeholder="请输入密码" />
 				<image v-show="showPwd0" src="/static/hidden-eye.png" @click.stop="showKey(0)" class="eye"></image>
 				<image v-show="!showPwd0" src="/static/show-eye.png" @click.stop="showKey(0)" class="eye"></image>
 			</view>
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
-				<input class="form-input" name="newPassword" :type="passwordType1" placeholder="请输入新密码" />
+				<input class="form-input" name="newPassword" :password="showPwd1" placeholder="请输入新密码" />
 				<image v-if="showPwd1" src="/static/hidden-eye.png" @click.stop="showKey(1)" class="eye"></image>
 				<image v-if="!showPwd1" src="/static/show-eye.png" @click.stop="showKey(1)" class="eye"></image>
 			</view>
 			<view class="form-item">
 				<image src="/static/login_form_icons/pwd.png" class="icon"></image>
-				<input class="form-input" name="rePassword" :type="passwordType2" placeholder="请输入确认密码" />
+				<input class="form-input" name="rePassword" :password="showPwd2" placeholder="请输入确认密码" />
 				<image v-if="showPwd2" src="/static/hidden-eye.png" @click.stop="showKey(2)" class="eye"></image>
 				<image v-if="!showPwd2" src="/static/show-eye.png" @click.stop="showKey(2)" class="eye"></image>
 			</view>
@@ -34,9 +34,6 @@
 				showPwd0: true,
 				showPwd1: true,
 				showPwd2: true,
-				passwordType0: "password",
-				passwordType1: "password",
-				passwordType2: "password",
 			};
 		},
 		methods: {
@@ -45,15 +42,12 @@
 				switch (index) {
 					case 0:
 						this.showPwd0 = !this.showPwd0
-						this.passwordType0 = this.showPwd0 ? 'password' : 'text'
 						break;
 					case 1:
 						this.showPwd1 = !this.showPwd1
-						this.passwordType1 = this.showPwd1 ? 'password' : 'text'
 						break;
 					case 2:
 						this.showPwd2 = !this.showPwd2
-						this.passwordType2 = this.showPwd2 ? 'password' : 'text'
 						break;
 				}
 
@@ -164,6 +158,11 @@
 		// display: inline-flexbox;
 		flex-direction: column;
 		position: relative;
+		width: 560rpx;
+		background-color: #ba000a;
+		background: #f4f4f4;
+		box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+		border-radius: 44rpx;
 
 		.icon {
 			position: absolute;
@@ -173,22 +172,20 @@
 			margin-left: 30rpx;
 		}
 
-		
+
 
 		margin-top: 44rpx;
 		// padding-left: 50rpx;
 		// padding-right: 50rpx;
 
 		.form-input {
-			padding-left: 60rpx;
+			margin-left: 60rpx;
+			border: none;
 			margin-bottom: 40rpx;
-			width: 500rpx;
-			border: 1rpx solid transparent;
+			width: 400rpx;
+			// border: 1rpx solid transparent;
 			line-height: 88rpx;
 			height: 88rpx;
-			background: #f4f4f4;
-			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
-			border-radius: 44rpx;
 		}
 
 		.form-btn {
@@ -201,12 +198,12 @@
 			border-radius: 44rpx;
 		}
 	}
+
 	.eye {
 		position: absolute;
 		width: 41rpx;
 		height: 28rpx;
 		top: 30rpx;
 		right: 40rpx;
-		z-index: 999;
 	}
 </style>
