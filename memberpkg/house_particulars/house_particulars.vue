@@ -167,4 +167,8 @@
 
 		}
 	}
+	.swiper-img {
+		width: 690rpx;
+		height: 340rpx;
+	}
 </style>
