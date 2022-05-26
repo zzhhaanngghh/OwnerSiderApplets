@@ -7,10 +7,32 @@
 		</u-steps>
 		<view class="content">
 			<view v-show="current === 0">
-				<register-form @sumbit="submit" :btn_title="btn_title" @nextpage="nextPage"></register-form>
+				<!-- <register-form @sumbit="submit" :btn_title="btn_title" @nextpage="nextPage"></register-form> -->
+				<view class="register-form-container">
+					<view class="avatar">
+						<u-upload @afterRead="afterRead" name="2" @delete="deletePic" :fileList="fileList" :maxCount="1"
+							:previewFullImage="false" width="204" height="204">
+							<image :src="defaultAvator" mode="widthFix"
+								style="width: 204rpx;height: 204rpx; border-radius: 50%;"></image>
+						</u-upload>
+						<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
+					</view>
+					<view class="form-item ">
+						<view class="title">姓名:</view>
+						<input class="form-input" name="userName" v-model="userName" placeholder="请输入真实姓名" />
+					</view>
+					<view class="form-item ">
+						<view class="title">手机号码:</view>
+						<button class="form-phone" open-type="getPhoneNumber"
+							@getphonenumber="decryptPhoneNumber">{{phone_num}}</button>
+					</view>
+					<view class="form-item">
+						<button class="form-btn" @click="formSubmit">下一页</button>
+					</view>
+				</view>
 			</view>
 			<view v-show="current === 1">
-				<bind-house-form @click="submitHousingInformation"></bind-house-form>
+				<bind-house-form @click="()=>current=2"></bind-house-form>
 			</view>
 			<view v-show="current === 2">
 				<button @click="intoHome" class="house-btn-sumbit intohome">完成</button>
@@ -24,15 +46,96 @@
 		data() {
 			return {
 				current: 0,
-				btn_title: "下一页"
+				userName: '',
+				phone_num: uni.getStorageSync('phone'),
+				defaultAvator: '/static/avator_icons/avator-default.png',
+				avatorId: '',
+				fileList: []
 			};
 		},
 		methods: {
-			submitHousingInformation() {
-				this.current = 2
+			deletePic(event) {
+				this.fileList.splice(event.index, 1)
 			},
-			async nextPage() {
-				let logininfo = JSON.parse(uni.getStorageSync('userRegiser'))
+			//返回图片地址
+			getSrc(id) {
+				if (typeof id == undefined || id == null || id == '') {
+					return
+				}
+				let _src = uni.$http.baseURL + '/file/download?fileId=' + id
+				return _src
+			},
+			// 新增图片
+			async afterRead(event) {
+				const result = await this.uploadFilePromise(event.file.url)
+				const temp = JSON.parse(result)
+				this.avatorId = temp.body.fileId
+				this.defaultAvator = this.getSrc(this.avatorId)
+			},
+			uploadFilePromise(url) {
+				return new Promise((resolve, reject) => {
+					let a = uni.uploadFile({
+						url: uni.$http.baseURL + '/file/upload', // 仅为示例，非真实的接口地址
+						filePath: url,
+						name: 'file',
+						formData: {
+							'fileType': 1
+						},
+						success: (res) => {
+							resolve(res.data)
+						}
+					});
+				})
+			},
+			formSubmit() {
+				const formData = {}
+				formData.userName = this.userName
+				formData.headerUrl = this.avatorId
+				formData.phone = this.phone_num
+				formData.password = ''
+				formData.wxId = uni.getStorageSync('openId')
+				formData.roleId = '1'
+				if (this.userName == '') {
+					uni.showToast({
+						title: "姓名不能为空",
+						icon: "error"
+					})
+					return false
+				} else if (this.phone_num == '请授权手机号') {
+					uni.showToast({
+						title: "请授权手机号",
+						icon: "error"
+					})
+					return false
+				} else {
+					this.pushData(formData)
+				}
+
+			},
+			async pushData(form) {
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
+				if (res.status === 0) {
+					this.autoLogin(res.body)
+				} else {
+					uni.$showMsg(res.message)
+				}
+			},
+			async decryptPhoneNumber(e) {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
+					code: e.detail.code
+				})
+				if (res.status === 0) {
+					if (res.body) this.phone_num = res.body
+				} else {
+					uni.$showMsg(res.message)
+				}
+			},
+			async autoLogin(resObject) {
+				let logininfo = resObject
 				let _push_form = {}
 				_push_form.phone = logininfo.phone
 				_push_form.wxId = logininfo.wxId
@@ -91,5 +194,74 @@
 	.intohome {
 		margin-top: 860rpx;
 		color: #FFFFFF;
+	}
+
+	.register-form-container {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.avatar {
+		margin-left: 273rpx;
+		margin-right: 273rpx;
+		margin-top: 150rpx;
+		display: flex;
+		justify-content: flex-end;
+		align-items: flex-end;
+
+		// /deep/ .u-upload__wrap__preview__image {
+		// 	border-radius: 50%;
+		// }
+		.slot-icon {
+			height: 50rpx;
+			width: 50rpx;
+			margin-right: 7rpx;
+			margin-bottom: 22rpx;
+			position: absolute;
+		}
+	}
+
+	.form-item {
+		margin-top: 40rpx;
+		padding-left: 95rpx;
+		padding-right: 95rpx;
+		color: #999999;
+
+		.title {
+			font-size: 28rpx;
+			font-weight: bold;
+			color: #333333;
+			margin-bottom: 30rpx;
+		}
+
+		.form-phone,
+		.form-input {
+			padding-left: 60rpx;
+			line-height: 88rpx;
+			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+			border-radius: 44rpx;
+			border-color: transparent;
+			font-size: 28rpx;
+			color: #999999;
+		}
+
+		.form-input {
+			background: #FFFFFF;
+			height: 88rpx;
+		}
+
+		.form-btn {
+			color: #FFFFFF;
+			height: 88rpx;
+			margin-top: 100rpx;
+			background: linear-gradient(90deg, #E62129 0%, #BA000A 100%);
+			box-shadow: 0rpx 5rpx 15rpx 0rpx rgba(0, 0, 0, 0.05);
+			border-radius: 44rpx;
+		}
+
+		.form-phone {
+			display: inline-flexbox;
+			text-align: left;
+		}
 	}
 </style>

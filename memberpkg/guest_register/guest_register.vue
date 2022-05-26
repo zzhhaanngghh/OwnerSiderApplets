@@ -1,9 +1,9 @@
 <template>
 	<view class="register-form-container">
 		<view class="avatar">
-			<u-upload @afterRead="afterRead" :multiple="true" name="2" @delete="deletePic" :fileList="fileList"
+			<u-upload @afterRead="afterRead" name="2" @delete="deletePic" :fileList="fileList"
 				:maxCount="1" :previewFullImage="false" width="204" height="204">
-				<image :src="defaultAvator" mode="widthFix" style="width: 204rpx;height: 204rpx;"></image>
+				<image :src="defaultAvator" mode="widthFix" style="width: 204rpx;height: 204rpx; border-radius: 50%;"></image>
 			</u-upload>
 			<image src="/static/avator_icons/pix-small.png" class="slot-icon"></image>
 		</view>
@@ -23,8 +23,6 @@
 </template>
 
 <script>
-	import store from '@/store/store.js'
-
 	export default {
 		data() {
 			return {
@@ -45,39 +43,15 @@
 				if (typeof id == undefined || id == null || id == '') {
 					return
 				}
-				// let idArray = ids.split(',')
-				// let id = idArray[0]
-				// if ((typeof id) != undefined && id != '') {
 				let _src = uni.$http.baseURL + '/file/download?fileId=' + id
 				return _src
-				// }
 			},
 			// 新增图片
 			async afterRead(event) {
-				// 当设置 mutiple 为 true 时, file 为数组格式，否则为对象格式
-				console.log(event)
-				let lists = [].concat(event.file)
-				let fileListLen = this.fileList.length
-				lists.map((item) => {
-					this.fileList.push({
-						...item,
-						status: 'success',
-						message: ''
-					})
-				})
-				for (let i = 0; i < lists.length; i++) {
-					const result = await this.uploadFilePromise(lists[i].url)
-					const temp = JSON.parse(result)
-					this.avatorId = temp.body.fileId
-					let item = this.fileList[fileListLen]
-					this.fileList.splice(fileListLen, 1, Object.assign(item, {
-						status: 'success',
-						message: '',
-						urlId: temp.body.fileId
-					}))
-					fileListLen++
-				}
-				console.log(this.fileList)
+				const result = await this.uploadFilePromise(event.file.url)
+				const temp = JSON.parse(result)
+				this.avatorId = temp.body.fileId
+				this.defaultAvator = this.getSrc(this.avatorId)
 			},
 			uploadFilePromise(url) {
 				return new Promise((resolve, reject) => {
@@ -119,8 +93,6 @@
 				} else {
 					this.pushData(formData)
 				}
-
-
 			},
 			async pushData(form) {
 				const {

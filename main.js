@@ -20,6 +20,7 @@ uni.$u.setConfig({
 })
 uni.$http = $http
 //请求的根路径
+// $http.baseURL = 'https://app.aixinfang.vip'
 $http.baseURL = 'https://note.zjut.club'
 // 请求开始之前做一些事情
 uni.$http.beforeRequest = function(options) {
