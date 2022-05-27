@@ -2,33 +2,28 @@
 	<view class="container">
 		<view class="info-box">
 			<advanced-lable content="产品使命"></advanced-lable>
-			<!-- <text class="content">成就客户，为自己创造价值。促使我们的客户实现品牌的价值和提升品牌的影响力。</text>
-			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image> -->
-			<u-parse :content="intro.productMission"></u-parse>
+			<text class="content">{{getContent(intro.productMission)}}</text>
+			<image :src="getSrc(intro.productMission)" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的愿景"></advanced-lable>
-			<!-- <text class="content">打造成为地区最有影响力的房产机构，用真诚服务客户，用品质成就自己。</text>
-			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image> -->
-			<u-parse :content="intro.vision"></u-parse>
+			<text class="content">{{getContent(intro.vision)}}</text>
+			<image :src="getSrc(intro.vision)" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的价值观"></advanced-lable>
-			<!-- <text class="content">和谐同事、尊重他人、有一个感恩的心，诚信为先，服务至全。</text>
-			<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png" class="image"></image> -->
-			<u-parse :content="intro.values"></u-parse>
+			<text class="content">{{getContent(intro.values)}}</text>
+			<image :src="getSrc(intro.values)" class="image"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="愿望池"></advanced-lable>
-			<text class="content">能够成为中国房地产行业领跑者</text>
-			<image src="https://s1.328888.xyz/2022/04/15/ilQwg.png" class="image" @click="intoWishPool()">
-			</image>
+			<text class="content">{{getContent(intro.wish)}}</text>
+			<image :src="getSrc(intro.wish)" class="image" @click="intoWishPool()"></image>
 		</view>
 		<view class="info-box">
 			<advanced-lable content="招募令"></advanced-lable>
-			<text class="content">愿景背景下，肩负的责任、追求的内容、努力的意义。</text>
-			<image src="https://s1.328888.xyz/2022/04/15/ilu2t.png" class="image" @click="intoWanted()">
-			</image>
+			<text class="content">{{getContent(intro.want)}}</text>
+			<image :src="getSrc(intro.want)" class="image" @click="intoWanted()"></image>
 		</view>
 	</view>
 </template>
@@ -37,18 +32,39 @@
 	export default {
 		data() {
 			return {
-				intro:{}
+				intro: {}
 			};
 		},
 		onReady() {
 			this.getData()
 		},
 		methods: {
+			getSrc(value) {
+				if (value != null && value != '') {
+					let _temp = JSON.parse(value)
+					if (_temp.pixId) {
+						let _src = uni.$http.baseURL + '/file/download?fileId=' + _temp.pixId
+						return _src
+					}
+				}
+				return null
+			},
+			getContent(value) {
+				if (value != null && value != '') {
+					let _temp = JSON.parse(value)
+					return _temp.text
+				}
+				return null
+			},
 			async getData() {
 				const {
 					data
 				} = await uni.$http.get(uni.$http.baseURL + '/baseInfo/get')
-				this.intro=data.body
+				if (data.status == 0) {
+					this.intro = data.body
+				} else {
+					uni.$showMsg(data.message)
+				}
 			},
 			goto(URL) {
 				uni.navigateTo({

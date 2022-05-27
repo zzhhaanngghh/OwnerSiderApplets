@@ -96,24 +96,24 @@
 				let lists = [].concat(event.file)
 				let fileListLen = this.fileList.length
 				lists.map((item) => {
-					// this.fileList.push({
-					// 	...item,
-					// 	status: 'success',
-					// 	message: ''
-					// })
+					this.fileList.push({
+						...item,
+						status: 'success',
+						message: ''
+					})
 				})
 				for (let i = 0; i < lists.length; i++) {
 					const result = await this.uploadFilePromise(lists[i].url)
 					const temp = JSON.parse(result)
 					this.avatorId = temp.body.fileId
 					this.updateInfo(this.avatorId)
-					// let item = this.fileList[fileListLen]
-					// this.fileList.splice(fileListLen, 1, Object.assign(item, {
-					// 	status: 'success',
-					// 	message: '',
-					// 	urlId: temp.body.fileId
-					// }))
-					// fileListLen++
+					let item = this.fileList[fileListLen]
+					this.fileList.splice(fileListLen, 1, Object.assign(item, {
+						status: 'success',
+						message: '',
+						urlId: temp.body.fileId
+					}))
+					fileListLen++
 				}
 				console.log(this.fileList)
 			},
@@ -147,7 +147,7 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/user/updateUserInfo', info)
 				if (res.status == 0) {
 					uni.$showMsg('头像更新成功')
-					this.defaultAvator = this.getSrc(this.avatorId)
+					// this.defaultAvator = this.getSrc(this.avatorId)
 					this.setStorageSync('avator', this.avatorId)
 				} else {
 					uni.$showMsg(res.message)

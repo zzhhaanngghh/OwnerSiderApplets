@@ -120,9 +120,9 @@
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
 		},
-		onShow() {
-			this.getColumns()
-		},
+		// onShow() {
+		// 	this.getColumns()
+		// },
 		data() {
 			return {
 				showPicker: false,

@@ -5,7 +5,7 @@
 		<swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" circular="true">
 			<swiper-item>
 				<navigator class="swiper-item" url="/homepkg/introduction/introduction">
-					<image src="https://s3.bmp.ovh/imgs/2022/03/898428a85222d5ab.png"></image>
+					<image :src="firstAdSrc"></image>
 				</navigator>
 			</swiper-item>
 			<swiper-item v-for="(item,i) in adList" :key="i">
@@ -64,7 +64,8 @@
 					"pageNum": 1,
 					"pageSize": 10,
 					"queryBean": {}
-				}
+				},
+				firstAdSrc: ''
 			};
 		},
 		onReady() {
@@ -78,7 +79,7 @@
 		},
 		methods: {
 			getSrc(id) {
-				if ((typeof id) != undefined && id != '') {
+				if ((typeof id) != undefined && id != null && id != '') {
 					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
 					return _src
 				}
@@ -121,7 +122,7 @@
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
 					uni.setStorageSync('roleId', res.body.roleId)
-					uni.setStorageSync('password',res.body.password)
+					uni.setStorageSync('password', res.body.password)
 					console.log("获取用户信息成功")
 				} else {
 					uni.showToast({
@@ -150,9 +151,23 @@
 				this.fetchRealTimeInfo(() => uni.stopPullDownRefresh())
 			},
 			init() {
+				this.fetchFirstAd()
 				this.fetchRealTimeInfo()
 				// this.fetchData(this.pageQuery)
 				this.fetchAD()
+			},
+			async fetchFirstAd() {
+				const {
+					data
+				} = await uni.$http.get(uni.$http.baseURL + '/baseInfo/get')
+				if (data.status == 0) {
+					let intro = data.body
+					let _temp = JSON.parse(intro.productMission)
+					this.firstAdSrc = this.getSrc(_temp.pixId)
+
+				} else {
+					uni.$showMsg(data.message)
+				}
 			},
 			//获取广告轮播图
 			async fetchAD() {
