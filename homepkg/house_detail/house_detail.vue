@@ -307,7 +307,12 @@
 						this.pixs = _extra
 					}
 					console.log(this.pixs)
-					this.tags = _t.tags.replaceAll(",", '·')
+					let _tags = []
+					for (let i = 0; i < _t.tagList.length; i++) {
+						_tags.push(_t.tagList[i].value)
+					}
+					let _string = _tags.toString()
+					this.tags = _string.replaceAll(",", '·')
 					this.priceMax = _t.priceMax
 					this.priceMin = _t.priceMin
 					this.connectPhone = _t.attributes.phone

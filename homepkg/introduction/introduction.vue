@@ -40,7 +40,7 @@
 		},
 		methods: {
 			getSrc(value) {
-				if (value != null && value != '') {
+				if (typeof value != undefined && value != null && value != '') {
 					let _temp = JSON.parse(value)
 					if (_temp.pixId) {
 						let _src = uni.$http.baseURL + '/file/download?fileId=' + _temp.pixId
@@ -50,7 +50,7 @@
 				return null
 			},
 			getContent(value) {
-				if (value != null && value != '') {
+				if (typeof value != undefined && value != null && value != '') {
 					let _temp = JSON.parse(value)
 					return _temp.text
 				}
@@ -62,6 +62,7 @@
 				} = await uni.$http.get(uni.$http.baseURL + '/baseInfo/get')
 				if (data.status == 0) {
 					this.intro = data.body
+					console.log(this.intro)
 				} else {
 					uni.$showMsg(data.message)
 				}
