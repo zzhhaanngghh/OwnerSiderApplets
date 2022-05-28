@@ -10,12 +10,12 @@
 				<text>{{info.title}}</text>
 			</view>
 			<view class="buttom">
-				<view class="l">
-					<text>{{info.publisherName}} * {{info.timeFrom}}</text>
-				</view>
-				<image src="/static/eye.png" class="eye"></image>
-				<view class="r">
-					<text>{{info.browseCount}}</text>
+				<!-- <view class="l" style="display: inline-flex;"> -->
+				<text>{{info.publisherName}} * {{info.timeFrom}}</text>
+				<!-- </view> -->
+				<view class="right">
+					<image src="/static/eye.png" class="eye"></image>
+					<text style="margin-left: 20rpx;">{{info.browseCount}}</text>
 				</view>
 			</view>
 		</view>
@@ -79,28 +79,28 @@
 			}
 
 			.buttom {
-				display: flex;
+				display: inline-flex;
 				flex-direction: row;
-				justify-content: space-around;
+				justify-content: space-between;
 				align-items: center;
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
 
-				.l {
-					text-align: left;
+				// .l {
+				// 	text-align: left;
+				// }
+				.right {
+					display: inline-flex;
+					align-items: center;
+					position: absolute;
+					right: 88rpx;
+					.eye {
+						width: 28rpx;
+						height: 16rpx;
+					}
 				}
 
-				.eye {
-					margin-left: 180rpx;
-					width: 28rpx;
-					height: 16rpx;
-				}
-
-				.r {
-					margin-left: 20rpx;
-
-				}
 			}
 		}
 	}
