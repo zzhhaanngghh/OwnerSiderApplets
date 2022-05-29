@@ -148,7 +148,7 @@
 				if (res.status == 0) {
 					uni.$showMsg('头像更新成功')
 					// this.defaultAvator = this.getSrc(this.avatorId)
-					this.setStorageSync('avator', this.avatorId)
+					this.setStorageSync('avator', url)
 				} else {
 					uni.$showMsg(res.message)
 				}

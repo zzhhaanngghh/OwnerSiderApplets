@@ -105,13 +105,6 @@
 	}, {
 		"root": "minepkg",
 		"pages": [{
-			"path": "customer_service/customer_service",
-			"style": {
-				"navigationBarTitleText": "客服小芯",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
 			"path": "progress_detail/progress_detail",
 			"style": {
 				"navigationBarTitleText": "进度详情",
@@ -172,6 +165,20 @@
 			"path": "follow/follow",
 			"style": {
 				"navigationBarTitleText": "关注公众号",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
+			"path": "mine_service/mine_service",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTextStyle": "white"
+			}
+
+		}, {
+			"path": "mine_service_submit/mine_service_submit",
+			"style": {
+				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false
 			}
 

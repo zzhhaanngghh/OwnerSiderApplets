@@ -77,12 +77,12 @@
 				})
 			},
 			goToProject(house) {
-				if (house._status == "待审核") {
+				if (house.reviewStatus == 1) {
 					this.showUToast = true
 					uni.$u.sleep(800).then(() => {
 						this.showUToast = false
 					})
-				} else if (house._status == "未通过") {
+				} else if (house.reviewStatus == 3) {
 					this.goTo('/memberpkg/rebind_house/rebind_house?house=' + encodeURIComponent(JSON.stringify(
 						house)))
 				} else {

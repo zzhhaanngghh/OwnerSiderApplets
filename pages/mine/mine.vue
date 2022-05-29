@@ -19,7 +19,7 @@
 				@click="goto('/minepkg/house_building/house_building?type=0')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
-				@click="goto('/minepkg/customer_service/customer_service')">
+				@click="goto('/minepkg/mine_service/mine_service')">
 			</u-cell>
 			<u-cell v-if="showPwd()" size="large" :iconStyle="iconStyle" title="修改密码" isLink
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
@@ -41,7 +41,7 @@
 		onLoad() {
 			this.checkLogin()
 		},
-		onReady() {
+		onReady() {			
 			//查询是否已经关注公众号
 		},
 		onShow() {
@@ -82,10 +82,28 @@
 					this.avatorSrc = ''
 				}
 			},
-			getUserInfo() {
-				this.avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + uni.getStorageSync('avator')
-				this.userInfo.userName = uni.getStorageSync('userName')
-				this.userInfo.userId = uni.getStorageSync('userId')
+			//获取用户信息并存着
+			async getUserInfo() {
+				const {
+					data: res
+				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
+				if (res.status === 0) {
+					uni.setStorageSync('avator', res.body.headerUrl)
+					uni.setStorageSync('phone', res.body.phone)
+					uni.setStorageSync('userId', res.body.userId)
+					uni.setStorageSync('userName', res.body.userName)
+					uni.setStorageSync('roleId', res.body.roleId)
+					uni.setStorageSync('password', res.body.password)
+					this.avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + res.body.headerUrl
+					this.userInfo.userName = res.body.userName
+					this.userInfo.userId = res.body.userId
+					console.log("获取用户信息成功")
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: "error"
+					})
+				}
 			},
 			goto(url) {
 				if (uni.getStorageSync('roleId') == 0) {
