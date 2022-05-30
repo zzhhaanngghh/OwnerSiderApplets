@@ -182,7 +182,16 @@
 				"enablePullDownRefresh": false
 			}
 
-		}]
+		}    ,{
+                    "path" : "customer_service/customer_service",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "客服小芯",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
+            ]
 	}, {
 		"root": "memberpkg",
 		"pages": [{

@@ -7,17 +7,17 @@
 		<view v-if="currentSubsection === 0" class="house-info">
 			<view class="card">
 				<advanced-lable content="公司介绍"></advanced-lable>
-				<image :src="getSrcs(estateInfo.imgs)" class="img"></image>
+				<image :src="getSrc(estateInfo.imgs)" class="img"></image>
 				<text>{{estateInfo.companyInfo}}</text>
 			</view>
 			<view class="card">
 				<advanced-lable content="楼盘信息"></advanced-lable>
-				<image :src="getSrcs(estateInfo.imgs1)" class="img"></image>
+				<image :src="getSrc(estateInfo.imgs1)" class="img"></image>
 				<text>{{estateInfo.estateDes}}</text>
 			</view>
 			<view class="card">
 				<advanced-lable content="公司动态"></advanced-lable>
-				<image :src="getSrcs(estateInfo.imgs2)" class="img"></image>
+				<image :src="getSrc(estateInfo.imgs2)" class="img"></image>
 				<text>{{estateInfo.newsDes}}</text>
 			</view>
 
@@ -66,17 +66,6 @@
 			};
 		},
 		methods: {
-			getSrcs(ids) {
-				if (typeof ids == undefined || ids == null || ids == '') {
-					return
-				}
-				let idArray = ids
-				let id = idArray[0]
-				if ((typeof id) != undefined && id != '') {
-					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
-					return _src
-				}
-			},
 			getSrc(id) {
 				if (typeof id == undefined || id == null || id == '') {
 					return

@@ -19,7 +19,7 @@
 				@click="goto('/minepkg/house_building/house_building?type=0')">
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
-				@click="goto('/minepkg/mine_service/mine_service')">
+				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
 			<u-cell v-if="showPwd()" size="large" :iconStyle="iconStyle" title="修改密码" isLink
 				icon="/static/mine_icons/pwd.png" @click="goto('/minepkg/change_password/change_password')">
