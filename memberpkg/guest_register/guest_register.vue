@@ -121,11 +121,28 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/user/registerUser', form)
 				if (res.status === 0) {
 					uni.setStorageSync('userRegiser', JSON.stringify(res.body))
+					this.autoLogin(res.body)
+				} else {
+					uni.$showMsg(res.message)
+				}
+			},
+			async autoLogin(resObject) {
+				let logininfo = resObject
+				let _push_form = {}
+				_push_form.phone = logininfo.phone
+				_push_form.wxId = logininfo.wxId
+				_push_form.password = ''
+				_push_form.userType = '1'
+				const {
+					data: res
+				} = await uni.$http.post(uni.$http.baseURL + '/user/login', _push_form)
+				if (res.status === 0) {
+					uni.setStorageSync('authCode', res.body.authCode)
 					uni.switchTab({
 						url: "/pages/home/home"
 					})
 				} else {
-					uni.$showMsg(res.message)
+					uni.$showMsg('自动登录失败！')
 				}
 			},
 			async decryptPhoneNumber(e) {

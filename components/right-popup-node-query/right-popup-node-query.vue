@@ -27,12 +27,13 @@
 				<view class="base-content">
 					<text>{{childName}}</text>
 					<view class="taglist-y">
-						<view class="tag" v-for="(item, index) in childern" :key="index">
-							<view :class="item.checked?'checked':'tag-item'" @click.stop="childernClick(item.text)">
-								<text>{{item.text}}</text>
-								<!-- <u-tooltip :text="item.text" overlay></u-tooltip> -->
+						<u-list height="300rpx" >
+							<view class="tag" v-for="(item, index) in childern" :key="index">
+								<view :class="item.checked?'checked':'tag-item'" @click.stop="childernClick(item.text)">
+									<text>{{item.text}}</text>
+								</view>
 							</view>
-						</view>
+						</u-list>
 					</view>
 				</view>
 				<view class="btns">

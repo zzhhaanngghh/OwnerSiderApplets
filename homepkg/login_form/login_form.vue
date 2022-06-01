@@ -107,11 +107,11 @@
 			async fecthData(form) {
 				// let form1 = {
 				// 	"userName": "汤",
-				// 	"userId": "woruugotglyvanfoqxtgsmppcrbhehobcvgaarqntvbwihaazostprkrfbcqzznh",
+				// 	"userId": "rprzmclhmgxksoozxhhbawnsggntpbukvavmswuuygxfslvponpohipxlchygmbc",
 				// 	"phone": "17261316469",
-				// 	"headerUrl": null,
+				// 	"headerUrl": "wqqoamngglgeqdecmpnsgugpmqlobssrhpcinitigtzgpxuphnhxslgogushegop",
 				// 	"wxId": "o1YML5a0U7j_CTQPNoFnOoJxIeoM",
-				// 	"password": "123456",
+				// 	"password": "394817",
 				// 	"userType": "2",
 				// 	"attributes": null
 				// }
