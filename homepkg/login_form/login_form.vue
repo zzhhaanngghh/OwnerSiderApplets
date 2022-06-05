@@ -106,12 +106,12 @@
 			},
 			async fecthData(form) {
 				// let form1 = {
-				// 	"userName": "汤",
-				// 	"userId": "rprzmclhmgxksoozxhhbawnsggntpbukvavmswuuygxfslvponpohipxlchygmbc",
-				// 	"phone": "17261316469",
-				// 	"headerUrl": "wqqoamngglgeqdecmpnsgugpmqlobssrhpcinitigtzgpxuphnhxslgogushegop",
-				// 	"wxId": "o1YML5a0U7j_CTQPNoFnOoJxIeoM",
-				// 	"password": "394817",
+				// 	"userName": "测试",
+				// 	"userId": "hprupwobgmschhlssitywenocpmhuzvmdsaozeeucbltmootgefslvdtaeopwzvw",
+				// 	"phone": "13926565709",
+				// 	"headerUrl": null,
+				// 	"wxId": "o1YML5VO930FurUrv9BHX2z8CrE8",
+				// 	"password": "265747",
 				// 	"userType": "2",
 				// 	"attributes": null
 				// }
