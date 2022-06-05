@@ -11,10 +11,9 @@
 		</view>
 		<view class="base-card">
 			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
-			<view v-if="progress.attributes.video != null && progress.attributes.video !='' ">
+			<view v-if="showVideo">
 				<text>视频</text>
-				<video :src="getSrc(progress.attributes.video )" controls
-					style="width: 600rpx; height: 300rpx;" autoplay="true"></video>
+				<video :src="getSrcVideo()" style="width: 600rpx; height: 300rpx;" autoplay="true"></video>
 			</view>
 			<view class="pixs" >
 				<view v-for="(img,index) in progress.pixs" >
@@ -41,9 +40,18 @@
 			let item = JSON.parse(decodeURIComponent(_data.item))
 			this.progress = item
 			this.progress.pixs = item.images.split(',')
+			if ((typeof item.attributes != undefined) && (typeof item.attributes.video != undefined)) {
+				this.videoId = item.attributes.video
+				this.showVideo = true
+			} else {
+				this.showVideo = false
+				this.videoId = ''
+			}
 		},
 		data() {
 			return {
+				showVideo: false,
+				videoId: '',
 				title: '',
 				time: uni.$u.timeFormat(new Date(), 'yyyy-mm-dd hh:MM'),
 				estateId: '',
@@ -53,6 +61,13 @@
 			};
 		},
 		methods: {
+			getSrcVideo() {
+				let id = this.videoId
+				if (id != '') {
+					let _src = uni.$http.baseURL + "/file/" + id + "/play.mp4"
+					return _src
+				}
+			},
 			//预览轮播图
 			previewImage: function(index) {
 				let pixSrcs = []
