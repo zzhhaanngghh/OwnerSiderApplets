@@ -18,6 +18,9 @@
 			<u-cell size="large" :iconStyle="iconStyle" title="房屋芯造" isLink icon="/static/mine_icons/house.png"
 				@click="goto('/minepkg/house_building/house_building?type=0')">
 			</u-cell>
+			<!-- <u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
+				@click="goto('/minepkg/mine_service/mine_service')">
+			</u-cell> -->
 			<u-cell size="large" :iconStyle="iconStyle" title="客服中心" isLink icon="/static/mine_icons/service.png"
 				@click="goto('/minepkg/customer_service/customer_service')">
 			</u-cell>
@@ -28,8 +31,9 @@
 		<view class="follow-me" v-if="showFollowCard">
 			<image src="/static/login_form_icons/logo.png" class="logo"></image>
 			<view class="content">
-				<text class="name">公众号名称：</text>
-				<text class="summary">公众号简介</text>
+				<text class="name">公众号名称：爱芯房</text>
+				<text
+					class="summary">公众号简介：。</text>
 			</view>
 			<button type="default" class="follow" @click="followWechat">关注</button>
 		</view>
@@ -41,7 +45,7 @@
 		onLoad() {
 			this.checkLogin()
 		},
-		onReady() {			
+		onReady() {
 			//查询是否已经关注公众号
 		},
 		onShow() {

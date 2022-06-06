@@ -191,6 +191,15 @@
                 }
                 
                 }
+                ,{
+                    "path" : "web_video/web_video",
+                    "style" :                                                                                    
+                {
+                    "navigationBarTitleText": "播放视频",
+                    "enablePullDownRefresh": false
+                }
+                
+                }
             ]
 	}, {
 		"root": "memberpkg",

@@ -2,18 +2,19 @@
 	<view class="container">
 		<view class="info-box">
 			<advanced-lable content="产品使命"></advanced-lable>
-			<text class="content">{{getContent(intro.productMission)}}</text>
 			<image :src="getSrc(intro.productMission)" class="image"></image>
+			<text class="content">{{getContent(intro.productMission)}}</text>
+			
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的愿景"></advanced-lable>
 			<text class="content">{{getContent(intro.vision)}}</text>
-			<image :src="getSrc(intro.vision)" class="image"></image>
+			<!-- <image :src="getSrc(intro.vision)" class="image"></image> -->
 		</view>
 		<view class="info-box">
 			<advanced-lable content="我们的价值观"></advanced-lable>
 			<text class="content">{{getContent(intro.values)}}</text>
-			<image :src="getSrc(intro.values)" class="image"></image>
+			<!-- <image :src="getSrc(intro.values)" class="image"></image> -->
 		</view>
 		<view class="info-box">
 			<advanced-lable content="愿望池"></advanced-lable>

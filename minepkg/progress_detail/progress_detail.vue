@@ -12,14 +12,16 @@
 		<view class="base-card">
 			<advanced-lable :content="progress.attributes.subproject" class="title"></advanced-lable>
 			<view v-if="showVideo">
-				<text>视频</text>
-				<video :src="getSrcVideo()" style="width: 600rpx; height: 300rpx;" autoplay="true"></video>
+				<!-- <video :src="getSrcVideo()" style="width: 600rpx; height: 300rpx;" autoplay="true"></video> -->
+				<view class="video-container" @click="gotoVideo()">
+					<text class="title">点击查看视频</text>
+				</view>
 			</view>
-			<view class="pixs" >
-				<view v-for="(img,index) in progress.pixs" >
+			<view class="pixs">
+				<view v-for="(img,index) in progress.pixs">
 					<image :src="getSrc(img)" class="pix" @tap="previewImage(index)"></image>
 				</view>
-				
+
 			</view>
 		</view>
 		<view class="base-card">
@@ -61,6 +63,15 @@
 			};
 		},
 		methods: {
+			gotoVideo() {
+				let id = this.videoId
+				if (id != '') {
+					let _src = uni.$http.baseURL + "/file/" + id + "/playHtml"
+					uni.navigateTo({
+						url: "/minepkg/web_video/web_video?src=" + _src
+					})
+				}
+			},
 			getSrcVideo() {
 				let id = this.videoId
 				if (id != '') {
@@ -86,7 +97,7 @@
 				// let id = idArray[0]
 				if ((typeof id) != undefined && id != '') {
 					let _src = uni.$http.baseURL + '/file/download?fileId=' + id
-					 // _src = uni.$http.baseURL + '/file/' + id + '/play.mp4'
+					// _src = uni.$http.baseURL + '/file/' + id + '/play.mp4'
 					// _src = 'https://img.cdn.aliyun.dcloud.net.cn/guide/uniapp/%E7%AC%AC1%E8%AE%B2%EF%BC%88uni-app%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D%EF%BC%89-%20DCloud%E5%AE%98%E6%96%B9%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B@20181126-lite.m4v'
 					return _src
 				}
@@ -190,6 +201,18 @@
 					}
 				}
 			}
+		}
+	}
+
+	.video-container {
+		width: 100%;
+		height: 300rpx;
+		display: flex;
+		justify-content: center;
+
+		.title {
+			line-height: 300rpx;
+			text-align: center;
 		}
 	}
 </style>
