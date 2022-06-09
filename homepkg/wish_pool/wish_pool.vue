@@ -31,11 +31,11 @@
 				<advanced-lable :content="dynamicLable" class="lable"></advanced-lable>
 				<checkbox-group class="checkout-group" @change='checkOther'>
 					<view class="checkbox">
-						<view v-for="(skill,skillId) in skillList" :key=skillId>
+						<block v-for="(skill,skillId) in skillList" :key=skillId>
 							<checkbox :value="skill.skillName" class="item" color="#f8003d">
-								<text>{{skill.skillName}}</text>
+								<text class="skill-name">{{skill.skillName}}</text>
 							</checkbox>
-						</view>
+						</block>
 						<checkbox value="其他" class="item" color="#f8003d">
 							<text>其他</text>
 						</checkbox>
@@ -224,28 +224,23 @@
 				border: 1rpx solid #EBEEF5;
 				padding: 20rpx;
 
+
 				.checkout-group {
-					.checkbox {
-						display: flex;
-						flex-direction: row;
-						flex-wrap: wrap;
-						
+					checkbox {
+						width: 50%;
+
 						text {
 							margin-left: 20rpx;
 							font-size: 28rpx;
 							color: #333333;
-							margin-right: 20rpx;
 						}
-						.item {
-							margin-top: 10rpx;
-							// width: 100%;
-						}
-
-						// width: 80%;
 					}
 
-					padding: 20rpx 30rpx;
+					padding:30rpx 20rpx;
 
+					.buttom {
+						margin-top: 30rpx;
+					}
 				}
 
 
@@ -270,5 +265,18 @@
 
 	.form-input {
 		text-align: right;
+	}
+
+	.skill-name {
+		width: 100rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
+		/* #ifdef APP-NVUE */
+		lines: 1;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 </style>

@@ -1,8 +1,9 @@
 <template>
 	<view class="container">
 		<view class="info-box">
-			<advanced-lable content="产品使命"></advanced-lable>
 			<image :src="getSrc(intro.productMission)" class="image"></image>
+			
+			<advanced-lable content="产品使命"></advanced-lable>
 			<text class="content">{{getContent(intro.productMission)}}</text>
 			
 		</view>

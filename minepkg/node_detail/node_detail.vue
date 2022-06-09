@@ -11,7 +11,8 @@
 		</view>
 		<view class="base-card">
 			<u-cell-group>
-				<u-cell size="normal" title="目标位置" :value="progressData.estateLocation">
+				<u-cell size="normal" title="目标位置" :value="progressData.estateLocation"
+					v-if="progressData.estateLocation != null">
 				</u-cell>
 				<u-cell size="normal" title="开工时间" :value="progressData.startTime">
 				</u-cell>
@@ -71,7 +72,7 @@
 				if (this.progressData.estateLocation != null) {
 
 				} else {
-					this.progressData.estateLocation = this.progressData.partName
+					this.progressData.estateLocation = null
 				}
 				// this.getProgressDetails(temp.progressId)
 				console.log(temp)
@@ -132,12 +133,13 @@
 				flex-wrap: wrap;
 				margin-top: 20rpx;
 				flex-direction: row;
+
 				// justify-content: space-around;
 				.pix {
-				width: 200rpx;
-				height: 200rpx;
-				margin-right: 10rpx;
-				margin-bottom: 20rpx;
+					width: 200rpx;
+					height: 200rpx;
+					margin-right: 10rpx;
+					margin-bottom: 20rpx;
 				}
 			}
 

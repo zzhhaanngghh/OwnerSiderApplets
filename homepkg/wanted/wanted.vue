@@ -29,7 +29,7 @@
 					<view class="checkbox">
 						<view v-for="(skill,skillId) in skillList" :key=skillId>
 							<checkbox :value="skill.skillName" class="item" color="#f8003d">
-								<text>{{skill.skillName}}</text>
+								<text class="skill-name">{{skill.skillName}}</text>
 							</checkbox>
 						</view>
 						<checkbox value="其他" color="#f8003d">
@@ -270,5 +270,17 @@
 
 	.form-input {
 		text-align: right;
+	}
+	.skill-name{
+		width: 100rpx;
+		overflow: hidden;
+		/* #ifndef APP-NVUE */
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		/* #endif */
+		/* #ifdef APP-NVUE */
+		lines: 1;
+		text-overflow: ellipsis;
+		/* #endif */
 	}
 </style>

@@ -32,8 +32,7 @@
 			<image src="/static/login_form_icons/logo.png" class="logo"></image>
 			<view class="content">
 				<text class="name">公众号名称：爱芯房</text>
-				<text
-					class="summary">公众号简介：。</text>
+				<text class="summary" @click="showDetails()">{{copyText}}</text>
 			</view>
 			<button type="default" class="follow" @click="followWechat">关注</button>
 		</view>
@@ -53,6 +52,7 @@
 		},
 		data() {
 			return {
+				copyText: '公众号简介：爱芯房是采用O2O发展模式，整个系统包含小业主小程序，客户小程序和工程管理人员app，体现为通过助力整个产品营造链的品质提升，在工程营造的全过程中，实时可以让业主和客户真正参与其中，达到助力营销和提升业主参与度和满意度的效果',
 				showFollowCard: true,
 				userInfo: {
 					userName: '',
@@ -66,6 +66,9 @@
 			};
 		},
 		methods: {
+			showDetails() {
+				uni.$showMsg(this.copyText)
+			},
 			showPwd() {
 				let result = uni.getStorageSync('roleId') == 2
 				return result
@@ -212,6 +215,16 @@
 				align-items: flex-end;
 				font-size: 24rpx;
 				font-weight: 500;
+				width: 300rpx;
+				overflow: hidden;
+				/* #ifndef APP-NVUE */
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				/* #endif */
+				/* #ifdef APP-NVUE */
+				lines: 1;
+				text-overflow: ellipsis;
+				/* #endif */
 			}
 
 		}

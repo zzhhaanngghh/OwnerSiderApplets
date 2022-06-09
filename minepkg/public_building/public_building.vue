@@ -191,7 +191,7 @@
 				console.log(params)
 				let _push_form = {}
 				_push_form.estateIds = [params.estateId]
-				_push_form.rootPartId = params.rootPartId
+				_push_form.partId = params.rootPartId
 				_push_form.type = 1
 				_push_form.queryEndTime = params.queryEndTime
 				_push_form.queryStartTime = params.queryStartTime

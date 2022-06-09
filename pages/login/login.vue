@@ -112,7 +112,8 @@
 				const {
 					data: res2
 				} = await uni.$http.get(uni.$http.baseURL + '/user/isExist', {
-					wxId: res.body
+					wxId: res.body,
+					phone: uni.getStorageSync('phone')
 				})
 				if (res2.status === 0) {
 					// this.goto('/homepkg/login_form/login_form')
