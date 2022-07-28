@@ -45,15 +45,16 @@
 			//获取房屋列表数据
 			async getHouseList(cb) {
 				this.isLoading = true
-				const {
-					data: res
-				} = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList', this.queryObj)
+				// const {
+				// 	data: res
+				// } = await uni.$http.post(uni.$http.baseURL + '/estateManage/getBusinessRealEstateList', this.queryObj)
+				this.getData()
 				this.isLoading = false
 				//数据请求完毕，使用回调关闭下拉刷新
 				cb && cb()
 				// if (res.meta.status !== 200) return uni.$showMsg()
-				this.housesList = [...this.housesList, ...res.body.data]
-				this.total = res.body.totalSize
+				// this.housesList = [...this.housesList, ...res.body.data]
+				// this.total = res.body.totalSize
 
 			},
 			//触底事件

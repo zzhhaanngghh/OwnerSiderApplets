@@ -106,14 +106,10 @@
 			},
 			async fecthData(form) {
 				// let form1 = {
-				// 	"userName": "测试",
-				// 	"userId": "hprupwobgmschhlssitywenocpmhuzvmdsaozeeucbltmootgefslvdtaeopwzvw",
-				// 	"phone": "13926565709",
-				// 	"headerUrl": null,
-				// 	"wxId": "o1YML5VO930FurUrv9BHX2z8CrE8",
-				// 	"password": "265747",
+				// 	"phone": "15001988966",
+				// 	"wxId": "o1YML5UeCLrZitlJeEOBibds6gg4",
+				// 	"password": "448799",
 				// 	"userType": "2",
-				// 	"attributes": null
 				// }
 				const {
 					data: res
