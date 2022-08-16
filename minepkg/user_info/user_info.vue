@@ -48,7 +48,7 @@
 				showModal: false,
 				userName: uni.getStorageSync('userName'),
 				phone: uni.getStorageSync('phone'),
-				isMember: uni.getStorageSync('roleId') == 1 ? '未绑定' : '已绑定',
+				isMember: uni.getStorageSync('roleId') == 2 ? '已绑定' : '未绑定',
 				userId: uni.getStorageSync('userId'),
 				avator: uni.getStorageSync('avator'),
 				avatorSrc: '',

@@ -117,8 +117,8 @@
 				})
 				if (res2.status === 0) {
 					// this.goto('/homepkg/login_form/login_form')
-
-					if (res2.body.exist) {
+					let roleList = res2.body.roleIdList
+					if (res2.body.exist && (roleList.includes('1')||roleList.includes('2'))) {
 						if (this.checkout) {
 							this.goto('/homepkg/login_form/login_form')
 						} else {
