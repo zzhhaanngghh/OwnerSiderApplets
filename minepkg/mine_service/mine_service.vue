@@ -12,6 +12,23 @@
 				</block>
 			</u-navbar>
 		</view>
+		<!-- 确认驻场人员框 -->
+		<u-modal title="请选择驻场人员" :show="showModal" @confirm="confirmResident()">
+			<!-- <image style="width: 80px;height: 80px;" src="/static/uview/common/logo.png"></image> -->
+			<u-radio-group v-model="residentModal" placement="column" :size="32" shape="shape" activeColor="#f40016">
+				<u-radio :customStyle="{marginRight: '16rpx',marginTop:'16rpx'}" v-for="(item, index) in residentList"
+					:key="index" :label="item.userName" :name="JSON.stringify(item)" :labelSize="32">
+					<block slot="status">
+						<view v-if="item.isOnline">
+							<u-badge :isDot="true" type="success"></u-badge>
+						</view>
+						<view v-else>
+							<u-badge :isDot="true" type="error"></u-badge>
+						</view>
+					</block>
+				</u-radio>
+			</u-radio-group>
+		</u-modal>
 		<!-- 聊天内容 -->
 		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
 			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
@@ -60,6 +77,9 @@
 	export default {
 		data() {
 			return {
+				residentList: [],
+				residentModal: '',
+				showModal: false,
 				friendName: "",
 				msg: [],
 				// 反转数据接收
@@ -83,7 +103,7 @@
 			}
 		},
 		created() {
-			this.userName=uni.getStorageSync('userName')
+			this.userName = uni.getStorageSync('userName')
 			let socketUrl = "wss://app.aixinfang.vip/message"
 			this.newWS = new wsRequest(socketUrl, 5000)
 			this.onMessage()
@@ -97,6 +117,40 @@
 			submit,
 		},
 		methods: {
+
+			confirmResident() {
+				console.log(this.residentModal)
+				if (this.residentModal == '') {
+					uni.$showMsg("请选择驻场人员！")
+					return
+				} else {
+					let selectedResident = JSON.parse(this.residentModal)
+					if (!selectedResident.isOnline) {
+						let _this = this
+						uni.showModal({
+							title: '提示',
+							content: "当前选中人员为离线状态",
+							confirmText: "继续",
+							success: function(res) {
+								if (res.confirm) {
+									_this.toId = selectedResident.userId
+									_this.friendName = _this.toId
+									_this.showModal = false
+								} else if (res.cancel) {
+									_this.toId = selectedResident.userId
+									_this.friendName = _this.toId
+									_this.showModal = true
+								}
+							}
+						})
+					} else {
+						this.toId = selectedResident.userId
+						this.friendName = this.toId
+						this.showModal = false
+					}
+
+				}
+			},
 			onMessage() {
 				this.newWS.socketTask.onMessage((res) => {
 					if (res.data != null && res.data != '') {
@@ -122,6 +176,7 @@
 				this.index = e.detail.value
 				console.log(e.detail)
 				this.fetchResident()
+				this.showModal = true
 			},
 			getValue() {
 				let select = this.notSelected ? '点击选择项目！' : this.columns[this.index].title
@@ -161,8 +216,9 @@
 				if (data.status === 0) {
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
-						this.toId = data.body[0].userId
-						this.friendName = this.toId
+						this.residentList = data.body
+						// this.toId = data.body[0].userId
+						// this.friendName = this.toId
 					} else {
 						uni.showModal({
 							title: '暂无在线驻场人员！',
@@ -175,9 +231,9 @@
 						this.toId = ''
 					}
 					// this.userList = data.body
-				}else{
+				} else {
 					uni.$showMsg(data.message)
-					
+
 				}
 			},
 			initHistory() {
@@ -377,6 +433,7 @@
 			}
 		}
 	}
+
 	.user-name {
 		margin-top: 5rpx;
 		text-align: center;
