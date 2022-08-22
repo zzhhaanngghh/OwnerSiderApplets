@@ -104,7 +104,7 @@
 				if (res2.status === 0) {
 					// this.goto('/homepkg/login_form/login_form')
 					let roleList = res2.body.roleIdList
-					if (res2.body.exist && (roleList.includes('1')||roleList.includes('2'))) {
+					if (res2.body.exist && (roleList.includes('1') || roleList.includes('2'))) {
 						if (this.checkout) {
 							this.goto('/homepkg/login_form/login_form')
 						} else {
@@ -141,7 +141,7 @@
 						url: "/pages/home/home"
 					})
 				} else {
-					return uni.$showMsg(data.message)
+					uni.$showMsg(data.message)
 				}
 			},
 			guestInto() {

@@ -90,20 +90,6 @@
 				store.dispatch('user/setOpenID', res.body)
 				return res.body
 			},
-			async getUserInfo() {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getUserInfo')
-				if (res.message === '成功') {
-					uni.setStorageSync('avator', res.body.headerUrl)
-					uni.setStorageSync('phone', res.body.phone)
-					uni.setStorageSync('userId', res.body.userId)
-					uni.setStorageSync('userName', res.body.userName)
-					uni.setStorageSync('roleId', res.body.roleId)
-					uni.setStorageSync('password', res.body.password)
-					console.log("获取用户信息成功")
-				}
-			},
 			async fecthData(form) {
 				// let form1 = {
 				// 	"phone": "15001988966",
@@ -117,12 +103,11 @@
 				console.log(res)
 				if (res.status === 0) {
 					uni.setStorageSync('authCode', res.body.authCode)
-					this.getUserInfo()
 					uni.switchTab({
 						url: "/pages/home/home"
 					})
 				} else {
-					return uni.$showMsg(res.message)
+					uni.$showMsg(res.message)
 				}
 
 			}
