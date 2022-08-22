@@ -99,7 +99,12 @@
 					uni.setStorageSync('phone', res.body.phone)
 					uni.setStorageSync('userId', res.body.userId)
 					uni.setStorageSync('userName', res.body.userName)
-					uni.setStorageSync('roleId', res.body.roleId)
+					let ids = res.body.roleIds
+					if (ids.includes('1')) {
+						uni.setStorageSync('roleId', 1)
+					} else if (ids.includes('2')) {
+						uni.setStorageSync('roleId', 2)
+					}
 					uni.setStorageSync('password', res.body.password)
 					this.avatorSrc = uni.$http.baseURL + '/file/download?fileId=' + res.body.headerUrl
 					this.userInfo.userName = res.body.userName

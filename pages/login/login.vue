@@ -52,25 +52,11 @@
 				})
 				if (res.status === 0) {
 					uni.setStorageSync('phone', res.body)
-					// this.getUserInfo()
 					this.isShowForm = true
-
 				} else {
 					uni.$showMsg(res.message)
 				}
 			},
-			// getUserInfo() {
-			// 	uni.getUserProfile({
-			// 		desc: "获取用户信息",
-			// 		complete: (res) => {
-			// 			if (res.errMsg === "getUserProfile:fail auth deny") return uni.$showMsg('授权失败',
-			// 				'error')
-			// 			this.isShowForm = true
-			// 			store.dispatch('user/setUserName', res.userInfo.nickName)
-			// 			console.log(res.userInfo)
-			// 		}
-			// 	})
-			// },
 			getCode() {
 				uni.login({
 					onlyAuthorize: true,

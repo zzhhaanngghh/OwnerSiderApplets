@@ -117,7 +117,6 @@
 			submit,
 		},
 		methods: {
-
 			confirmResident() {
 				console.log(this.residentModal)
 				if (this.residentModal == '') {
@@ -176,7 +175,6 @@
 				this.index = e.detail.value
 				console.log(e.detail)
 				this.fetchResident()
-				this.showModal = true
 			},
 			getValue() {
 				let select = this.notSelected ? '点击选择项目！' : this.columns[this.index].title
@@ -217,6 +215,8 @@
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
 						this.residentList = data.body
+						this.showModal = true
+						
 						// this.toId = data.body[0].userId
 						// this.friendName = this.toId
 					} else {
