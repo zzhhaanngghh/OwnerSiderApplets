@@ -47,12 +47,12 @@
 		mounted() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
+			// console.log()
 			this.resetQuery()
 		},
 		watch: {
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-				console.log(this.bottomRadios)
 				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
 			},
 		},

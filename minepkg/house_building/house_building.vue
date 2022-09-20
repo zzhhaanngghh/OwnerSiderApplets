@@ -118,7 +118,7 @@
 			if (this.roleId == 1) {
 				this.title = '房屋芯造'
 			} else {
-
+			this.initProgressData()
 			}
 			this.getColumns()
 
@@ -225,7 +225,17 @@
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = this.estateId
 				_params.progressStatus = 3
-				this.fectchProgressList(_params)
+			},
+			async initProgressData(){
+				let _params = {}
+				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
+				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.estateId = this.estateId
+				_params.progressStatus = 3
+				
+				this.progressList = await _utils.fectchProgressList(_params)
+				
 			},
 			async initNode() {
 				this.timeRadios1 = _utils.backTimeArray()

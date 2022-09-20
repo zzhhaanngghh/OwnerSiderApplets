@@ -49,18 +49,63 @@ export default {
 	//节点筛选转换
 	tranferNode(array) {
 		let temp = []
+		let first = {
+			text: "全部",
+			rootPartId: "",
+			partLevel: "",
+			checked: true
+		}
 		for (let i = 0; i < array.length; i++) {
 			let item = {}
-			if (i == 0) {
-				item.checked = true
-			} else {
-				item.checked = false
-			}
+			// if (i == 0) {
+			// 	item.checked = true
+			// } else {
+			item.checked = false
+			// }
 			item.text = array[i].partName
 			item.rootPartId = array[i].partId
 			item.partLevel = array[i].partLevel
 			temp.push(item)
 		}
-		return temp
-	}
+		return [first, ...temp]
+	},
+
+	//查询进度列表
+	async fectchProgressList(requestParams) {
+		let _params = {}
+		_params.queryEndTime = requestParams.queryEndTime
+		_params.queryStartTime = requestParams.queryStartTime
+		_params.rootPartId = requestParams.rootPartId
+		_params.estateId = requestParams.estateId
+		_params.progressStatus = 3
+		const {
+			data
+		} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', _params)
+		if (data.status === 0) {
+			return data.body
+		} else {
+			uni.$showMsg(data.message)
+			return []
+		}
+	},
+	//查询房屋节点列表
+	async fectchNodeList(params) {
+		console.log(params)
+		let _push_form = {}
+		_push_form.estateIds = [params.estateId]
+		_push_form.partId = params.rootPartId
+		_push_form.type = 1
+		_push_form.queryEndTime = params.queryEndTime
+		_push_form.queryStartTime = params.queryStartTime
+		_push_form.statusList = [3]
+		const {
+			data
+		} = await uni.$http.post(uni.$http.baseURL + '/estateChronicleEvent/getList', _push_form)
+		if (data.status !== 0) {
+			uni.$showMsg(data.message)
+			return []
+		} else {
+			return data.body
+		}
+	},
 }

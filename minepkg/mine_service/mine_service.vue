@@ -3,8 +3,8 @@
 		<view class="nav-container">
 			<u-navbar :fixed="false" color="#333333" background-color="#FFFFFF" :autoBack="true">
 				<block slot="center">
-					<picker @change="bindPickerChange" mode="selector" :range="columns" :value="index"
-						range-key="title">
+					<picker @change="bindPickerChange" mode="selector" :range="columns" :value="index" range-key="title"
+						@cancel="()=>showModal=false">
 						<view class="form-item">
 							<view>{{getValue()}}</view>
 						</view>
@@ -109,8 +109,8 @@
 			this.onMessage()
 		},
 		onLoad() {
-			this.getHistory()
 			this.fetchProjectList()
+			this.getHistory()
 			this.initHistory()
 		},
 		components: {
@@ -143,6 +143,7 @@
 							}
 						})
 					} else {
+						console.log(selectedResident)
 						this.toId = selectedResident.userId
 						this.friendName = this.toId
 						this.showModal = false
@@ -173,8 +174,10 @@
 			bindPickerChange: function(e) {
 				this.notSelected = false
 				this.index = e.detail.value
-				console.log(e.detail)
+				this.estateId = this.columns[this.index].estateId
 				this.fetchResident()
+				this.showModal = true
+				console.log(e.detail)
 			},
 			getValue() {
 				let select = this.notSelected ? '点击选择项目！' : this.columns[this.index].title
@@ -214,9 +217,30 @@
 				if (data.status === 0) {
 					//TODO获取驻场人员Id
 					if (data.body.length != 0) {
-						this.residentList = data.body
-						this.showModal = true
-						
+						let _residentList = data.body
+						let temp = []
+						const _userId = uni.getStorageSync('userId')
+						for (let i = 0; i < _residentList.length; i++) {
+							if (_residentList[i].userId != _userId) {
+								temp.push(_residentList[i])
+							}
+						}
+						console.log(temp)
+						this.residentList = temp
+						if (this.residentList.length == 0) {
+							this.showModal = false
+							uni.showModal({
+								title: '当前项目无驻场人员',
+								content: ' 请重新选择项目！',
+								confirmColor: '#0bc183',
+								confirmText: '知道了',
+								showCancel: false
+							})
+						} else{
+							this.showModal = true
+							
+						}
+
 						// this.toId = data.body[0].userId
 						// this.friendName = this.toId
 					} else {

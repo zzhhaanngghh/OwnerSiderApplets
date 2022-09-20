@@ -27,7 +27,7 @@
 				<view class="base-content">
 					<text>{{childName}}</text>
 					<view class="taglist-y">
-						<u-list height="300rpx" >
+						<u-list height="300rpx">
 							<view class="tag" v-for="(item, index) in childern" :key="index">
 								<view :class="item.checked?'checked':'tag-item'" @click.stop="childernClick(item.text)">
 									<text>{{item.text}}</text>
@@ -61,13 +61,12 @@
 		mounted() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
 			this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-			console.log(this.bottomRadios)
-			this.topRadiosClick(this.topRadios[0].text)
+			this.resetQuery()
 		},
 		watch: {
 			bottomRadios() {
 				this.bottomRadiosClone = uni.$u.deepClone(this.bottomRadios)
-				this.bottomRadiosClick(this.bottomRadios[0].text)
+				this.bottomRadiosClick(this.bottomRadiosClone[0])
 			},
 		},
 		name: "right-popup-node-query",
@@ -87,10 +86,14 @@
 		methods: {
 			resetQuery() {
 				this.topRadiosClick(this.topRadiosClone[0].text)
-				this.bottomRadiosClick(this.bottomRadiosClone[0].text)
+				// console.log(this.bottomRadiosClone)
+				// this.bottomRadiosClick(this.bottomRadiosClone[0])
+				this.bottomRadiosClone[0].checked = true
+				this.bottomName = this.bottomRadiosClone[0]
+				this.childern = []
+				this.childName = ''
 			},
 			async bottomRadiosClick(item) {
-				console.log(item)
 				let flag = 0
 				for (let i = 0; i < this.bottomRadiosClone.length; i++) {
 					this.bottomRadiosClone[i].checked = this.bottomRadiosClone[i].text === item.text ? true : false
@@ -98,12 +101,21 @@
 						flag = i
 				}
 				this.bottomName = this.bottomRadiosClone[flag]
-				this.childName = this.bottomName.text
-				let child = await _public.getByParent(item.rootPartId)
-				this.childern = _utils.tranferNode(child)
-				if (this.childern.length != 0) {
-					this.childernClick(this.childern[0].text)
+				console.log(item)
+				if (item.text != "全部") {
+					this.childName = this.bottomName.text
+					let child = await _public.getByParent(item.rootPartId)
+					this.childern = _utils.tranferNode(child)
+					if (this.childern.length != 0) {
+						this.childernClick(this.childern[0].text)
+					}
+				} else {
+					this.bottomRadiosClone[0].checked = true
+					this.bottomName = this.bottomRadiosClone[0]
+					this.childern = []
+					this.childName = ''
 				}
+
 			},
 			childernClick(name) {
 				let flag = 0
