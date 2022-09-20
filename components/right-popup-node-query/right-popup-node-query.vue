@@ -79,7 +79,8 @@
 				bottomName: '',
 				topName: '',
 				childern: [],
-				childName: ''
+				childName: '',
+				partId: ''
 			};
 		},
 
@@ -106,6 +107,7 @@
 					this.childName = this.bottomName.text
 					let child = await _public.getByParent(item.rootPartId)
 					this.childern = _utils.tranferNode(child)
+					this.partId = this.bottomName.rootPartId
 					if (this.childern.length != 0) {
 						this.childernClick(this.childern[0].text)
 					}
@@ -125,6 +127,10 @@
 						flag = i
 				}
 				this.bottomName = this.childern[flag]
+				if (name == "全部") {
+					this.bottomName.rootPartId = this.partId
+					this.bottomName.partLevel = 2
+				}
 			},
 			topRadiosClick(name) {
 				let flag = 0

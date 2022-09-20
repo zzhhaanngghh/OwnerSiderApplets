@@ -118,7 +118,7 @@
 			if (this.roleId == 1) {
 				this.title = '房屋芯造'
 			} else {
-			this.initProgressData()
+				this.initProgressData()
 			}
 			this.getColumns()
 
@@ -173,16 +173,16 @@
 				})
 			},
 			//查询进度列表
-			async fectchProgressList(requestParams) {
-				const {
-					data
-				} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
-				if (data.status === 0) {
-					this.progressList = data.body
-				} else {
-					uni.$showMsg(data.message)
-				}
-			},
+			// async fectchProgressList(requestParams) {
+			// 	const {
+			// 		data
+			// 	} = await uni.$http.post(uni.$http.baseURL + '/progress/getProgressList', requestParams)
+			// 	if (data.status === 0) {
+			// 		this.progressList = data.body
+			// 	} else {
+			// 		uni.$showMsg(data.message)
+			// 	}
+			// },
 			//查询房屋节点列表
 			async fectchNodeList(params) {
 				let _push_form = {}
@@ -226,16 +226,16 @@
 				_params.estateId = this.estateId
 				_params.progressStatus = 3
 			},
-			async initProgressData(){
+			async initProgressData() {
 				let _params = {}
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.estateId = this.estateId
 				_params.progressStatus = 3
-				
+
 				this.progressList = await _utils.fectchProgressList(_params)
-				
+
 			},
 			async initNode() {
 				this.timeRadios1 = _utils.backTimeArray()
@@ -258,7 +258,6 @@
 				_params.rootPartId = this.sortRadios1[0].rootPartId
 				_params.partLevel = this.sortRadios1[0].partLevel
 				_params.estateId = this.estateId
-				this.paramsData = _params
 				// this.fectchNodeList(_params)
 			},
 			//获取顶部栏项目数据
@@ -297,7 +296,7 @@
 				}
 			},
 			//条件查询
-			query(data) {
+			async query(data) {
 				console.log(data)
 				let _params = {}
 				_params.queryEndTime = data[0].time.queryEndTime
@@ -310,13 +309,15 @@
 					//查进度
 					this.queryTime = data[0].text
 					this.queryPoint = data[1].text
-					this.fectchProgressList(_params)
+					this.progressList = await _utils.fectchProgressList(_params)
 					this.show = false
 				} else {
 					this.queryTime1 = data[0].text
 					this.queryPoint1 = data[1].text
 					_params.partLevel = data[1].partLevel
-					this.fectchNodeList(_params)
+					_params.type = 2
+					console.log(_params)
+					this.newsList = await _utils.fectchNodeList(_params)
 					this.showNode = false
 				}
 			},

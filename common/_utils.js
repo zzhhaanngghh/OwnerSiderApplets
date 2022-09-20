@@ -90,11 +90,14 @@ export default {
 	},
 	//查询房屋节点列表
 	async fectchNodeList(params) {
-		console.log(params)
 		let _push_form = {}
 		_push_form.estateIds = [params.estateId]
-		_push_form.partId = params.rootPartId
-		_push_form.type = 1
+		if (params.partLevel == 2) {
+			_push_form.rootPartId = params.rootPartId
+		} else if (params.partLevel == 3) {
+			_push_form.partId = params.rootPartId
+		}
+		_push_form.type = params.type
 		_push_form.queryEndTime = params.queryEndTime
 		_push_form.queryStartTime = params.queryStartTime
 		_push_form.statusList = [3]

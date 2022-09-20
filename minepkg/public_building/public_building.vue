@@ -170,7 +170,7 @@
 					url: '/memberpkg/bind_house/bind_house'
 				})
 			},
-			
+
 			//初始化数据，有数据时候默认选中项目一的数据
 			async initProgress() {
 				this.timeRadios = _utils.backTimeArray()
@@ -190,6 +190,7 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.partLevel = this.sortRadios[0].partLevel
 				_params.estateId = this.estateId
 				console.log('init')
 			},
@@ -198,6 +199,8 @@
 				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
+				_params.partLevel = this.sortRadios[0].partLevel
+
 				_params.estateId = this.estateId
 				console.log('init')
 				this.progressList = await _utils.fectchProgressList(_params)
@@ -223,12 +226,11 @@
 				_params.rootPartId = this.sortRadios1[0].rootPartId
 				_params.partLevel = this.sortRadios1[0].partLevel
 				_params.estateId = this.estateId
-				this.paramsData = _params
 				// this.fectchNodeList(_params)
 			},
-			async initNodeData(){
-				this.newsList = await _utils.fectchNodeList(_params)
-			},
+			// async initNodeData() {
+			// 	this.newsList = await _utils.fectchNodeList(_params)
+			// },
 			//获取顶部栏项目数据
 			async getColumns() {
 				let form = {
@@ -275,6 +277,7 @@
 					this.queryTime1 = data[0].text
 					this.queryPoint1 = data[1].text
 					_params.partLevel = data[1].partLevel
+					_params.type = 1
 					this.newsList = await _utils.fectchNodeList(_params)
 					this.showNode = false
 				}
