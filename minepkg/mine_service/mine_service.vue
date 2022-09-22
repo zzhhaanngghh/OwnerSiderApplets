@@ -33,10 +33,10 @@
 		<scroll-view class="chat" scroll-y="true" scroll-with-animation="true" :scroll-into-view="scrollToView">
 			<view class="chat-main" :style="{paddingBottom:inputh+'px'}">
 				<view class="chat-ls" v-for="(item,index) in unshiftmsg" :key="index" :id="'msg'+ index">
-					<view class="chat-time" v-if="item.date != ''">{{changeTime(item.date)}}</view>
+					<view class="chat-time" v-if="!item.inInterval">{{changeTime(item.date)}}</view>
 					<view class="msg-m msg-left" v-if="item.fromId ==  friendName">
 						<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-							<image class="user-img" src="/static/defaultAvatar.png"></image>
+							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
 							<text class="user-name">{{item.fromName}}</text>
 						</view>
 						<view class="message" v-if="item.messageType == 0">
@@ -51,7 +51,7 @@
 					<view class="msg-m msg-right" v-if="item.fromId != friendName">
 						<view
 							style="display: flex;flex-direction: column;justify-content: center; align-items: center;">
-							<image class="user-img" src="/static/defaultAvatar.png"></image>
+							<image class="user-img" :src="getAvatorSrc(item.headerUrl)"></image>
 							<text class="user-name">{{userName}}</text>
 						</view>
 						<view class="message" v-if="item.messageType == 0">
@@ -155,6 +155,18 @@
 				this.newWS.socketTask.onMessage((res) => {
 					if (res.data != null && res.data != '') {
 						let _result = JSON.parse(res.data)
+						this.friendName = _result.fromId
+						let _len = this.unshiftmsg.length
+						if (_len > 0) {
+							let x = new Date(_result.date) - new Date(this.unshiftmsg[_len - 1].date)
+							if (x > 180000) {
+								_result.inInterval = false
+							} else {
+								_result.inInterval = true
+							}
+						} else {
+							_result.inInterval = false
+						}
 						this.unshiftmsg.push(_result)
 					}
 				})
@@ -236,9 +248,9 @@
 								confirmText: '知道了',
 								showCancel: false
 							})
-						} else{
+						} else {
 							this.showModal = true
-							
+
 						}
 
 						// this.toId = data.body[0].userId
@@ -309,6 +321,11 @@
 					}
 				});
 			},
+			getAvatorSrc(src) {
+				let _url = src == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
+					src)
+				return _url
+			},
 			//接受输入内容
 			inputs(e) {
 				if (this.toId == '') {
@@ -317,11 +334,16 @@
 				}
 				let _userId = uni.getStorageSync("userId")
 				let _residentId = uni.getStorageSync('residentId')
+				let _avator = uni.getStorageSync('avator')
+				// let _url = _avator == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
+				// 	_avator)
+				// console.log( typeof(uni.getStorageSync('sss')))
 				//时间间隔处理
 				let data = {
 					"fromId": _userId,
 					"toId": this.toId,
 					"isCreateConnect": false,
+					"headerUrl": _avator,
 					"messageData": e.message,
 					"date": uni.$u.timeFormat(false, 'yyyy-mm-dd hh:MM:ss'),
 					"messageType": e.type
@@ -329,7 +351,17 @@
 				// 发送给服务器消息
 				// onSendWS(JSON.stringify(data));
 				this.newWS.send(JSON.stringify(data));
-
+				let _len = this.unshiftmsg.length
+				if (_len > 0) {
+					let x = new Date(data.date) - new Date(this.unshiftmsg[_len - 1].date)
+					if (x > 180000) {
+						data.inInterval = false
+					} else {
+						data.inInterval = true
+					}
+				} else {
+					data.inInterval = false
+				}
 				this.unshiftmsg.push(data);
 				// 跳转到最后一条数据 与前面的:id进行对照
 				this.$nextTick(function() {
