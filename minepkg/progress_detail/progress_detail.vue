@@ -15,10 +15,12 @@
 				<!-- <video :src="getSrcVideo()" style="width: 600rpx; height: 300rpx;" autoplay="true"></video> -->
 				<view class="video-container" @click="gotoVideo()">
 					<text class="title">点击查看视频</text>
+					<!-- <video id="myVideo" style="width: 600rpx; height: 300rpx;" :src="_vsrc" @error="videoErrorCallback" controls></video> -->
+
 				</view>
 			</view>
 			<view class="pixs">
-				<view v-for="(img,index) in progress.pixs">
+				<view v-for="(img,index) in progress.pixs" :key="index">
 					<image :src="getSrc(img)" class="pix" @tap="previewImage(index)"></image>
 				</view>
 
@@ -37,6 +39,7 @@
 	</view>
 </template>
 <script>
+	import _utils from "@/common/_utils.js"
 	export default {
 		onLoad(_data) {
 			let item = JSON.parse(decodeURIComponent(_data.item))
@@ -45,13 +48,20 @@
 			if ((typeof item.attributes != undefined) && (typeof item.attributes.video != undefined)) {
 				this.videoId = item.attributes.video
 				this.showVideo = true
+				this._vsrc = uni.$http.baseURL + "/file/" + this.videoId + "/play.mp4"
+				// this.captureVideo()
 			} else {
 				this.showVideo = false
 				this.videoId = ''
 			}
 		},
+		onReady() {
+			this.videoContext = uni.createVideoContext('myVideo')
+		},
 		data() {
 			return {
+				_vsrc: '',
+				videoContext: '',
 				showVideo: false,
 				videoId: '',
 				title: '',
@@ -63,6 +73,15 @@
 			};
 		},
 		methods: {
+			// async captureVideo() {
+			// 	await _utils.downloadVideo(this._vsrc)
+			// },
+			videoErrorCallback: function(e) {
+				uni.showModal({
+					content: e.target.errMsg,
+					showCancel: false
+				})
+			},
 			gotoVideo() {
 				let id = this.videoId
 				if (id != '') {
@@ -70,13 +89,6 @@
 					uni.navigateTo({
 						url: "/minepkg/web_video/web_video?src=" + _src
 					})
-				}
-			},
-			getSrcVideo() {
-				let id = this.videoId
-				if (id != '') {
-					let _src = uni.$http.baseURL + "/file/" + id + "/play.mp4"
-					return _src
 				}
 			},
 			//预览轮播图

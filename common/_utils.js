@@ -111,4 +111,72 @@ export default {
 			return data.body
 		}
 	},
+	access() {
+		let cachePath = wx.env.USER_DATA_PATH + "/cache_for_video";
+		return new Promise(function(resolve, reject) {
+			let fm = wx.getFileSystemManager();
+			fm.access({
+				path: cachePath,
+				success: function(res) {
+					resolve();
+				},
+				fail: function(err) {
+					resolve(err);
+				}
+			});
+		});
+	},
+	mkdir() {
+		let cachePath = wx.env.USER_DATA_PATH + "/cache_for_video";
+		return new Promise(function(resolve, reject) {
+			let fm = wx.getFileSystemManager();
+			fm.mkdir({
+				dirPath: cachePath,
+				recursive: true,
+				success: function(res) {
+					resolve();
+				},
+				fail: function(err) {
+					resolve(err);
+				}
+			});
+		});
+	},
+	downloadVideo(fileId) {
+		let _url = uni.$http.baseURL + "/file/download?fileId=" + fileId
+		let check = this.access()
+		console.log(check)
+		let mkdir = this.mkdir()
+		const downloadTask = wx.downloadFile({
+			url: _url, //仅为示例，并非真实的资源
+			success: (res) => {
+				var filePath = res.tempFilePath;
+				var _filePath = wx.env.USER_DATA_PATH + '/cache_for_video/' + fileId + '.mp4'
+
+				const FileSystemManager = wx.getFileSystemManager()
+				FileSystemManager.saveFile({ //下载成功后保存到本地
+					tempFilePath: res.tempFilePath,
+					filePath: _filePath,
+					success(res2) {
+						if (res2.errMsg == 'saveFile:ok') {
+							console.log('文件保存至' + _filePath)
+							let videoName = "video_" + fileId
+							uni.setStorageSync(videoName, _filePath)
+						} else {
+							console.log("文件下载报错了")
+						}
+					},
+					fail() {
+						console.log("文件下载报错了")
+
+					}
+				})
+			}
+		});
+		downloadTask.onProgressUpdate((res) => {
+			console.log('下载进度' + res.progress);
+			console.log('已经下载的数据长度' + res.totalBytesWritten);
+			console.log('预期需要下载的数据总长度' + res.totalBytesExpectedToWrite);
+		});
+	}
 }
