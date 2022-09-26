@@ -98,7 +98,6 @@
 				phone: "13333333330",
 				userList: [],
 				newWS: {},
-				toId: '',
 				userName: ''
 			}
 		},
@@ -109,8 +108,7 @@
 		},
 		created() {
 			this.userName = uni.getStorageSync('userName')
-			let socketUrl = "wss://app.aixinfang.vip/message"
-			this.newWS = new wsRequest(socketUrl, 5000)
+			this.newWS = this.$store.getters('user/chat')
 			this.onMessage()
 		},
 		onLoad() {
@@ -135,21 +133,17 @@
 							confirmText: "继续",
 							success: function(res) {
 								if (res.confirm) {
-									_this.toId = selectedResident.userId
-									_this.friendName = _this.toId
+									_this.friendName = selectedResident.userId
 									_this.showModal = false
 									_this.getHistory()
 								} else if (res.cancel) {
-									_this.toId = selectedResident.userId
-									_this.friendName = _this.toId
 									_this.showModal = true
 								}
 							}
 						})
 					} else {
 						console.log(selectedResident)
-						this.toId = selectedResident.userId
-						this.friendName = this.toId
+						this.friendName = selectedResident.userId
 						this.showModal = false
 						this.getHistory()
 					}
@@ -259,9 +253,6 @@
 							this.showModal = true
 
 						}
-
-						// this.toId = data.body[0].userId
-						// this.friendName = this.toId
 					} else {
 						uni.showModal({
 							title: '暂无在线驻场人员！',
@@ -271,12 +262,12 @@
 							showCancel: false
 						})
 						// uni.$showMsg('暂无在线驻场人员！')
-						this.toId = ''
+						this.friendName = ''
 					}
 					// this.userList = data.body
 				} else {
+					this.showModal = false
 					uni.$showMsg(data.message)
-
 				}
 			},
 			initHistory() {
@@ -336,7 +327,7 @@
 			},
 			//接受输入内容
 			inputs(e) {
-				if (this.toId == '') {
+				if (this.friendName == '') {
 					uni.$showMsg('请先选择项目！')
 					return
 				}
@@ -349,7 +340,7 @@
 				//时间间隔处理
 				let data = {
 					"fromId": _userId,
-					"toId": this.toId,
+					"toId": this.friendName,
 					"isCreateConnect": false,
 					"headerUrl": _avator,
 					"messageData": e.message,
@@ -513,7 +504,8 @@
 		text-overflow: ellipsis;
 		/* #endif */
 	}
-	.nav-container{
+
+	.nav-container {
 		position: sticky;
 		z-index: 999;
 		height: 40rpx;

@@ -128,6 +128,7 @@
 						uni.setStorageSync('roleId', 2)
 					}
 					uni.setStorageSync('password', res.body.password)
+					this.$store.dispatch('user/createWsSocket')
 					console.log("获取用户信息成功")
 				} else {
 					uni.showToast({

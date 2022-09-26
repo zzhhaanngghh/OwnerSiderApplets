@@ -92,9 +92,9 @@
 			},
 			async fecthData(form) {
 				// let form1 = {
-				// 	"phone": "17261316469",
-				// 	"wxId": "o1YML5a0U7j_CTQPNoFnOoJxIeoM",
-				// 	"password": "123456",
+				// 	"phone": "15581233117",
+				// 	"wxId": "o1YML5VO930FurUrv9BHX2z8CrE8",
+				// 	"password": "654321",
 				// 	"userType": "2",
 				// }
 				const {
