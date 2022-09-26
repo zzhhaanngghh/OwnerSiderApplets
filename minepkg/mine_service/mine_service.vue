@@ -321,7 +321,7 @@
 				});
 			},
 			getAvatorSrc(src) {
-				let _url = src == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
+				let _url = src == '' ? 'https://s1.328888.xyz/2022/09/26/sOmZy.png' : (uni.$http.baseURL + '/file/download?fileId=' +
 					src)
 				return _url
 			},
@@ -334,9 +334,6 @@
 				let _userId = uni.getStorageSync("userId")
 				let _residentId = uni.getStorageSync('residentId')
 				let _avator = uni.getStorageSync('avator')
-				// let _url = _avator == '' ? '/static/defaultAvatar.png' : (uni.$http.baseURL + '/file/download?fileId=' +
-				// 	_avator)
-				// console.log( typeof(uni.getStorageSync('sss')))
 				//时间间隔处理
 				let data = {
 					"fromId": _userId,

@@ -1,6 +1,6 @@
 <template>
 	<view class="container">
-		<image src="/static/login_icons/logo.png" class="logo"></image>
+		<image src="/static/login_form_icons/logo.png" class="logo"></image>
 		<view class="login-selected" v-show="isShowForm">
 			<button type="default" class="mini-logo" @click="guestInto()">
 				<image src="../../static/login_icons/guest.png"></image>

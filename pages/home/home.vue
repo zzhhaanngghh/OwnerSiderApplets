@@ -17,15 +17,15 @@
 		<!-- 子导航区域 -->
 		<view class="nav-list">
 			<view class="nav-item" @click="bindHouse()">
-				<image src="/static/nav_icons/nav-bind.png" class="nav-img"></image>
+				<image src="https://s1.328888.xyz/2022/09/26/sO4KR.png" class="nav-img"></image>
 				<text>芯房绑定</text>
 			</view>
 			<view class="nav-item" @click="bindProgress()">
-				<image src="/static/nav_icons/nav-pro.png" class="nav-img"></image>
+				<image src="https://s1.328888.xyz/2022/09/26/sOhN6.png" class="nav-img"></image>
 				<text>芯房进度</text>
 			</view>
 			<view class="nav-item" @click="houseQ()">
-				<image src="/static/nav_icons/nav-quality.png" class="nav-img"></image>
+				<image src="https://s1.328888.xyz/2022/09/26/sO3CX.png" class="nav-img"></image>
 				<text>芯房品质</text>
 			</view>
 		</view>
