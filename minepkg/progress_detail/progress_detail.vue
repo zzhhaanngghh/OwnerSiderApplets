@@ -55,9 +55,6 @@
 				this.videoId = ''
 			}
 		},
-		onReady() {
-			this.videoContext = uni.createVideoContext('myVideo')
-		},
 		data() {
 			return {
 				_vsrc: '',
@@ -76,19 +73,34 @@
 			// async captureVideo() {
 			// 	await _utils.downloadVideo(this._vsrc)
 			// },
-			videoErrorCallback: function(e) {
-				uni.showModal({
-					content: e.target.errMsg,
-					showCancel: false
-				})
-			},
-			gotoVideo() {
+			async gotoVideo() {
 				let id = this.videoId
 				if (id != '') {
-					let _src = uni.$http.baseURL + "/file/" + id + "/playHtml"
-					uni.navigateTo({
-						url: "/minepkg/web_video/web_video?src=" + _src
+					// let src = uni.$http.baseURL + "/file/" + id + "/play.mp4"
+					// uni.navigateTo({
+					// 	url: "/minepkg/web_video/web_video?src=" + _src
+					// })
+					let title = this.progress.attributes.subproject
+					let info = {}
+					info.title = title
+					const {
+						data
+					} = await uni.$http.get(uni.$http.baseURL + '/file/getOssFileUrl', {
+						fileId: id
 					})
+					if (data.status === 0) {
+						info.src = data.body
+						let item = encodeURIComponent(JSON.stringify(info));
+						uni.navigateTo({
+							url: "/minepkg/play_video/play_video?info=" + item
+						})
+					} else {
+						uni.showToast({
+							title: data.message,
+							icon: 'error'
+						})
+					}
+
 				}
 			},
 			//预览轮播图

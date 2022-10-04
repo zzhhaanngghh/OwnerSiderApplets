@@ -117,7 +117,6 @@
 			} else {
 
 			}
-			this.initProgressData()
 			//获取顶部数据-绑定的房屋列表
 			this.getColumns()
 		},
@@ -150,6 +149,18 @@
 				queryPoint1: '',
 				bottomTitle: '分类筛选'
 			};
+		},
+		watch:{
+			queryPoint(val){
+				if (val == "全部" && this.queryTime == '今天') {
+					this.initProgressData()
+				}
+			},
+			queryPoint1(val){
+				if (val == "全部" && this.queryTime1 == '今天') {
+					this.initNodeData()
+				}
+			}
 		},
 		methods: {
 			//返回图片地址
@@ -184,15 +195,8 @@
 				}
 				console.log(this.sortRadios)
 				//TODO:初始化数据
-				let _params = {}
 				this.queryTime = this.timeRadios[0].text
 				this.queryPoint = this.sortRadios[0].text
-				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
-				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
-				_params.rootPartId = this.sortRadios[0].rootPartId
-				_params.partLevel = this.sortRadios[0].partLevel
-				_params.estateId = this.estateId
-				console.log('init')
 			},
 			async initProgressData() {
 				let _params = {}
@@ -200,7 +204,6 @@
 				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.partLevel = this.sortRadios[0].partLevel
-
 				_params.estateId = this.estateId
 				console.log('init')
 				this.progressList = await _utils.fectchProgressList(_params)
@@ -218,19 +221,19 @@
 				}
 				this.sortRadios1 = _utils.tranferNode(result);
 				//初始化房屋节点数据
-				let _params = {}
 				this.queryTime1 = this.timeRadios1[0].text
-				this.queryPoint1 = "请选择"
+				this.queryPoint1 = "全部"
+				// this.fectchNodeList(_params)
+			},
+			async initNodeData() {
+				let _params = {}
 				_params.queryEndTime = this.timeRadios1[0].time.queryEndTime
 				_params.queryStartTime = this.timeRadios1[0].time.queryStartTime
 				_params.rootPartId = this.sortRadios1[0].rootPartId
 				_params.partLevel = this.sortRadios1[0].partLevel
 				_params.estateId = this.estateId
-				// this.fectchNodeList(_params)
+				this.newsList = await _utils.fectchNodeList(_params)
 			},
-			// async initNodeData() {
-			// 	this.newsList = await _utils.fectchNodeList(_params)
-			// },
 			//获取顶部栏项目数据
 			async getColumns() {
 				let form = {

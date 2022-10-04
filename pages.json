@@ -182,25 +182,14 @@
 				"enablePullDownRefresh": false
 			}
 
-		}    ,{
-                    "path" : "customer_service/customer_service",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "客服小芯",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-                ,{
-                    "path" : "web_video/web_video",
-                    "style" :                                                                                    
-                {
-                    "navigationBarTitleText": "播放视频",
-                    "enablePullDownRefresh": false
-                }
-                
-                }
-            ]
+		}, {
+			"path": "play_video/play_video",
+			"style": {
+				"navigationBarTitleText": "播放视频",
+				"enablePullDownRefresh": false
+			}
+
+		}]
 	}, {
 		"root": "memberpkg",
 		"pages": [{

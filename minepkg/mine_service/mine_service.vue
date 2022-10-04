@@ -73,7 +73,7 @@
 	import submit from '@/minepkg/mine_service_submit/mine_service_submit.vue';
 	import _utils from "@/common/_utils.js"
 	import wsRequest from '@/common/websocket.js'
-
+	import $C from '@/common/config.js';
 	export default {
 		data() {
 			return {
@@ -108,7 +108,7 @@
 		},
 		created() {
 			this.userName = uni.getStorageSync('userName')
-			this.newWS = this.$store.getters('user/chat')
+			this.newWS = new wsRequest($C.socketUrl, 5000)
 			this.onMessage()
 		},
 		onLoad() {
@@ -116,6 +116,10 @@
 		},
 		components: {
 			submit,
+		},
+		onShow() {
+			this.getHistory()
+			this.initHistory()
 		},
 		methods: {
 			confirmResident() {
@@ -167,6 +171,7 @@
 							_result.inInterval = false
 						}
 						this.unshiftmsg.push(_result)
+						this.goBottom()
 					}
 				})
 			},
@@ -321,7 +326,8 @@
 				});
 			},
 			getAvatorSrc(src) {
-				let _url = src == '' ? 'https://s1.328888.xyz/2022/09/26/sOmZy.png' : (uni.$http.baseURL + '/file/download?fileId=' +
+				let _url = src == '' ? '/static/mine_icons/avator.png' : (uni.$http.baseURL +
+					'/file/download?fileId=' +
 					src)
 				return _url
 			},

@@ -113,7 +113,7 @@
 				font-size: 24rpx;
 				font-weight: 500;
 				color: #999999;
-				width: 500rpx;
+				width: 400rpx;
 				overflow: hidden;
 				/* #ifndef APP-NVUE */
 				white-space: nowrap;

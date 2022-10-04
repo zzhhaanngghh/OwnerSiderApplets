@@ -341,7 +341,7 @@
 			},
 			getIntoService() {
 				uni.navigateTo({
-					url: '/minepkg/customer_service/customer_service'
+					url: '/minepkg/mine_service/mine_service'
 				})
 			}
 		}
