@@ -193,9 +193,10 @@
 					for (let i = 0; i < 5; i++) {
 						_data.push(JSON.parse(tempData[i].constantValue))
 					}
+					console.log(_data)
 					for (let i = 0; i < _data.length; i++) {
-						if (!_.isNil(_data[i].pixId))
-							_data[i].url = uni.$http.baseURL + '/file/download?fileId=' + _data[i].pixId
+						if (!_.isNil(_data[i].image))
+							_data[i].url = uni.$http.baseURL + '/file/download?fileId=' + _data[i].image
 					}
 					console.log(_data)
 					this.adList = _data

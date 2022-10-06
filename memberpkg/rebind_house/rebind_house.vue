@@ -229,7 +229,9 @@
 					this.showModal = true
 					uni.$u.sleep(800).then(() => {
 						this.showModal = false
-						this.$emit('click')
+						uni.switchTab({
+							url: '/pages/member/member'
+						})
 					})
 				} else {
 					uni.$showMsg(res.message)
