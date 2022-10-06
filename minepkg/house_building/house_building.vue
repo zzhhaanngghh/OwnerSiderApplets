@@ -107,7 +107,6 @@
 	import _constant from "@/common/constant.js"
 	export default {
 		created() {
-			this.initProgress()
 			this.initNode()
 		},
 		onLoad(para) {
@@ -334,6 +333,8 @@
 				this.estateId = e.value[0].estateId
 				this.initNode()
 				this.initProgress()
+				this.initNodeData()
+				this.initProgressData()
 				this.showPicker = false
 			},
 			//切换左右

@@ -107,7 +107,6 @@
 	import _constant from "@/common/constant.js"
 	export default {
 		created() {
-			this.initProgress()
 			this.initNode()
 		},
 		onLoad() {
@@ -150,13 +149,13 @@
 				bottomTitle: '分类筛选'
 			};
 		},
-		watch:{
-			queryPoint(val){
+		watch: {
+			queryPoint(val) {
 				if (val == "全部" && this.queryTime == '今天') {
 					this.initProgressData()
 				}
 			},
-			queryPoint1(val){
+			queryPoint1(val) {
 				if (val == "全部" && this.queryTime1 == '今天') {
 					this.initNodeData()
 				}
@@ -290,8 +289,15 @@
 				console.log('confirm', e);
 				this.title = e.value[0].title
 				this.estateId = e.value[0].estateId
+				// this.initNode()
+				// this.initProgress()
+				// if (this.currentSubsection) {
 				this.initNode()
+				this.initNodeData()
+				// } else{
 				this.initProgress()
+				this.initProgressData()
+				// }
 				this.showPicker = false
 			},
 			//切换左右
