@@ -17,15 +17,18 @@
 		<!-- 子导航区域 -->
 		<view class="nav-list">
 			<view class="nav-item" @click="bindHouse()">
-				<image src="https://s1.328888.xyz/2022/09/26/sO4KR.png" class="nav-img"></image>
+				<image :src="getSrc('mkmimthfoagscfxeprpgrcgwkvoxgnpsdctzebcygkydcdwiziwgylgdoovqdgib')"
+					class="nav-img"></image>
 				<text>芯房绑定</text>
 			</view>
 			<view class="nav-item" @click="bindProgress()">
-				<image src="https://s1.328888.xyz/2022/09/26/sOhN6.png" class="nav-img"></image>
+				<image :src="getSrc('dmwbhgrgddelavttrxabbsepvcrgomqookrfawyyqfltkkwfxkazgpxxensvgvlg')"
+					class="nav-img"></image>
 				<text>芯房进度</text>
 			</view>
 			<view class="nav-item" @click="houseQ()">
-				<image src="https://s1.328888.xyz/2022/09/26/sO3CX.png" class="nav-img"></image>
+				<image :src="getSrc('ibtfcptwgidyliwazwhuqdaaxgnwfteyhcvelpiezazkccvnundgyslorngguanx')"
+					class="nav-img"></image>
 				<text>芯房品质</text>
 			</view>
 		</view>
@@ -128,7 +131,11 @@
 						uni.setStorageSync('roleId', 2)
 					}
 					uni.setStorageSync('password', res.body.password)
-					this.$store.dispatch('user/createWsSocket')
+					let initData = {
+						fromId: res.body.userId,
+						isCreateConnect: true
+					}
+					this.$Socket.send(JSON.stringify(initData));
 					console.log("获取用户信息成功")
 				} else {
 					uni.showToast({

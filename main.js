@@ -6,7 +6,10 @@ import {
 } from '@escook/request-miniprogram'
 import uView from '@/uni_modules/uview-ui'
 import store from './store/store.js';
-
+import $C from '@/common/config.js';
+import wsRequest from '@/common/websocket.js'
+let Socket = new wsRequest($C.socketUrl, 1000)
+Vue.prototype.$Socket = Socket
 Vue.prototype.$store = store
 Vue.use(uView)
 // 调用setConfig方法，方法内部会进行对象属性深度合并，可以放心嵌套配置

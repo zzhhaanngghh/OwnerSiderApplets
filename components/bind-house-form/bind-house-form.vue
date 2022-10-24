@@ -2,9 +2,9 @@
 	<view class="container">
 		<!-- 绑定房源信息 -->
 		<view class="card">
-			<u-cell size="large" :iconStyle="iconStyle" title="项目位置" icon="/static/house_info_icons/house_location.png">
+			<u-cell size="large" :iconStyle="iconStyle" title="房源地址" icon="/static/house_info_icons/house_location.png">
 				<view slot="value">
-					<input class="form-input" v-model.trim="address" placeholder="请输入项目位置" />
+					<input class="form-input" v-model.trim="address" placeholder="请输入房源地址" />
 				</view>
 			</u-cell>
 			<u-cell size="large" :iconStyle="iconStyle" title="地产名称" icon="/static/house_info_icons/house_name.png">

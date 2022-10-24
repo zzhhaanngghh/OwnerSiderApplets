@@ -152,13 +152,13 @@
 				bottomTitle: '分类筛选'
 			};
 		},
-		watch:{
-			queryPoint(val){
+		watch: {
+			queryPoint(val) {
 				if (val == "全部" && this.queryTime == '今天') {
 					this.initProgressData()
 				}
 			},
-			queryPoint1(val){
+			queryPoint1(val) {
 				if (val == "全部" && this.queryTime1 == '今天') {
 					this.initNodeData()
 				}
@@ -245,12 +245,12 @@
 				let para = {}
 				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('房屋节点')
-				let temp = []
+				// let temp = []
 				let result = await _public.getByParent(para.id)
-				for (let i = 0; i < result.length; i++) {
-					let child = await _public.getByParent(result[i].partId)
-					temp = [...temp, ...child]
-				}
+				// for (let i = 0; i < result.length; i++) {
+				// 	let child = await _public.getByParent(result[i].partId)
+				// 	temp = [...temp, ...child]
+				// }
 				this.sortRadios1 = _utils.tranferNode(result);
 				//初始化房屋节点数据
 				this.queryTime1 = this.timeRadios1[0].text
@@ -280,7 +280,8 @@
 					for (let i = 0; i < data.body.length; i++) {
 						let item = data.body[i]
 						let _data = {}
-						_data.title = item.realEstateVO.building + '栋' + item.realEstateVO.unit + '单元' + item
+						_data.title = item.realEstateVO.projectName + ' ' + item.realEstateVO.building + '栋' + item
+							.realEstateVO.unit + '单元' + item
 							.realEstateVO
 							.num + '号'
 						_data.estateId = item.estateId

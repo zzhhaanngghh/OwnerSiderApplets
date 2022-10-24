@@ -32,12 +32,12 @@ class websocketUtil {
 			clearTimeout(this.reconnectTimeOut)
 			clearTimeout(this.heartbeatInterval)
 			this.is_open_socket = true;
-			let initData = {
-				fromId: uni.getStorageSync('userId'),
-				isCreateConnect: true
-			}
-			this.send(JSON.stringify(initData));
-			// this.start();
+			// let initData = {
+			// 	fromId: uni.getStorageSync('userId'),
+			// 	isCreateConnect: true
+			// }
+			// this.send(JSON.stringify(initData));
+			this.start();
 			// 注：只有连接正常打开中 ，才能正常收到消息
 			this.socketTask.onMessage((res) => {
 				// console.log(res.data)
@@ -71,9 +71,11 @@ class websocketUtil {
 	//开启心跳检测
 	start(){
 		this.heartbeatInterval = setTimeout(()=>{
-			this.data={value:"传输内容",method:"方法名称"}
-			console.log(this.data)
-			this.send(JSON.stringify(this.data));
+			let initData = {
+				fromId: uni.getStorageSync('userId'),
+				isCreateConnect: true
+			}
+			this.send(JSON.stringify(initData));
 		},this.timeout)
 	}
 	//重新连接

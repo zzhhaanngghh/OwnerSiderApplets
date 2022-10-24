@@ -7,6 +7,7 @@
 		},
 		onShow: function() {
 			console.log('App Show')
+			// this.$Socket.reconnect()
 		},
 		onHide: function() {
 			console.log('App Hide')

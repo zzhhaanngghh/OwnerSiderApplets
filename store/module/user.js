@@ -64,22 +64,6 @@ const mutations = {
 }
 //异步改变
 const actions = {
-	// 登录后处理
-	createWsSocket({
-		state,
-		dispatch
-	}) {
-		console.log("连接socket")
-		state.chat = new wsRequest($C.socketUrl, 5000)
-		// // 获取会话列表
-		// dispatch('getChatList')
-		// // 获取离线信息
-		// // 获取好友申请列表
-		// dispatch('getApply')
-		// // 初始化总未读数角标
-		// dispatch('updateBadge')
-
-	},
 	setOpenID({
 		commit
 	}, openid) {

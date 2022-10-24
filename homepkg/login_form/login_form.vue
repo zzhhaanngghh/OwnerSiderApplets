@@ -94,7 +94,7 @@
 				// let form1 = {
 				// 	"phone": "15581233117",
 				// 	"wxId": "o1YML5VO930FurUrv9BHX2z8CrE8",
-				// 	"password": "654321",
+				// 	"password": "123456",
 				// 	"userType": "2",
 				// }
 				const {

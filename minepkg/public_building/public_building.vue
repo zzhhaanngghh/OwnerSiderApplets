@@ -212,12 +212,12 @@
 				let para = {}
 				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('项目大事记')
-				let temp = []
+				// let temp = []
 				let result = await _public.getByParent(para.id)
-				for (let i = 0; i < result.length; i++) {
-					let child = await _public.getByParent(result[i].partId)
-					temp = [...temp, ...child]
-				}
+				// for (let i = 0; i < result.length; i++) {
+				// 	let child = await _public.getByParent(result[i].partId)
+				// 	temp = [...temp, ...child]
+				// }
 				this.sortRadios1 = _utils.tranferNode(result);
 				//初始化房屋节点数据
 				this.queryTime1 = this.timeRadios1[0].text
