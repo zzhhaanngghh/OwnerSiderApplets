@@ -102,6 +102,10 @@
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', form)
 				console.log(res)
 				if (res.status === 0) {
+					if (res.body.authCode == null) {
+						uni.$showMsg('获取authcode为null，登录失败！')
+						return false
+					}
 					uni.setStorageSync('authCode', res.body.authCode)
 					uni.switchTab({
 						url: "/pages/home/home"

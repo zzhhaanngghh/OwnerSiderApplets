@@ -13,10 +13,9 @@
 			<u-subsection :list="list" mode="button" :current="currentSubsection" activeColor="#df0000"
 				@change="changeSub" fontSize='24'>
 			</u-subsection>
-			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :topRadios="timeRadios"
-				:bottomTitle='bottomTitle'>
+			<right-popup-query :show="show" @click="query" :bottomRadios="sortRadios" :bottomTitle='bottomTitle'>
 			</right-popup-query>
-			<right-popup-node-query :show="showNode" @click="query" :bottomRadios="sortRadios1" :topRadios="timeRadios1"
+			<right-popup-node-query :show="showNode" @click="query" :bottomRadios="sortRadios1"
 				:bottomTitle='bottomTitle'>
 			</right-popup-node-query>
 			<view class="swiper-box">
@@ -183,8 +182,6 @@
 
 			//初始化数据，有数据时候默认选中项目一的数据
 			async initProgress() {
-				this.timeRadios = _utils.backTimeArray()
-				console.log(this.timeRadios)
 				let para = {}
 				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('公建芯造')
@@ -194,13 +191,14 @@
 				}
 				console.log(this.sortRadios)
 				//TODO:初始化数据
-				this.queryTime = this.timeRadios[0].text
+				this.queryTime = '今天'
 				this.queryPoint = this.sortRadios[0].text
 			},
 			async initProgressData() {
+				let now = _utils.backTime(1)
 				let _params = {}
-				_params.queryEndTime = this.timeRadios[0].time.queryEndTime
-				_params.queryStartTime = this.timeRadios[0].time.queryStartTime
+				_params.queryEndTime = now.queryEndTime
+				_params.queryStartTime = now.queryStartTime
 				_params.rootPartId = this.sortRadios[0].rootPartId
 				_params.partLevel = this.sortRadios[0].partLevel
 				_params.estateId = this.estateId
@@ -208,26 +206,22 @@
 				this.progressList = await _utils.fectchProgressList(_params)
 			},
 			async initNode() {
-				this.timeRadios1 = _utils.backTimeArray()
 				let para = {}
 				para.estateId = this.estateId
 				para.id = await _constant.getConstentPartId('项目大事记')
 				// let temp = []
 				let result = await _public.getByParent(para.id)
-				// for (let i = 0; i < result.length; i++) {
-				// 	let child = await _public.getByParent(result[i].partId)
-				// 	temp = [...temp, ...child]
-				// }
 				this.sortRadios1 = _utils.tranferNode(result);
 				//初始化房屋节点数据
-				this.queryTime1 = this.timeRadios1[0].text
+				this.queryTime1 = '今天'
 				this.queryPoint1 = "全部"
 				// this.fectchNodeList(_params)
 			},
 			async initNodeData() {
+				let now = _utils.backTime(1)
 				let _params = {}
-				_params.queryEndTime = this.timeRadios1[0].time.queryEndTime
-				_params.queryStartTime = this.timeRadios1[0].time.queryStartTime
+				_params.queryEndTime = now.queryEndTime
+				_params.queryStartTime = now.queryStartTime
 				_params.rootPartId = this.sortRadios1[0].rootPartId
 				_params.partLevel = this.sortRadios1[0].partLevel
 				_params.estateId = this.estateId

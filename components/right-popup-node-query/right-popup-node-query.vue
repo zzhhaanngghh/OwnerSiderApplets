@@ -55,8 +55,13 @@
 				default: false
 			},
 			bottomRadios: Array,
-			topRadios: Array,
+			// topRadios: Array,
 			bottomTitle: String
+		},
+		computed: {
+			topRadios: function() {
+				return _utils.backTimeArray()
+			}
 		},
 		mounted() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)

@@ -13,7 +13,7 @@ const state = () => ({
 	roleId: '',
 	fileId: '',
 	user: false,
-	chat: null
+	timeArray: null
 })
 //派生数据
 const getters = {
@@ -25,7 +25,7 @@ const getters = {
 	avator: (state) => state.avator,
 	userId: (state) => state.userId,
 	roleId: (state) => state.roleId,
-	chat: (state) => state.chat,
+	timeArray: (state) => state.timeArray,
 }
 //同步改变
 const mutations = {

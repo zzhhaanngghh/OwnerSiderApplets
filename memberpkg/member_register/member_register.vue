@@ -143,16 +143,46 @@
 				}
 			},
 			async decryptPhoneNumber(e) {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
-					code: e.detail.code
-				})
-				if (res.status === 0) {
-					if (res.body) this.phone_num = res.body
-				} else {
-					uni.$showMsg(res.message)
+				let sendData = {}
+				if (e.detail.errMsg == 'getPhoneNumber:ok') {
+					sendData.iv = e.detail.iv
+					sendData.encryptedData = e.detail.encryptedData
 				}
+				let _this = this
+				wx.login({
+					success(res) {
+						if (res.code) {
+							//发起网络请求
+							sendData.code = res.code
+							let _url = uni.$http.baseURL + '/user/getPhoneByCode4'
+							wx.request({
+								url: _url,
+								data: sendData,
+								success(res) {
+									console.log(res.body)
+									if (res.data.body) {
+										_this.phone_num = res.data.body
+									}
+								},
+								fail(res) {
+									uni.$showMsg(res.data.message)
+								}
+							})
+						} else {
+							console.log('获取失败！' + res.errMsg)
+						}
+					}
+				})
+				// const {
+				// 	data: res
+				// } = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
+				// 	code: e.detail.code
+				// })
+				// if (res.status === 0) {
+				// 	if (res.body) this.phone_num = res.body
+				// } else {
+				// 	uni.$showMsg(res.message)
+				// }
 			},
 			async autoLogin(resObject) {
 				let logininfo = resObject

@@ -36,6 +36,7 @@
 				isShow: false,
 				statementData: "",
 				checkout: false,
+				phone: null
 			};
 		},
 		onLoad() {
@@ -45,17 +46,35 @@
 		},
 		methods: {
 			async decryptPhoneNumber(e) {
-				const {
-					data: res
-				} = await uni.$http.get(uni.$http.baseURL + '/user/getPhoneByCode2', {
-					code: e.detail.code
-				})
-				if (res.status === 0) {
-					uni.setStorageSync('phone', res.body)
-					this.isShowForm = true
-				} else {
-					uni.$showMsg(res.message)
+				let sendData = {}
+				if (e.detail.errMsg == 'getPhoneNumber:ok') {
+					sendData.iv = e.detail.iv
+					sendData.encryptedData = e.detail.encryptedData
 				}
+				let _this = this
+				wx.login({
+					success(res) {
+						if (res.code) {
+							//发起网络请求
+							sendData.code = res.code
+							let _url = uni.$http.baseURL + '/user/getPhoneByCode4'
+							wx.request({
+								url: _url,
+								data: sendData,
+								success(res) {
+									console.log(res.data.body)
+									uni.setStorageSync('phone', res.data.body)
+									_this.isShowForm = true
+								},
+								fail(res) {
+									uni.$showMsg(res.data.message)
+								}
+							})
+						} else {
+							console.log('登录失败！' + res.errMsg)
+						}
+					}
+				})
 			},
 			getCode() {
 				uni.login({
@@ -108,7 +127,6 @@
 						if (this.checkout) {
 							this.goto('/homepkg/login_form/login_form')
 						} else {
-							// this.goto('/memberpkg/guest_register/guest_register')
 							this.tryAutoLogin()
 						}
 					} else {
@@ -125,6 +143,7 @@
 					})
 				}
 			},
+			//游客自动登录
 			async tryAutoLogin() {
 				let _push_form = {}
 				console.log(uni.getStorageSync('phone'))
@@ -136,6 +155,10 @@
 					data
 				} = await uni.$http.post(uni.$http.baseURL + '/user/login', _push_form)
 				if (data.status === 0) {
+					if (data.body.authCode == null) {
+						uni.$showMsg('获取authcode为null，登录失败！')
+						return false
+					}
 					uni.setStorageSync('authCode', data.body.authCode)
 					uni.switchTab({
 						url: "/pages/home/home"
@@ -148,7 +171,6 @@
 				this.getCode();
 				this.checkout = false
 				const code = store.getters['user/code']
-				// console.log('设置的code：' + code)
 				this.tranferOpenId(code)
 			},
 			memberInto() {

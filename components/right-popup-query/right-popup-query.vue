@@ -34,6 +34,8 @@
 </template>
 
 <script>
+	import _utils from "@/common/_utils.js"
+
 	export default {
 		props: {
 			show: {
@@ -41,8 +43,13 @@
 				default: false
 			},
 			bottomRadios: Array,
-			topRadios: Array,
+			// topRadios: Array,
 			bottomTitle: String
+		},
+		computed: {
+			topRadios: function() {
+				return _utils.backTimeArray()
+			}
 		},
 		mounted() {
 			this.topRadiosClone = uni.$u.deepClone(this.topRadios)
