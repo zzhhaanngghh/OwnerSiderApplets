@@ -77,7 +77,7 @@
 										</image>
 										<view class="buttom">
 											<text class="photographer">拍摄者：{{news.photographer}}</text>
-											<text class="date">{{news.startTime}}</text>
+											<text class="date">{{news.createTime}}</text>
 										</view>
 									</view>
 								</view>

@@ -140,14 +140,7 @@
 				"enablePullDownRefresh": false
 			}
 
-		}, {
-			"path": "breaking_news/breaking_news",
-			"style": {
-				"navigationBarTitleText": "事记详情",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
+		},  {
 			"path": "node_detail/node_detail",
 			"style": {
 				"navigationBarTitleText": "节点详情",

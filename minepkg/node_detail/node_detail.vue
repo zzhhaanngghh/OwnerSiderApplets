@@ -6,7 +6,7 @@
 				<text>{{progressData.partName}}</text>
 			</view>
 			<view class="time">
-				<text>拍摄者：{{progressData.photographer}}·{{progressData.startTime}}</text>
+				<text>拍摄者：{{progressData.photographer}}·{{progressData.createTime}}</text>
 			</view>
 		</view>
 		<view class="base-card">
